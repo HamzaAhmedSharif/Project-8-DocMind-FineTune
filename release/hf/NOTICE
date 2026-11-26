@@ -1,0 +1,11 @@
+NOTICE — DocMind-FT adapter release
+
+- Adapter weights (adapter_model.safetensors, adapter_config.json):
+  MIT License, copyright 2026 Hamza Ahmed Sharif. See LICENSE.
+- Base model: meta-llama/Llama-3.2-3B-Instruct, revision
+  0cb88a4f764b7a12671c53f0838cd831a0843b95. Governed by the Meta Llama 3.2
+  Community License (https://llama.meta.com/llama3_2/license/).
+  This adapter is a derivative fine-tune; use of the base model requires
+  acceptance of Meta's license.
+- Training data: derived from QASPER (see QASPER.md). QASPER is a
+  research dataset; this adapter is released for research/demonstration.

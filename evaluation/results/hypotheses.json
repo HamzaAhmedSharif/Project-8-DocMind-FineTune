@@ -84,11 +84,35 @@
     "comparator": "B0 (base model)"
   },
   "HY6": {
-    "verdict": "not-evaluated-here",
-    "note": "Deployment fidelity; evaluated in F6.3.",
-    "thresholds": {
-      "answer_f1_abs_diff_max": 0.03,
-      "format_valid_abs_diff_max": 0.02
-    }
+    "id": "HY6",
+    "statement": "Deployment fidelity: the Ollama q4_K_M deployment of the fine-tuned model matches the HF adapter-on-4bit run on Q-DEV within |\u0394 answer_f1| \u2264 0.03 and |\u0394 format_valid| \u2264 0.02.",
+    "verdict": "refuted",
+    "split": "dev",
+    "n": 200,
+    "hf_answer_f1": 0.2567412146448245,
+    "ollama_answer_f1": 0.014933326431594774,
+    "answer_f1_delta": -0.24180788821322974,
+    "answer_f1_abs_delta": 0.24180788821322974,
+    "answer_f1_threshold": 0.03,
+    "hf_format_valid": 1.0,
+    "ollama_format_valid": 0.0,
+    "format_valid_delta": -1.0,
+    "format_valid_abs_delta": 1.0,
+    "format_valid_threshold": 0.02,
+    "hf_citation_valid_share": 1.0,
+    "ollama_citation_valid_share": null,
+    "hf_citation_support": 0.6081081081081081,
+    "ollama_citation_support": 0.0,
+    "hf_abstain_acc": 0.5833333333333334,
+    "ollama_abstain_acc": 0.0,
+    "hf_mean_len_words": null,
+    "ollama_mean_len_words": null,
+    "deployment": "ollama docmind-ft, q4_K_M, template Modelfile4 (BOS + Today Date 27 Nov 2026), num_ctx 4096, temperature 0",
+    "attempts": [
+      "attempt 1: simplified template (Modelfile3) \u2014 FAILED to create (template syntax error: stray {{- end}})",
+      "attempt 2: Modelfile4 (BOS + Today Date) with q4_K_M \u2014 created; prompt_tokens 2530 == HF 2530 (template correct) but output still degenerate on long prompts",
+      "attempt 3: q8_0 quantization with Modelfile4 \u2014 created (3.4 GB); 5-question test still degenerate on all 5 long prompts"
+    ],
+    "diagnosis": "Length-dependent degeneration specific to the fine-tuned merged model in Ollama. Template verified correct (Ollama prompt_tokens 2530 == HF 2530 after BOS+date fix). Quantization ruled out (q4_K_M and q8_0 both fail identically). Base llama3.2:3b in Ollama answers the same full long prompt coherently, so it is not an Ollama context/KV issue. The merged model works on short prompts (smoke test) and truncated 2-chunk prompts in Ollama, but degenerates (200-token gibberish loops of 'The', 'and', '1.', '[') on full ~2,530-token Q-DEV prompts. HF adapter-on-4bit handles the same prompts correctly (answer_f1 0.2567, format_valid 1.0). Root cause is in the merged-weights -> GGUF/Ollama pipeline for long contexts (merge or llama.cpp conversion), not the template or quantization level. No retraining was done. The HF adapter remains the reference; the Ollama deployment is not a faithful copy."
   }
 }

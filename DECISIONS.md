@@ -766,3 +766,68 @@ The 120B reference R is not a format/keyfact ceiling on HOLD
 FT-nodistill / FT-data25 comparisons unavailable (never trained) -- recorded,
 not fabricated. I7 PASS (11/11 ledger hashes match). Recompute MATCH for both
 output files. Verdict: PASS-WITH-NOTES. HY6 is F6.3. [H9] pending (Hamza wakes).
+
+## Decision: F6 merge, Ollama, deployment fidelity (HY6 refuted), service path, efficiency (2026-11-27)
+
+Context: F6 (master script section 10), carried by Sol's subagent while
+Hamza was away (overnight authorization 2026-11-27 04:11). Zero provider
+cost. No training. Local commits only.
+
+F6.1 Merge: `docmind_ft/merge_export.py` (new) loads the base bf16 on CPU,
+merges the `runs/ft-main` adapter, saves to `B:\p8\models\docmind-ft-merged\`
+(model.safetensors 6,425,529,112 bytes, sha256
+a5cb4fa5cc70d9d5fab48cfefd0b842732abe83f2d5b17b67e76c9ee8fa422a9). Merge job
+exit 0 in 46 s. Free RAM was ~4.6 GB (Opera ~1.5 GB); Opera was closed to
+free RAM for the merge (tabs restore; authorized "laptop is upto you").
+
+F6.2 Ollama: `docmind-ft` created from the merged weights. The first
+create produced a raw `TEMPLATE {{.Prompt}}` (no chat template); fixed by
+setting an explicit TEMPLATE copied from the base model. Smoke test 3/3
+correct. Ollama is NOT on PATH; full path
+`C:\Users\ha684\AppData\Local\Programs\Ollama\ollama.exe`.
+
+F6.3 Deployment fidelity (HY6): REFUTED. Full 200-prompt Q-DEV, both
+backends. HF adapter-on-4bit: answer_f1 0.2567, format_valid 1.0. Ollama
+q4_K_M: answer_f1 0.0149, format_valid 0.0. |Δ answer_f1| = 0.2418 >> 0.03;
+|Δ format_valid| = 1.0 >> 0.02. Three fix attempts: (1) simplified
+template — failed to create (template syntax error, stray `{{- end}}`);
+(2) BOS + Today Date template — created, prompt_tokens 2530 == HF 2530
+(template correct) but output still degenerate; (3) q8_0 quantization —
+created, still degenerate. Diagnosis: length-dependent degeneration
+specific to the fine-tuned merged model in Ollama (short/truncated
+prompts work; full ~2,530-token prompts produce 200-token gibberish;
+base llama3.2:3b answers the same long prompt coherently). Template and
+quantization level are both ruled out. The merged bf16 model was never
+verified on a long prompt in HF (CUDA OOM on the 8 GB card). No
+retraining. HY6 recorded as refuted in
+`evaluation/results/hypotheses.json`. The HF adapter remains the
+reference; the Ollama deployment is not a faithful copy. This blocks
+any claim that the Ollama service path reproduces F5 results. It does
+NOT invalidate F5.
+
+F6.4 Service path: PARTIAL. Verified the P7 `HostedLLM` adapter sends
+`reasoning_effort`, which Ollama rejects (HTTP 400, "does not support
+thinking"). `scripts/openai_shim.py` (stdlib-only proxy, port 11435)
+strips it and returns HTTP 200 with a correct answer — verified. The
+full P7 service-level eval (Docker pgvector + FastAPI + ingestion) was
+NOT run: the setup is a multi-hour lift, and HY6 means the FT
+service-path scores would be near-zero on long retrieved-context
+prompts. `scripts/service_eval_local.ps1` documents the intended run.
+Project 7 was not modified.
+
+F6.5 Efficiency: 50 Q-DEV prompts + 20 Transformer questions (the P7
+set has 20 items, not 16), both models, Ollama, RTX 4060. Q-DEV:
+docmind-ft p50 4.19 s / p95 4.41 s per answer (200-token degenerate
+outputs), base p50 1.47 s / p95 2.16 s. Peak VRAM ~6,422-6,428 MiB.
+Cost per answer (quota, NOT dollars): provider ~2,550 tokens/answer,
+200,000/day limit -> ~78 answers/day (hard cap); local ~4.21
+GPU-seconds/answer (Q-DEV), no token cap — bottleneck is GPU time,
+not tokens. Results in `evaluation/results/efficiency.json`.
+
+F6.6: NOT done (Hamza-only [H7]). `release/hf/` prepared locally
+(adapter, model card draft, LICENSE, NOTICE, QASPER.md); nothing uploaded.
+
+F6.7 verification: pytest 289 passed; ruff check clean; ruff format
+clean (67 files); gates freeze OK; HY6 present in hypotheses.json.
+`verify.ps1 -Milestone F6` is not implemented; checks run manually.
+Verdict: PASS-WITH-NOTES (see reports/F6-verdict.md).

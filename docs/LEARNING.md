@@ -108,3 +108,48 @@ Lesson: the 120B reference does not follow the citation contract, so it is
 not a quality ceiling on HOLD — a reference that ignores the format cannot
 set the bar for coverage. And a model can learn "say I don't know" too well:
 abstain_acc 0.636 with over_refusal 0.143.
+
+## F6 hands-on (Sol's subagent, while Hamza was away, 2026-11-27)
+
+F6 was carried autonomously (overnight authorization). The hands-on
+lessons are for Hamza's review, not a walkthrough he ran himself.
+
+- **Ollama is not on PATH.** The binary is at
+  `C:\Users\ha684\AppData\Local\Programs\Ollama\ollama.exe`.
+  Every Ollama command must use the full path.
+- **Ollama `create` from safetensors does not inherit the chat template.**
+  The first `docmind-ft` had `TEMPLATE {{.Prompt}}` (raw passthrough).
+  The fix is an explicit TEMPLATE copied from the base model
+  (`ollama show --modelfile llama3.2:3b`), plus stop parameters.
+  Always verify with `ollama show --modelfile <model>` after a create.
+- **The HF chat template emits a system block + BOS + a "Today Date" line.**
+  `apply_chat_template` renders `<|begin_of_text|>` plus a system block
+  containing "Cutting Knowledge Date: December 2023" and
+  "Today Date: <today>". An Ollama template missing BOS/date is 11 tokens
+  shorter (2519 vs 2530). Matching prompt_tokens is a necessary check
+  that the template is right — but it is not sufficient: after fixing
+  the template (2530 == 2530) the Ollama model still degenerated on long
+  prompts, so prompt_tokens equality does not prove fidelity.
+- **Quantization level does not fix a length-dependent degeneration.**
+  q4_K_M and q8_0 failed identically on long prompts. When a model works
+  on short prompts but degenerates on long ones, test a truncated prompt
+  and the base model on the same long prompt before changing quantization:
+  the truncated prompt worked and the base model worked, which isolated
+  the fault to the fine-tuned merged model in Ollama (not the template,
+  not quantization, not Ollama's context handling).
+- **The P7 LLM adapter sends `reasoning_effort`.** Ollama rejects it
+  (HTTP 400, "does not support thinking"). A tiny local proxy
+  (`scripts/openai_shim.py`, port 11435) that strips unsupported params
+  lets the unchanged P7 service talk to Ollama. Always check what an
+  adapter actually sends (read `llm.py`) before assuming an
+  OpenAI-compatible endpoint will accept it.
+- **A merged bf16 3B model does not fit on an 8 GB card for long-prompt
+  generation.** The merged model alone is ~6.78 GB allocated; a
+  2,530-token prompt OOMs. This means the merge itself was never verified
+  on a long prompt in HF — a gap to close on a bigger GPU or CPU before
+  concluding whether the fault is the merge or the Ollama conversion.
+- **Efficiency: measure per-answer time AND tokens.** docmind-ft looked
+  slower per answer (4.21 s vs 1.52 s) but faster per generated token
+  (47.5 vs 34.0 tok/s) — because it generated 200 tokens of garbage on
+  every row. Always report generated-tokens-per-answer alongside
+  seconds-per-answer, or a degenerate model looks merely "slow".
