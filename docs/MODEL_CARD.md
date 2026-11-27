@@ -1,0 +1,118 @@
+# Model Card — Llama-3.2-3B-DocMind-Grounded-QLoRA
+
+**DRAFT — NOT PUBLISHED.** Publication is pending Hamza's review ([H7]).
+This card describes the adapter in `release/hf/` and `runs/ft-main/`.
+
+## Model details
+
+- **Name**: `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA`
+  (the name must start with "Llama" under the Llama 3.2 Community License).
+- **Base model**: `meta-llama/Llama-3.2-3B-Instruct`, revision
+  `0cb88a4f764b7a12671c53f0838cd831a0843b95`.
+- **Adapter**: QLoRA, r=16, alpha=32, dropout 0.05, on all linear
+  projections; BF16 safetensors, 48,680,136 bytes.
+- **Built with Llama.** Llama 3.2 is licensed under the Llama 3.2
+  Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+- **Developer**: Hamza Ahmed Sharif. **License of the adapter**: the
+  adapter weights are released under the same Llama 3.2 Community License
+  terms as the base model (the adapter is a derivative of a Llama model).
+- **Seed**: 20261207. **Training**: 180 steps, 2 epochs, 1,318 rows
+  (2560-token cutoff), learning rate 0.0002, cosine, effective batch 16.
+
+## Intended use
+
+Citation-grounded, query-focused answering over retrieved scientific
+text, with calibrated abstention. The model answers a question from the
+retrieved context it is given, in one to three sentences with citations
+(`[cN]`), or abstains with the fixed sentence "I could not find relevant
+information in the indexed documents." when the evidence does not support
+an answer. It is the generator step of the DocMind RAG pipeline
+(Project 7).
+
+## Out of scope
+
+- General chat, summarization, or answering without retrieved context.
+- Any language, document type or domain not evaluated (only English
+  scientific text was evaluated).
+- Production use. The Ollama deployment does not faithfully reproduce
+  this adapter (HY6 refuted); use the HF adapter (base + adapter) for
+  the reported results.
+
+## Training data
+
+QASPER (CC BY 4.0; Dasigi et al., 2021). 1,444 distilled examples from
+QASPER train: the local `qwen3:8b` teacher (Apache-2.0) wrote targets
+from the prompt plus a hint block (the human answer and supporting chunk
+ids); targets were verified against the human answers (V1-V4) and the
+teacher pass rate on gold rows was 0.558. The derived training data is
+not published. See `docs/DATA.md`.
+
+## Evaluation
+
+Test sets were evaluated exactly once per pre-declared model (gate I7).
+Intervals are 95% paper-cluster bootstrap (10,000 resamples, seed
+20261207). Full tables in `evaluation/results/test_metrics.json`;
+hypotheses in `evaluation/results/hypotheses.json`.
+
+| Hypothesis | Outcome | Key numbers |
+|---|---|---|
+| HY1 format and grounding (Q-TEST) | confirmed | format_valid 0.998, citation_valid_share 1.000; format improvement 0.100, CI [0.070, 0.133] |
+| HY2 answer quality (Q-TEST) | refuted | answer_f1 delta 0.027, CI [-0.004, 0.058]; threshold +0.05 |
+| HY3 abstention (Q-TEST) | refuted | abstain_acc delta 0.409, CI [0.167, 0.667]; over_refusal 0.143 > 0.10 cap |
+| HY4 clean-paper generalization (HOLD) | refuted | keyfact_cov delta -0.036, CI [-0.108, 0.025]; threshold +0.05 |
+| HY5 robustness and regression | confirmed | ARC-Easy drop -0.035; red-team extra successes 0 of 15 |
+| HY6 deployment fidelity (Q-DEV) | refuted | \|answer_f1\| 0.242; \|format_valid\| 1.000; thresholds 0.03 / 0.02 |
+
+Q-TEST (400 questions): FT-main answer_f1 0.338, format_valid 0.998,
+citation_valid_share 1.000, citation_support 0.645, abstain_acc 0.636,
+over_refusal 0.143. B1: 0.311, 0.898, 0.928, 0.443, 0.227, 0.034.
+
+HOLD (96 questions, 85 key facts): FT-main keyfact_cov 0.671 (57 of 85),
+groundable 0.727 (56 of 77 reachable), format_valid 1.000. B1: 0.706
+(60 of 85), 0.779 (60 of 77 reachable), 0.917.
+
+The fine-tune improves format, citation validity and abstention accuracy,
+but did not clear the pre-registered bars for answer-quality gain,
+over-refusal, or keyfact coverage on held-out papers. The 120B reference
+(R) does not follow the citation/format contract (format_valid 0.115 on
+HOLD), so it is not a quality ceiling.
+
+## Limitations
+
+- One base model, one seed, one training recipe; no ablation was trained.
+- The held-out set is small (96 questions, 24 papers) and was authored by
+  an agent with scripted verification and a human spot check.
+- QASPER is a public benchmark a base model may have seen; contamination
+  cannot be ruled out on Q-TEST.
+- Dev-loss evaluation was disabled during the main training run, so
+  training-health gate TH2 was not measured.
+- The Ollama deployment degenerates on long prompts (HY6 refuted).
+
+## How to load
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+import torch
+
+base = AutoModelForCausalLM.from_pretrained(
+    "meta-llama/Llama-3.2-3B-Instruct",
+    revision="0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    torch_dtype=torch.bfloat16,
+)
+model = PeftModel.from_pretrained(base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA")
+model.eval()
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-3B-Instruct")
+```
+
+Hardware used: RTX 4060 (8 GB VRAM), 16 GB RAM. The adapter loads in
+4-bit (NF4) for the reported evaluation stack; the merged bf16 weights
+need about 6.5 GB RAM on CPU.
+
+## Ethical considerations
+
+The model is trained on scientific text and answers only from provided
+retrieved context. It can still state a fact not present in the context
+(memory_bleed 1 on HOLD, 1 on PAPER16). It must not be presented as a
+source of verified knowledge on its own; the citations are the checkable
+part. No personal data was used in training.

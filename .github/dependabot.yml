@@ -1,0 +1,22 @@
+# Dependabot configuration for Project 8.
+# GitHub Actions workflows and the CI requirements file are updated by
+# Dependabot; the main requirements.txt is pinned to the laptop
+# environment and is updated by hand (a library upgrade can change
+# training behaviour, so it is never auto-merged).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    allow:
+      - dependency-name: "ruff"
+      - dependency-name: "pytest"
+      - dependency-name: "numpy"
+      - dependency-name: "prometheus_client"
+      - dependency-name: "python-dotenv"
+      - dependency-name: "requests"

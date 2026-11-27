@@ -1,8 +1,10 @@
 # Verification protocol V (script 1.5), fresh-process checks per milestone.
 #   scripts\verify.ps1 -Milestone F0
 #   scripts\verify.ps1 -Milestone F2
+#   scripts\verify.ps1 -Milestone F7
 # F0: check.ps1, secret scan, spotcheck.py. F2: lint, format, tests, frozen
-# gates and input hashes. Exit non-zero on any failure.
+# gates and input hashes. F7: lint, format, tests, gates schema + freeze,
+# README drift test, claims check, secret scan. Exit non-zero on any failure.
 param(
     [Parameter(Mandatory = $true)][string]$Milestone
 )
@@ -18,9 +20,7 @@ function Invoke-Step([string]$Name, [scriptblock]$Cmd) {
     if ($LASTEXITCODE -ne 0) { throw "verify FAILED at step: $Name (exit $LASTEXITCODE)" }
 }
 
-if ($Milestone -eq "F0") {
-    Invoke-Step "check.ps1" { powershell -NoProfile -File scripts\check.ps1 }
-
+function Invoke-SecretScan {
     Write-Output "--- secret scan ---"
     # Bare prefixes are written with a bracketed last char, so the pattern
     # still matches the real prefix but the scanner does not flag its own
@@ -39,7 +39,11 @@ if ($Milestone -eq "F0") {
         throw "secret scan FAILED ($($hits.Count) hit(s))"
     }
     Write-Output "secret scan: 0 hits"
+}
 
+if ($Milestone -eq "F0") {
+    Invoke-Step "check.ps1" { powershell -NoProfile -File scripts\check.ps1 }
+    Invoke-SecretScan
     Invoke-Step "spotcheck" { & $PY scripts\spotcheck.py --milestone F0 }
 
     Write-Output "verify.ps1 F0 PASSED"
@@ -54,6 +58,21 @@ if ($Milestone -eq "F2") {
     Invoke-Step "gates freeze + context/split hashes" { & $PY scripts\check_gates.py --verify-freeze }
 
     Write-Output "verify.ps1 F2 PASSED"
+    exit 0
+}
+
+if ($Milestone -eq "F7") {
+    Invoke-Step "ruff check" { & $PY -m ruff check . }
+    Invoke-Step "ruff format" { & $PY -m ruff format --check . }
+    Invoke-Step "pytest" { & $PY -m pytest -q --basetemp=B:\p8\pytest-tmp-verify-f7 }
+    Invoke-Step "gates schema" { & $PY scripts\check_gates.py --schema-only }
+    Invoke-Step "gates freeze + context/split hashes" { & $PY scripts\check_gates.py --verify-freeze }
+    Invoke-Step "README drift test" { & $PY scripts\sync_readme.py --check }
+    Invoke-Step "claims check" { & $PY scripts\check_claims.py }
+    Invoke-SecretScan
+    Invoke-Step "spotcheck" { & $PY scripts\spotcheck.py --milestone F7 }
+
+    Write-Output "verify.ps1 F7 PASSED"
     exit 0
 }
 

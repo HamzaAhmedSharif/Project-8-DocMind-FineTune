@@ -831,3 +831,40 @@ F6.7 verification: pytest 289 passed; ruff check clean; ruff format
 clean (67 files); gates freeze OK; HY6 present in hypotheses.json.
 `verify.ps1 -Milestone F6` is not implemented; checks run manually.
 Verdict: PASS-WITH-NOTES (see reports/F6-verdict.md).
+
+## F7 - Documentation, claims check, review pack (2026-11-27)
+
+### Post-hoc change: I2 length exception for verbatim human targets
+- Original rule or threshold: every training example must satisfy the target format rules, including at most 3 sentences (gate I2, threshold >= 0.99 valid).
+- Measured value (source file, commit): `data/train.jsonl` is 0.9903 valid (1,430 of 1,444 rows); the 14 invalid rows are verbatim human targets with 4-6 sentences. Source: `reports/F1-train-stats.json`, commit 1061dea, 2026-11-20.
+- Fix attempts: not applicable (this is a data-authoring decision, not a test defect). The 14 rows were kept because the targets are verbatim human answers; rewording them would change the gold answers.
+- New rule and what sets it: verbatim human targets may exceed the 3-sentence limit; they are counted as I2-invalid but kept. The I2 threshold (>= 0.99) is unchanged and still passes (0.9903).
+- Marked with † in: README, docs/EVALUATION.md, docs/FACTS.md. Record: `evaluation/post_hoc_changes.json`.
+- Would revisit if: a future training file is built from the same source; the exception would be re-decided then.
+
+### Note: Gate freeze record (F2.7, 2026-11-24)
+- `evaluation/gates.json` was frozen in commit 00fd147 ("eval: freeze gates and splits", exactly 1 file). frozen_at 2026-11-24T12:26:58Z; blob SHA-256 bbe104c793416eafb42986080ff308a5cbad27087870dc7c90d31e2d1b9744bf. HY1_waive_improvement = false (B1 format_valid 0.895 < 0.95). From 00fd147, editing gates.json, splits, contexts or question files is Class C. Verified by `check_gates.py --verify-freeze` in every milestone since.
+
+### Note: F4 selection — only FT-main was trained
+- The ablations FT-nodistill, FT-r64 and FT-data25 were never trained. Per the script's cut order (14.2, item 3), FT-r64 and FT-data25 were cut; FT-nodistill was not trained either because the GPU budget went to the main run and its four failed attempts plus the successful attempt 5. FT-main is therefore the final model by default; there was no selection among multiple trained models. The distillation and data-size comparisons are recorded as unavailable, not estimated (docs/EVALUATION.md, section (e)). `reports/F4-selection.json` was not written because there was nothing to select among; this note is the record.
+
+### Decision: README results block is generated (F7.1)
+- Context: the README must show the measured results without hand-copying numbers (which drifts). 
+- Chosen: `scripts/sync_readme.py` generates the results block between `<!-- RESULTS:BEGIN -->` and `<!-- RESULTS:END -->` from `evaluation/results/*.json` (hypotheses, test_metrics, efficiency, regression, redteam). `scripts/sync_readme.py --check` fails if the block differs; `tests/test_f7_checks.py` runs the drift test. Numbers are formatted to 3 decimals; every number in the block also appears in `docs/FACTS.md`.
+- Rejected: hand-written results (drifts); generating from the raw output files instead of the computed JSON (the JSON files are the verified artifacts).
+- Tradeoff accepted: the cost-per-answer provider numbers (about 2,550 tokens/answer, 200,000/day limit, about 78 answers/day) are documented constants from the F6.5 measurement (DECISIONS.md, F6), not from a JSON file; they are marked as such in the script.
+- Would revisit if: a new result file is added (extend the generator, not the README).
+
+### Decision: Claims check (F7.3, gate I6)
+- Context: gate I6 requires 0 claims violations in README and docs. The check must be runnable in CI (offline) and locally.
+- Chosen: `scripts/check_claims.py` + `tests/test_claims.py`. It fails on the forbidden phrases of 3.14 ("state of the art", "production-ready", "production grade", "reduces hallucination", and "beats"/"outperforms" outside a table row with a paired interval and set names); on a percentage, a "k of n" number, or a 3-4 decimal metric value (0.xxx) in README or the claim docs that does not appear verbatim in `docs/FACTS.md`; on a post-hoc change whose dagger is missing from a listed file; and on a hypothesis mentioned without its outcome word (confirmed / refuted / not-evaluated-here) in the same paragraph.
+- Scope: README.md and docs/ARCHITECTURE.md, DATA.md, TRAINING.md, EVALUATION.md, MODEL_CARD.md, OPERATIONS.md, P9-HANDOFF.md. docs/FACTS.md is the source of truth (not scanned). docs/LEARNING.md is a personal learning log, not a claims surface (not scanned).
+- Rejected: scanning FACTS.md itself (it is the source; scanning it would be circular); a purely manual review (not repeatable).
+- Tradeoff accepted: the check is stricter than the script's minimum (it also checks 3-4 decimal metric values, not just percentages and k-of-n). Any number the docs state must therefore be in FACTS.md.
+- Would revisit if: a new doc is added to the claims surface (add it to SCANNED).
+
+### Note: F6.4 full service evaluation not run; F6.6 publish pending (F7)
+- The F6.4 full Project 7 service-level evaluation was not run (partial; `scripts/openai_shim.py` verified HTTP 200, the full Docker pgvector + FastAPI + ingestion run was not done). The F6.6 model publication is pending Hamza's review ([H7]). Both are stated in the README, docs/EVALUATION.md and docs/FACTS.md so the documents do not overclaim. Neither blocks F7.
+
+### Note: verify.ps1 and spotcheck.py extended for F7
+- `scripts/verify.ps1 -Milestone F7` now runs ruff check, ruff format, pytest, gates schema, gates freeze, sync_readme --check, check_claims, secret scan and spotcheck. `scripts/spotcheck.py --milestone F7` re-derives three numbers by independent code paths (qtest output lines, failure-log lines, ledger SHA-256 of ft_main_qtest.jsonl) against the anchors in `reports/F7.md`.

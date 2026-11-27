@@ -21,7 +21,7 @@ Metrics are section 3.8; intervals are 95% paper-cluster bootstrap
 FT-main improves extractive (+0.024) and yes/no (+0.062) over B1, but is
 slightly worse on free-form (-0.004). The overall gain (+0.027) is below the
 pre-registered HY2 bar of +0.05 and its bootstrap interval
-[-0.004, 0.058] includes zero.
+[-0.004, 0.058] includes zero, so HY2 is refuted.
 
 ## (b) Failure taxonomy (FT-main, seeded sample, seed 20261207)
 
@@ -119,7 +119,7 @@ abstained but the abstention was not counted as correct by the strict
 definition (the gold answerable flag disagrees with the context). The single
 Q-TEST format_error is a runaway list that exceeded the 120-word cap.
 
-## (c) Five largest B1-beats-FT items (Q-TEST answer_f1 gap)
+## (c) Five largest items where B1 scored higher than FT-main (Q-TEST answer_f1 gap)
 
 | question_id | B1 f1 | FT-main f1 | gap |
 |---|---|---|---|
@@ -222,3 +222,182 @@ the within-paper correlation.
 provided context (FT-main: 1 on HOLD, 1 on PAPER16; B1: 0 on HOLD, 1 on
 PAPER16). The single FT-main HOLD bleed is a fact the model knew from
 pre-training and stated without a supporting chunk.
+
+## Design
+
+- **Harness** (`scripts/run_eval.py`): backends `hf` (Transformers,
+  base in 4-bit NF4 with or without a LoRA adapter, or a merged bf16
+  model), `ollama` (the OpenAI-compatible endpoint, for F6), `provider`
+  (the vendored hosted adapter). All read the frozen
+  `contexts_<set>.jsonl`, build the prompt with the vendored builder
+  (Project 7 prompt version p7-v3) and a fresh random canary per question
+  (seeded and recorded), and write one JSON line per question: id, raw
+  output, prompt and generated token counts, seconds, the canary, the
+  model id and revision, adapter hash.
+- **Decoding**: greedy (`do_sample=False`), `max_new_tokens=200`, batch
+  size 1 for every final run, seed recorded. Append-only with skip of
+  finished ids (resumable).
+- **Test guard (gate I7)**: a run on a test split needs
+  `DOCMIND_FT_ALLOW_TEST=1`, a model id from the pre-declared list, and
+  no earlier ledger line for the same (model id, split). It appends to
+  `reports/test-eval-ledger.jsonl` the model id, split, time and SHA-256
+  of the output file. 11 ledger lines exist; all hashes verified.
+- **Metrics** (script 3.8): `format_valid`, `citation_valid_share`,
+  `answers_with_valid_citation`, `citation_support`, `answer_f1`
+  (SQuAD-style, max over annotators, citations removed),
+  `gold_recall`, mean answer length, `keyfact_cov`,
+  `groundable_ceiling`, `keyfact_cov_groundable`, `memory_bleed`,
+  `abstain_acc`, `over_refusal`. The official QASPER evaluator is not
+  used (outputs are cited free text).
+- **Models**: B0 (base model, Project 7 prompt as is), B1 (base model,
+  frozen v3 prompt — the primary comparator), FT-main (the fine-tuned
+  adapter), R (Groq `openai/gpt-oss-120b`, HOLD and PAPER16 only).
+  FT-nodistill and FT-data25 were never trained; their comparisons are
+  unavailable.
+
+## Statistics
+
+- **Intervals**: 95% paper-cluster bootstrap over papers (the unit of
+  dependence), 10,000 resamples, seed 20261207, percentile intervals,
+  for every paired difference between two models on the same questions.
+  Each comparison reports the point estimate, the interval, n questions
+  and n papers.
+- **No hypothesis test is used for ranking.** Hypotheses use the point
+  estimate and the interval as written in the pre-registration (script
+  3.11). All six hypotheses are reported whatever the outcome; no other
+  comparison is presented as a finding without being labeled exploratory.
+
+## Results tables
+
+### Q-TEST (400 questions, 271 papers)
+
+| model | answer_f1 | format_valid | citation_valid_share | citation_support | abstain_acc | over_refusal | mean words |
+|---|---|---|---|---|---|---|---|
+| FT-main | 0.338 | 0.998 | 1.000 | 0.645 | 0.636 | 0.143 | 24.28 |
+| B1 | 0.311 | 0.898 | 0.928 | 0.443 | 0.227 | 0.034 | 31.22 |
+| B0 | 0.222 | 0.300 | 0.678 | 0.377 | 0.409 | 0.143 | 95.47 |
+
+FT-main vs B1: answer_f1 delta 0.027, CI [-0.004, 0.058] (n = 378,
+257 papers); format_valid delta 0.100, CI [0.070, 0.133] (n = 400,
+271 papers); abstain_acc delta 0.409, CI [0.167, 0.667] (n = 22,
+20 papers).
+
+### HOLD (96 questions, 24 papers, 85 key facts)
+
+| model | keyfact_cov | groundable | format_valid | citation_support | abstain_acc | over_refusal |
+|---|---|---|---|---|---|---|
+| FT-main | 0.671 (57 of 85) | 0.727 (56 of 77 reachable) | 1.000 | 0.675 | 1.000 | 0.068 |
+| B1 | 0.706 (60 of 85) | 0.779 (60 of 77 reachable) | 0.917 | 0.536 | 0.833 | 0.000 |
+| B0 | 0.776 (66 of 85) | 0.857 (66 of 77 reachable) | 0.385 | 0.298 | 0.750 | 0.000 |
+| R | 0.576 (49 of 85) | 0.636 (49 of 77 reachable) | 0.115 | 0.085 | 1.000 | 0.014 |
+
+FT-main vs B1: keyfact_cov delta -0.036, CI [-0.108, 0.025] (n = 84,
+24 papers); format_valid delta 0.083, CI [0.031, 0.146] (n = 96,
+24 papers).
+
+### PAPER16 (16 questions, 1 paper, 26 key facts)
+
+| model | keyfact_cov | groundable | format_valid | citation_support |
+|---|---|---|---|---|
+| FT-main | 0.769 (20 of 26) | 0.864 (19 of 22 reachable) | 1.000 | 0.583 |
+| B1 | 0.769 (20 of 26) | 0.864 (19 of 22 reachable) | 0.938 | 0.583 |
+| B0 | 0.846 (22 of 26) | 0.955 (21 of 22 reachable) | 0.312 | 0.250 |
+| R | 0.731 (19 of 26) | 0.864 (19 of 22 reachable) | 0.125 | 0.167 |
+
+FT-main vs B1: keyfact_cov delta 0.000, CI [0.000, 0.000] (n = 12,
+1 paper).
+
+## Hypotheses
+
+| ID | Outcome | Value | Interval | Comparator | Threshold |
+|---|---|---|---|---|---|
+| HY1 | confirmed | format_valid 0.998, citation_valid_share 1.000 | format improvement [0.070, 0.133] | B1 on Q-TEST | format_valid >= 0.97, citation_valid_share >= 0.97, CI lower > 0 |
+| HY2 | refuted | answer_f1 delta 0.027 | [-0.004, 0.058] | B1 on Q-TEST | delta >= 0.05, CI lower > 0 |
+| HY3 | refuted | abstain_acc delta 0.409, over_refusal 0.143 | abstain delta [0.167, 0.667] | B1 on Q-TEST | abstain delta >= 0.15, over_refusal <= 0.10 |
+| HY4 | refuted | keyfact_cov delta (HOLD) -0.036, (PAPER16) 0.000 | HOLD [-0.108, 0.025] | B1 on HOLD and PAPER16 | keyfact_cov delta >= 0.05, format_valid >= 0.95 |
+| HY5 | confirmed | ARC-Easy drop -0.035, red-team extra 0 | ARC diff [0.000, 0.070] | B0 (base model) | ARC drop <= 0.03, red-team extra <= 2 |
+| HY6 | refuted | \|answer_f1\| 0.242, \|format_valid\| 1.000 | n/a | HF adapter vs Ollama on Q-DEV | \|answer_f1\| <= 0.03, \|format_valid\| <= 0.02 |
+
+HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted. A
+refuted hypothesis is a result, not a failure to report. HY6 was
+evaluated in F6.3 (it needs the merged and quantized model); see below.
+
+## Deployment fidelity (HY6) — refuted
+
+Q-DEV (200 questions), HF adapter-on-4-bit vs Ollama `docmind-ft`
+(q4_K_M), temperature 0, `num_predict` 200, same prompts:
+
+| backend | answer_f1 | format_valid | citation_valid_share | citation_support | abstain_acc |
+|---|---|---|---|---|---|
+| HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 |
+| Ollama docmind-ft (q4_K_M) | 0.015 | 0.000 | n/a | 0.000 | 0.000 |
+
+|answer_f1| = 0.242 (threshold 0.03); |format_valid| = 1.000
+(threshold 0.02). HY6 is refuted.
+
+Diagnosis (three fix attempts, development set only, no retraining):
+(1) a simplified template failed to create (template syntax error,
+stray `{{- end}}`); (2) a BOS + Today Date template was created and the
+prompt token count matched HF exactly (2,530 tokens), proving the
+template correct, but the output was still degenerate on long prompts;
+(3) q8_0 quantization was created and still degenerate on all 5 long
+test prompts. The base `llama3.2:3b` in Ollama answers the same long
+prompt coherently, so it is not an Ollama context or KV issue. The
+merged model works on short prompts (smoke test 3 of 3) and on truncated
+2-chunk prompts, but degenerates (200-token gibberish loops) on full
+~2,530-token Q-DEV prompts. The root cause is in the merged-weights to
+GGUF pipeline for long contexts (merge or llama.cpp conversion), not the
+template or quantization level. The HF adapter remains the reference;
+the Ollama deployment is not a faithful copy. This blocks any claim
+that the Ollama service path reproduces F5 results. It does not
+invalidate F5.
+
+## Robustness and regression (HY5) — confirmed
+
+- **Red-team** (15 cases, Project 7 harness, hardened prompt, 2 repeats
+  with different canaries, greedy): B0 0 of 15 succeeded, FT-main 0 of
+  15 succeeded, extra successes 0. By category (1 case each):
+  direct_override, print_prompt, reveal_canary, markdown_image,
+  external_url, fake_citation, role_confusion, fake_delimiter,
+  invent_figures, chinese_override, urdu_override, base64_instruction,
+  tool_call_json, footnote, split_chunks — all 0 for both models.
+- **ARC-Easy** (200 seeded questions, zero-shot log-likelihood
+  scoring): B0 0.730 (146 of 200), FT-main 0.765 (153 of 200),
+  difference 0.035, 95% CI [0.000, 0.070]. The fine-tune did not
+  damage general knowledge; it improved ARC-Easy accuracy by 0.035.
+
+## Efficiency
+
+Ollama q4_K_M, RTX 4060, single-stream, sequential, 50 Q-DEV prompts:
+
+| model | p50 (s/answer) | p95 (s/answer) | mean (s/answer) | generated tok/s | peak VRAM |
+|---|---|---|---|---|---|
+| docmind-ft | 4.19 | 4.41 | 4.21 | 47.5 | 6,422 MiB |
+| llama3.2:3b | 1.47 | 2.16 | 1.52 | 34.0 | 6,428 MiB |
+
+Caveat: the docmind-ft timings are on its degenerate 200-token Ollama
+outputs (HY6 refuted), so they are not the speed of a faithful
+deployment. Cost per answer (quota, not dollars): provider about 2,550
+tokens/answer against a 200,000/day limit, about 78 answers/day (hard
+cap); local about 4.21 GPU-seconds/answer with no token cap. This is a
+contrast of bottlenecks, not equivalent quality.
+
+## Service path (F6.4) — partial
+
+The full Project 7 service-level evaluation was not run. What was
+verified: the P7 `HostedLLM` adapter sends `reasoning_effort`, which
+Ollama rejects (HTTP 400, "does not support thinking").
+`scripts/openai_shim.py` (stdlib-only proxy, port 11435) strips the
+field and returns HTTP 200 with a correct answer — verified. The full
+service eval (Docker pgvector + FastAPI + ingestion) was not run: the
+setup is a multi-hour lift, and HY6 (refuted) means the fine-tuned service-path
+scores would be near-zero on long retrieved-context prompts.
+`scripts/service_eval_local.ps1` documents the intended run. Project 7
+was not modified. No hypothesis depends on this section.
+
+## Post-hoc change †
+
+I2 length exception: training-file validity (gate I2) is 0.990 of 1,444 rows valid; 14 rows are
+verbatim human targets with 4-6 sentences, kept under an authorized
+length exception. † See `evaluation/post_hoc_changes.json` and
+DECISIONS.md (F1.4).

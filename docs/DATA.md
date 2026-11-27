@@ -137,3 +137,42 @@ checks pass (`scripts/check_leakage.py`, exit 0; report in
 3. **13-gram matches**: zero exact 13-gram matches between any train row
    (5,204,916 instances; 1,586,838 distinct) and any HOLD/PAPER16 question,
    gold answer or key fact (195 distinct eval 13-grams).
+
+## F1.3 teacher pilot (2026-11-15)
+
+Teacher: local `qwen3:8b` through Ollama (`think: false`, temperature
+0.2, `num_ctx` 4096, `num_predict` 160, fixed seed, one request at a
+time). License: Apache-2.0. Input is the student's prompt plus a hint
+block after the question: the human reference answer and the supporting
+chunk ids. The student never sees the hint.
+
+Verification filter V1-V4 (a teacher answer is kept only if all hold):
+V1 format (valid citations only, at most 90 words, no hint wording, no
+canary); V2 cites at least one gold chunk; V3 correctness against the
+human answer (yes/no same polarity as the first word, otherwise maximum
+token-F1 over annotators at least 0.30); V4 not a near-copy (no run of
+more than 40 identical consecutive words with any chunk).
+
+Pilot (150 examples): pass rate 0.558 on gold rows; rubric audit of 25
+accepted answers found 23 of 25 acceptable (every claim supported by a
+cited chunk, cited chunks are the ones that support the claim, answers
+the question asked, does not mention a reference answer/hint/expert,
+one to three sentences). The pre-registered bar (pass rate at least
+0.45 and at least 23 of 25 acceptable) was met, so training uses
+distilled targets. Full build: 2,372 prompts, kept 1,444, dropped 928;
+failed rules V3 820, V2 72, V1 29, V4 6.
+
+## F4 training data (2026-11-26)
+
+The main run used a max_length filter (filter, never truncate) because
+long rows do not fit the 8 GB card for training:
+
+| File | Rows | Dropped | Notes |
+|---|---|---|---|
+| `data/train_f4_2816.jsonl` | 1,423 | 21 | Tried first; failed 4 times (eval OOM, then training OOM) |
+| `data/train_f4_2560.jsonl` | 1,318 | 126 | The file actually trained on; canary passed (6 of 6 steps, peak VRAM 6.72 GB) |
+
+The 2560 set is a subset of `data/train.jsonl` filtered by token length
+(measured with the real tokenizer); the training configuration
+(`configs/train_main.yaml`) keeps max_length 3072, so I2 keeps all
+1,318 rows. The 2816 set's I2 valid share was 1.000 and I3 20 of 20.

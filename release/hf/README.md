@@ -47,10 +47,12 @@ until HY6 is fixed. See the project F6 report for the full diagnosis.
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
+
 base = AutoModelForCausalLM.from_pretrained(
     "meta-llama/Llama-3.2-3B-Instruct",
     revision="0cb88a4f764b7a12671c53f0838cd831a0843b95",
-    load_in_4bit=True, device_map="auto",
+    load_in_4bit=True,
+    device_map="auto",
 )
 model = PeftModel.from_pretrained(base, "path/to/this/adapter")
 ```
