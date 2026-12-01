@@ -1,0 +1,25 @@
+# CI import-smoke environment (Linux, Python 3.10): the ML stack at the
+# locked versions with CPU torch. Proves the training/eval modules
+# import; the full GPU stack is proven by the laptop fresh-venv install
+# of requirements-lock.txt (P0-4, 2026-12-01). bitsandbytes is excluded:
+# it is CUDA-only and is not imported at module level (BitsAndBytesConfig
+# is imported from transformers inside functions).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+transformers==5.16.1
+trl==1.12.0
+peft==0.20.0
+accelerate==1.14.0
+datasets==5.0.1
+safetensors==0.8.0
+huggingface_hub==1.29.0
+fastembed==0.9.1
+pypdf==7.1.0
+openai==3.51.0
+requests==2.34.2
+python-dotenv==1.2.4
+pydantic-settings==2.15.0
+prometheus_client==0.26.0
+numpy==2.2.6
+PyYAML==6.0.3
+tqdm==4.70.0
