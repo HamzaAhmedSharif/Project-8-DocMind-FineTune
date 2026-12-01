@@ -194,6 +194,56 @@ def build_block() -> str:
     lines.append("A refuted hypothesis is a result, not a failure to report.")
     lines.append("")
 
+    # ---- Measurement correction (abstention scorer) ----
+    corr = load("abstention_correction.json")
+    cpms = corr["per_model_split"]
+    lines.append("### Measurement correction \u2020 (abstention scorer, 2026-12-01)")
+    lines.append("")
+    lines.append(
+        "The filed abstain_acc and over_refusal used a vendored rule that counted any "
+        "negation phrase anywhere in an output as an abstention, so ordinary answers "
+        "containing phrases such as \u201cis not\u201d were scored as refusals. The abstention "
+        "measurement correction \u2020 recomputes every model and set from the sealed raw "
+        "outputs under a corrected primary rule (the exact abstention sentence, or a "
+        "first sentence of at most 25 words matching the refusal phrases in an output "
+        "of at most 40 words with no [cN] citation); the strict rule (exact sentence "
+        "only) is a sensitivity and gives the same HY3 delta (HY3 stays refuted on "
+        "over_refusal, as shown below). Nothing was regenerated. "
+        "The tables above stay as the pre-registered record; corrected values are "
+        "marked \u2020. See `evaluation/results/abstention_correction.json` and `DECISIONS.md`."
+    )
+    lines.append("")
+    lines.append(
+        "| model (Q-TEST) | abstain_acc filed \u2192 corrected \u2020 | "
+        "over_refusal filed \u2192 corrected \u2020 | "
+        "citation_support filed \u2192 corrected \u2020 |"
+    )
+    lines.append("|---|---|---|---|")
+    for model, label in (("ft_main", "FT-main"), ("b1", "B1"), ("b0", "B0")):
+        r = cpms[f"{model}_qtest"]["rules"]
+        lines.append(
+            f"| {label} | {f3(r['original']['abstain_acc'])} "
+            f"\u2192 {f3(r['primary']['abstain_acc'])} | "
+            f"{f3(r['original']['over_refusal'])} "
+            f"\u2192 {f3(r['primary']['over_refusal'])} | "
+            f"{f3(r['original']['citation_support'])} "
+            f"\u2192 {f3(r['primary']['citation_support'])} |"
+        )
+    lines.append("")
+    hy3c = corr["hy3_by_halves"]["primary"]
+    lines.append(
+        f"HY3 by halves under the correction: abstain_acc delta "
+        f"{f3(hy3c['abstain_acc_delta_ft_minus_b1'])}, CI "
+        f"{fmt_ci(hy3c['ci_low'], hy3c['ci_high'])} (n = {hy3c['n_questions']}, "
+        f"{hy3c['n_papers']} papers) \u2014 the abstention gain is real and larger than filed; "
+        f"over_refusal {f3(hy3c['ft_over_refusal'])} still exceeds the 0.10 cap, so HY3 "
+        f"stays refuted. HY1 is unaffected: FT-main citation_valid_share stays 1.000 "
+        f"(B1 0.928 \u2192 0.930), so HY1 stays confirmed. On HOLD, abstain_acc corrects to "
+        f"FT-main 1.000, B1 0.750, B0 0.250, R 1.000 (filed 1.000, 0.833, 0.750, 1.000) "
+        f"and R over_refusal corrects to 0.000 (filed 0.014)."
+    )
+    lines.append("")
+
     # ---- Deployment fidelity (HY6, refuted) ----
     lines.append(
         "### Deployment fidelity HY6 — refuted (Q-DEV, 200 questions; HF adapter vs Ollama)"

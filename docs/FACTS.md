@@ -127,6 +127,15 @@ DECISIONS.md (F1.4). †
 | FT-main over_refusal | 0.143 | On answerable questions with gold in context (47 of 328) | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 over_refusal | 0.034 | On answerable questions with gold in context (11 of 328) | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B0 over_refusal | 0.143 | On answerable questions with gold in context (47 of 328) | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
+| FT-main over_refusal † | 0.140 | abstention measurement correction: 46 of 328 under the corrected primary rule (filed 0.143, 47 of 328) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B1 abstain_acc † | 0.091 | abstention measurement correction: 2 of 22 (filed 0.227, 5 of 22) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B1 over_refusal † | 0.009 | abstention measurement correction: 3 of 328 (filed 0.034, 11 of 328) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B0 abstain_acc † | 0.045 | abstention measurement correction: 1 of 22 (filed 0.409, 9 of 22) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B0 over_refusal † | 0.000 | abstention measurement correction: 0 of 328 (filed 0.143, 47 of 328) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| FT-main citation_support † | 0.643 | abstention measurement correction (filed 0.645) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B0 citation_support † | 0.372 | abstention measurement correction (filed 0.377) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B1 citation_valid_share † | 0.930 | abstention measurement correction (filed 0.928) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B0 citation_valid_share † | 0.696 | abstention measurement correction (filed 0.678) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
 | FT-main mean words | 24.28 | Mean answer length in words | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 mean words | 31.22 | Mean answer length in words | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B0 mean words | 95.47 | Mean answer length in words | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
@@ -137,6 +146,7 @@ DECISIONS.md (F1.4). †
 | FT-main vs B1 answer_f1 delta | 0.027 | Paired difference, 95% CI [-0.004, 0.058], n = 378 questions, 257 papers | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main vs B1 format_valid delta | 0.100 | Paired difference, 95% CI [0.070, 0.133], n = 400 questions, 271 papers | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main vs B1 abstain_acc delta | 0.409 | Paired difference, 95% CI [0.167, 0.667], n = 22 questions, 20 papers | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
+| FT-main vs B1 abstain_acc delta † | 0.545 | abstention measurement correction: paired difference under the corrected primary rule, 95% CI [0.333, 0.800], n = 22 questions, 20 papers (filed 0.409, CI [0.167, 0.667]) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
 | FT-main vs B0 answer_f1 delta | 0.116 | Paired difference, 95% CI [0.087, 0.145], n = 378 questions, 257 papers | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | Q-TEST failures (FT-main) | 281 of 400 | Strict failure definition (answer_f1 < 0.5, or unanswerable not abstained on, or format error) | `evaluation/results/error_analysis.json` | e9432b5 | 2026-11-27 |
 | Q-TEST failure counts | wrong_answer 118, citation_error 66, over_refusal 47, retrieval_miss 28, other 21, format_error 1 | Taxonomy counts over all 281 failures | `evaluation/results/error_analysis.json` | e9432b5 | 2026-11-27 |
@@ -171,6 +181,9 @@ DECISIONS.md (F1.4). †
 | B1 over_refusal (HOLD) | 0.000 | On answerable questions with gold in context | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B0 over_refusal (HOLD) | 0.000 | On answerable questions with gold in context | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | R over_refusal (HOLD) | 0.014 | On answerable questions with gold in context | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
+| B1 abstain_acc (HOLD) † | 0.750 | abstention measurement correction: 9 of 12 (filed 0.833, 10 of 12) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| B0 abstain_acc (HOLD) † | 0.250 | abstention measurement correction: 3 of 12 (filed 0.750, 9 of 12) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| R over_refusal (HOLD) † | 0.000 | abstention measurement correction: 0 (filed 0.014) | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
 | FT-main mean words (HOLD) | 26.23 | Mean answer length in words | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 mean words (HOLD) | 26.90 | Mean answer length in words | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main vs B1 keyfact_cov delta (HOLD) | -0.036 | Paired difference, 95% CI [-0.108, 0.025], n = 84 questions, 24 papers | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
@@ -218,6 +231,9 @@ DECISIONS.md (F1.4). †
 | HY3 verdict | refuted | Abstain_acc delta 0.409 >= 0.15, but over_refusal 0.143 > 0.10 cap | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY3 abstain_acc delta | 0.409 | FT-main minus B1 abstain_acc on Q-TEST; 95% CI [0.167, 0.667] | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY3 over_refusal | 0.143 | FT-main over_refusal on Q-TEST; threshold <= 0.10 | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
+| HY3 verdict † | refuted | abstention measurement correction: abstain_acc delta 0.545 >= 0.15, but over_refusal 0.140 > 0.10 cap; HY3 stays refuted | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| HY3 abstain_acc delta † | 0.545 | abstention measurement correction: FT-main minus B1 abstain_acc on Q-TEST under the corrected primary rule; 95% CI [0.333, 0.800] | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
+| HY3 over_refusal † | 0.140 | abstention measurement correction: FT-main over_refusal on Q-TEST under the corrected primary rule; threshold <= 0.10 | `evaluation/results/abstention_correction.json` | 62209de | 2026-12-01 |
 | HY4 verdict | refuted | Keyfact_cov delta HOLD -0.036 < 0.05; PAPER16 0.000 < 0.05 | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY4 keyfact_cov delta (HOLD) | -0.036 | FT-main minus B1 keyfact_cov on HOLD; 95% CI [-0.108, 0.025] | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY4 keyfact_cov delta (PAPER16) | 0.000 | FT-main minus B1 keyfact_cov on PAPER16; 95% CI [0.000, 0.000] | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |

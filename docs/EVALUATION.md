@@ -322,6 +322,42 @@ HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted. A
 refuted hypothesis is a result, not a failure to report. HY6 was
 evaluated in F6.3 (it needs the merged and quantized model); see below.
 
+## Measurement correction † (abstention scorer, 2026-12-01)
+
+The filed abstain_acc and over_refusal used a vendored rule that counted
+any negation phrase anywhere in an output as an abstention, so ordinary
+answers containing phrases such as "is not" were scored as refusals. The
+abstention measurement correction † recomputes every model and set from
+the sealed raw outputs under a corrected primary rule (the exact
+abstention sentence, or a first sentence of at most 25 words matching the
+refusal phrases in an output of at most 40 words with no [cN] citation);
+the strict rule (exact sentence only) is a sensitivity and gives the same
+HY3 delta (HY3 stays refuted on over_refusal, as shown below). Nothing
+was regenerated. The tables above stay as the
+pre-registered record; corrected values are marked †. The defect was
+demonstrated by a failing unit test written before the fix
+(`tests/test_metrics.py`); the corrected rule was committed before any
+recomputation. See `evaluation/results/abstention_correction.json`,
+`scripts/recompute_abstention.py` and `DECISIONS.md`.
+
+| model (Q-TEST) | abstain_acc filed → corrected † | over_refusal filed → corrected † | citation_support filed → corrected † |
+|---|---|---|---|
+| FT-main | 0.636 → 0.636 | 0.143 → 0.140 | 0.645 → 0.643 |
+| B1 | 0.227 → 0.091 | 0.034 → 0.009 | 0.443 → 0.443 |
+| B0 | 0.409 → 0.045 | 0.143 → 0.000 | 0.377 → 0.372 |
+
+HY3 by halves under the correction: abstain_acc delta 0.545, CI
+[0.333, 0.800] (n = 22, 20 papers) — the abstention gain is real and
+larger than filed; over_refusal 0.140 still exceeds the 0.10 cap, so HY3
+stays refuted. HY1 is unaffected: FT-main citation_valid_share stays
+1.000 (B1 0.928 → 0.930), so HY1 stays confirmed. On HOLD, abstain_acc
+corrects to FT-main 1.000, B1 0.750, B0 0.250, R 1.000 (filed 1.000,
+0.833, 0.750, 1.000) and R over_refusal corrects to 0.000 (filed 0.014).
+The base model's filed abstention was an artifact of the scorer: 71 of
+its Q-TEST outputs were reclassified, and its corrected over_refusal is
+0.000. The fine-tune's own numbers barely move, because it abstains with
+the exact sentence.
+
 ## Deployment fidelity (HY6) — refuted
 
 Q-DEV (200 questions), HF adapter-on-4-bit vs Ollama `docmind-ft`

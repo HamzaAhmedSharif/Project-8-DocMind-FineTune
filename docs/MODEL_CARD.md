@@ -67,6 +67,15 @@ Q-TEST (400 questions): FT-main answer_f1 0.338, format_valid 0.998,
 citation_valid_share 1.000, citation_support 0.645, abstain_acc 0.636,
 over_refusal 0.143. B1: 0.311, 0.898, 0.928, 0.443, 0.227, 0.034.
 
+The abstention measurement correction † (2026-12-01) recomputes
+abstain_acc and over_refusal from the sealed outputs under a corrected
+rule, because the filed scorer counted any negation phrase in an answer
+as an abstention. Corrected Q-TEST values: FT-main abstain_acc 0.636,
+over_refusal 0.140; B1 0.091, 0.009; B0 0.045, 0.000. The HY3
+abstain_acc delta corrects to 0.545, CI [0.333, 0.800], and
+over_refusal 0.140 still exceeds the 0.10 cap, so HY3 stays refuted.
+See `evaluation/results/abstention_correction.json`.
+
 HOLD (96 questions, 85 key facts): FT-main keyfact_cov 0.671 (57 of 85),
 groundable 0.727 (56 of 77 reachable), format_valid 1.000. B1: 0.706
 (60 of 85), 0.779 (60 of 77 reachable), 0.917.
