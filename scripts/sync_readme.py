@@ -144,16 +144,23 @@ def build_block() -> str:
         f"(n = {c['keyfact_cov']['n_questions']}, {c['keyfact_cov']['n_papers']} paper)."
     )
     lines.append("")
+    b0h = pms["b0_hold"]["keyfacts"]["keyfact_cov"]
+    fth = pms["ft_main_hold"]["keyfacts"]["keyfact_cov"]
+    b0p = pms["b0_paper16"]["keyfacts"]["keyfact_cov"]
+    ftp = pms["ft_main_paper16"]["keyfacts"]["keyfact_cov"]
+    b1h = pms["b1_hold"]["keyfacts"]["keyfact_cov"]
     lines.append(
         "The raw base model (B0, no format contract) covers more key facts "
-        "than the fine-tune: 0.776 vs 0.671 on HOLD and 0.846 vs 0.769 on "
-        "PAPER16. This is a terseness effect, not evidence that the base "
-        "model knows more: B0 answers average 95.47 words on Q-TEST against "
-        "FT-main's 24.28, so a long free-form answer mentions more facts "
-        "while violating the format contract (B0 format_valid 0.300 on "
-        "Q-TEST). The fine-tune trades coverage for short, cited, "
-        "format-valid answers; against the prompting baseline B1 (0.706 on "
-        "HOLD) it also covers less, which is why HY4 is refuted."
+        f"than the fine-tune: {f3(b0h)} vs {f3(fth)} on HOLD and "
+        f"{f3(b0p)} vs {f3(ftp)} on PAPER16. This is a terseness effect, "
+        "not evidence that the base model knows more: B0 answers average "
+        f"{pms['b0_qtest']['mean_answer_length']:.2f} words on Q-TEST against "
+        f"FT-main's {pms['ft_main_qtest']['mean_answer_length']:.2f}, so a "
+        "long free-form answer mentions more facts while violating the "
+        f"format contract (B0 format_valid {f3(pms['b0_qtest']['format_valid'])} "
+        "on Q-TEST). The fine-tune trades coverage for short, cited, "
+        f"format-valid answers; against the prompting baseline B1 ({f3(b1h)} "
+        "on HOLD) it also covers less, which is why HY4 is refuted."
     )
     lines.append("")
 
@@ -204,10 +211,10 @@ def build_block() -> str:
     lines.append("")
     lines.append("HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted.")
     lines.append(
-        "HY2's interval [-0.004, 0.058] includes zero, so the +0.027 "
-        "answer_f1 gain over B1 is not statistically distinguishable from "
-        "no gain at this sample size; HY2 is refuted on both the +0.05 bar "
-        "and the interval."
+        f"HY2's interval {fmt_ci(*hy['HY2']['answer_f1_delta_ci'])} includes "
+        f"zero, so the +{f3(hy['HY2']['answer_f1_delta'])} answer_f1 gain "
+        "over B1 is not statistically distinguishable from no gain at this "
+        "sample size; HY2 is refuted on both the +0.05 bar and the interval."
     )
     lines.append("A refuted hypothesis is a result, not a failure to report.")
     lines.append("")
