@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Llama 3.2](https://img.shields.io/badge/Built%20with-Llama%203.2-blue.svg)](https://llama.meta.com/llama-downloads/)
 
-A QLoRA fine-tune of Llama 3.2 3B for citation-grounded answering over retrieved text, evaluated against prompting baselines on public and held-out papers, served through Ollama behind the unchanged DocMind service; one model, one seed, small held-out set.
+A QLoRA fine-tune of Llama 3.2 3B that answers questions over retrieved text with chunk citations, or abstains when the evidence does not support an answer. Against a best-effort prompting baseline of the same model, the fine-tune makes outputs format-valid and citations checkable and abstains more accurately; its answer-quality gain is small and not statistically significant, and its key-fact coverage on held-out papers is below the prompting baseline's on the 96-question set and below the raw base model's on both held-out sets. One model, one seed, small held-out set. The Ollama deployment (q8_0) reproduces the adapter within tolerance on the development set after a post-hoc fix; the HF adapter is the reference for the reported results.
 
 ## What it is
 
@@ -14,7 +14,7 @@ Project 8 fine-tunes a small open model (Llama 3.2 3B Instruct, QLoRA, r=16) to 
 
 - Not a new retriever. Retrieval is the Project 7 dense setup (MiniLM embeddings, top-10 chunks from the question's own paper); the fine-tune only changes the generator.
 - Not a general chatbot. It answers only from the retrieved context it is given, in one to three sentences with citations, or abstains.
-- Not a production service. The original Ollama deployment did not faithfully reproduce the HF adapter (HY6 refuted); a post-hoc deployment remediation † now reproduces it within tolerance on Q-DEV. The HF adapter remains the reference for the reported results.
+- Not a production service. The original Ollama deployment did not faithfully reproduce the HF adapter (HY6 refuted); a post-hoc deployment remediation † (q8_0) now reproduces it within tolerance on Q-DEV. The HF adapter remains the reference for the reported results.
 - Not a claim about hallucination in general. The metrics measure citation validity and abstention, not hallucination.
 
 ## Results
@@ -60,6 +60,8 @@ FT-main vs B1: keyfact_cov delta -0.036, CI [-0.108, 0.025] (n = 84, 24 papers);
 
 FT-main vs B1: keyfact_cov delta 0.000, CI [0.000, 0.000] (n = 12, 1 paper).
 
+The raw base model (B0, no format contract) covers more key facts than the fine-tune: 0.776 vs 0.671 on HOLD and 0.846 vs 0.769 on PAPER16. This is a terseness effect, not evidence that the base model knows more: B0 answers average 95.47 words on Q-TEST against FT-main's 24.28, so a long free-form answer mentions more facts while violating the format contract (B0 format_valid 0.300 on Q-TEST). The fine-tune trades coverage for short, cited, format-valid answers; against the prompting baseline B1 (0.706 on HOLD) it also covers less, which is why HY4 is refuted.
+
 ### Hypotheses
 
 | ID | outcome | value | 95% CI | comparator | threshold |
@@ -72,6 +74,7 @@ FT-main vs B1: keyfact_cov delta 0.000, CI [0.000, 0.000] (n = 12, 1 paper).
 | HY6 | refuted | |answer_f1| 0.242, |format_valid| 1.000 | n/a | HF adapter vs Ollama on Q-DEV | |answer_f1| <= 0.03, |format_valid| <= 0.02 |
 
 HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted.
+HY2's interval [-0.004, 0.058] includes zero, so the +0.027 answer_f1 gain over B1 is not statistically distinguishable from no gain at this sample size; HY2 is refuted on both the +0.05 bar and the interval.
 A refuted hypothesis is a result, not a failure to report.
 
 ### Measurement correction † (abstention scorer, 2026-12-01)
@@ -86,7 +89,7 @@ The filed abstain_acc and over_refusal used a vendored rule that counted any neg
 
 HY3 by halves under the correction: abstain_acc delta 0.545, CI [0.333, 0.800] (n = 22, 20 papers) — the abstention gain is real and larger than filed; over_refusal 0.140 still exceeds the 0.10 cap, so HY3 stays refuted. HY1 is unaffected: FT-main citation_valid_share stays 1.000 (B1 0.928 → 0.930), so HY1 stays confirmed. On HOLD, abstain_acc corrects to FT-main 1.000, B1 0.750, B0 0.250, R 1.000 (filed 1.000, 0.833, 0.750, 1.000) and R over_refusal corrects to 0.000 (filed 0.014).
 
-### Deployment fidelity HY6 — refuted (Q-DEV, 200 questions; HF adapter vs Ollama)
+### Deployment fidelity HY6 — refuted (Q-DEV, 200 questions; HF adapter vs Ollama q4_K_M)
 
 | backend | answer_f1 | format_valid | citation_valid_share | citation_support | abstain_acc |
 |---|---|---|---|---|---|
@@ -114,6 +117,7 @@ ARC-Easy (200 seeded questions): B0 0.730 (146 of 200), FT-main 0.765 (153 of 20
 ### Efficiency
 
 Ollama q4_K_M, RTX 4060, 50 Q-DEV prompts: docmind-ft p50 4.19 s, p95 4.41 s per answer; llama3.2:3b p50 1.47 s, p95 2.16 s.
+Caveat: the docmind-ft q4_K_M timings are on degenerate 200-token outputs (HY6 refuted), so they are not the speed of a faithful deployment; the remediated q8_0 deployment's timings are in the deployment remediation subsection above.
 Cost per answer (quota, not dollars): provider about 2,550 tokens/answer against a 200,000/day limit, about 78 answers/day (hard cap); local about 4.21 GPU-seconds/answer with no token cap. This is a contrast of bottlenecks, not equivalent quality.
 
 ### Post-hoc change †
@@ -191,7 +195,7 @@ The merge takes under a minute on CPU (about 6.5 GB RAM). Before importing, the 
 - One base model, one seed (20261207), one training recipe; no ablation was trained, so the distillation and data-size effects are unknown.
 - The held-out set is small (96 questions, 24 papers) and was authored by an agent with scripted verification and a human spot check.
 - QASPER is a public benchmark a base model may have seen; contamination cannot be ruled out on Q-TEST.
-- The fine-tune improves format, citation validity and abstention accuracy, but did not clear the pre-registered bars for answer-quality gain (HY2), over-refusal (HY3) or keyfact coverage on held-out papers (HY4).
+- The fine-tune improves format, citation validity and abstention accuracy, but did not clear the pre-registered bars for answer-quality gain (HY2 refuted; the gain's interval includes zero), over-refusal (HY3 refuted) or keyfact coverage on held-out papers (HY4 refuted).
 - The original Ollama deployment degenerated on long prompts (HY6 refuted) because the GGUF conversion dropped the Llama 3 rope metadata; the deployment remediation † fixes the artifact and meets the HY6 thresholds on Q-DEV, post-hoc. The fidelity claim is Q-DEV-only and q8_0-specific.
 - Dev-loss evaluation was disabled during the main training run to fit the 8 GB card, so training-health gate TH2 (development loss) was not measured for F4.
 - No claim is made for languages, document types or domains not evaluated.

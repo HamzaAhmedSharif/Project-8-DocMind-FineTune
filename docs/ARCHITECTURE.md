@@ -13,7 +13,7 @@ QASPER train/dev/test ──> data builder (chunk 150/25, MiniLM retrieval, gold
                                                   │
                                                   └──> adapter (runs/ft-main)
                                                             │
-                                                            ├──> merge bf16, Ollama quantize q4_K_M
+                                                            ├──> merge bf16, Ollama quantize q8_0
                                                             │         │
                                                             │         └──> Ollama /v1 endpoint
                                                             │                   │
@@ -49,10 +49,12 @@ models and the teacher see identical inputs.
    greedy decoding, batch size 1, one JSON line per question with the raw
    output, token counts, seconds, canary, model id and revision.
 6. **Deployment** merges the adapter into bf16 weights and imports them
-   into Ollama as `docmind-ft` (q4_K_M). HY6 is refuted: the Ollama
-   deployment does not faithfully reproduce the HF adapter on long prompts,
-   so the HF adapter is the reference and the Ollama path is not a
-   faithful copy.
+   into Ollama as `docmind-ft` (q8_0). The original q4_K_M artifact did
+   not faithfully reproduce the HF adapter on long prompts (HY6 refuted)
+   because its GGUF lacked the Llama 3 rope metadata; the post-hoc
+   deployment remediation † restores the rope fields and meets both
+   HY6 thresholds on Q-DEV (|answer_f1| 0.011, |format_valid| 0.000).
+   The HF adapter remains the reference for the reported results.
 
 ## Why each choice (links to DECISIONS.md)
 
@@ -110,7 +112,11 @@ models and the teacher see identical inputs.
   (eval OOM, then training OOM), so the 2560 set (1,318 rows) was used.
   Filter, never truncate. (DECISIONS.md, F4: "F4 max_length cutoff 2816"
   and the F4 completion record.)
-- **Ollama deployment is not faithful (HY6 refuted).** Three fix
-  attempts (template, BOS+date template, q8_0 quantization) failed to
-  restore fidelity on long prompts. The HF adapter remains the reference.
-  (DECISIONS.md, F6: "F6 merge, Ollama, deployment fidelity".)
+- **Ollama deployment: HY6 refuted, then remediated post-hoc.** Three
+  F6 fix attempts (template, BOS+date template, q8_0 quantization)
+  failed because the GGUF conversion dropped the Llama 3 rope metadata
+  (transformers 5.x `rope_parameters` vs Ollama's importer). The
+  deployment remediation † restores the rope fields, rebuilds at
+  q8_0, and meets both HY6 thresholds on Q-DEV; HY6 stays refuted as
+  pre-registered. The HF adapter remains the reference.
+  (DECISIONS.md, F6 and the P0-2 note.)

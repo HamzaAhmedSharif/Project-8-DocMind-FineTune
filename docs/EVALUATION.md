@@ -200,6 +200,14 @@ across 24 papers give a coarser but more trustworthy read. All intervals in
 test_metrics.json are paper-cluster bootstrap intervals, which account for
 the within-paper correlation.
 
+These numbers are not comparable to published QASPER results. The
+official QASPER task gives the model the full paper and scores the
+full test set; here the generator sees only the top-10 retrieved
+chunks from the question's own paper, Q-TEST is a 400-question subset,
+and answer_f1 is token-level F1 over the answerable questions with
+citation quality scored separately. No comparison to published
+figures is made anywhere in this project.
+
 ## (h) Key-fact tables
 
 ### HOLD (96 questions, 85 key facts, groundable ceiling 77)
@@ -222,6 +230,17 @@ the within-paper correlation.
 provided context (FT-main: 1 on HOLD, 1 on PAPER16; B1: 0 on HOLD, 1 on
 PAPER16). The single FT-main HOLD bleed is a fact the model knew from
 pre-training and stated without a supporting chunk.
+
+The raw base model (B0, no format contract) covers more key facts than
+the fine-tune: 0.776 vs 0.671 on HOLD and 0.846 vs 0.769 on PAPER16.
+This is a terseness effect, not evidence that the base model knows
+more: B0's answers average 95.47 words on Q-TEST against FT-main's
+24.28, so a long free-form answer mentions more facts while violating
+the format contract (B0 format_valid 0.300 on Q-TEST). The fine-tune
+trades coverage for short, cited, format-valid answers. Against the
+prompting baseline B1 (0.706 on HOLD) the fine-tune also covers less,
+which is why HY4 is refuted: on held-out papers the fine-tune's gains
+are format, citation validity, and abstention, not coverage.
 
 ## Design
 
@@ -316,9 +335,12 @@ FT-main vs B1: keyfact_cov delta 0.000, CI [0.000, 0.000] (n = 12,
 | HY3 | refuted | abstain_acc delta 0.409, over_refusal 0.143 | abstain delta [0.167, 0.667] | B1 on Q-TEST | abstain delta >= 0.15, over_refusal <= 0.10 |
 | HY4 | refuted | keyfact_cov delta (HOLD) -0.036, (PAPER16) 0.000 | HOLD [-0.108, 0.025] | B1 on HOLD and PAPER16 | keyfact_cov delta >= 0.05, format_valid >= 0.95 |
 | HY5 | confirmed | ARC-Easy drop -0.035, red-team extra 0 | ARC diff [0.000, 0.070] | B0 (base model) | ARC drop <= 0.03, red-team extra <= 2 |
-| HY6 | refuted | \|answer_f1\| 0.242, \|format_valid\| 1.000 | n/a | HF adapter vs Ollama on Q-DEV | \|answer_f1\| <= 0.03, \|format_valid\| <= 0.02 |
+| HY6 | refuted | \|answer_f1\| 0.242, \|format_valid\| 1.000 | n/a | HF adapter vs Ollama (q4_K_M) on Q-DEV | \|answer_f1\| <= 0.03, \|format_valid\| <= 0.02 |
 
-HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted. A
+HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted. HY2's
+interval [-0.004, 0.058] includes zero, so the +0.027 answer_f1 gain
+over B1 is not statistically distinguishable from no gain at this
+sample size; HY2 is refuted on both the +0.05 bar and the interval. A
 refuted hypothesis is a result, not a failure to report. HY6 was
 evaluated in F6.3 (it needs the merged and quantized model); see below.
 

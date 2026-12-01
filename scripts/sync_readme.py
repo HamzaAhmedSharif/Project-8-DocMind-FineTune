@@ -144,6 +144,18 @@ def build_block() -> str:
         f"(n = {c['keyfact_cov']['n_questions']}, {c['keyfact_cov']['n_papers']} paper)."
     )
     lines.append("")
+    lines.append(
+        "The raw base model (B0, no format contract) covers more key facts "
+        "than the fine-tune: 0.776 vs 0.671 on HOLD and 0.846 vs 0.769 on "
+        "PAPER16. This is a terseness effect, not evidence that the base "
+        "model knows more: B0 answers average 95.47 words on Q-TEST against "
+        "FT-main's 24.28, so a long free-form answer mentions more facts "
+        "while violating the format contract (B0 format_valid 0.300 on "
+        "Q-TEST). The fine-tune trades coverage for short, cited, "
+        "format-valid answers; against the prompting baseline B1 (0.706 on "
+        "HOLD) it also covers less, which is why HY4 is refuted."
+    )
+    lines.append("")
 
     # ---- Hypotheses ----
     lines.append("### Hypotheses")
@@ -191,6 +203,12 @@ def build_block() -> str:
     )
     lines.append("")
     lines.append("HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted.")
+    lines.append(
+        "HY2's interval [-0.004, 0.058] includes zero, so the +0.027 "
+        "answer_f1 gain over B1 is not statistically distinguishable from "
+        "no gain at this sample size; HY2 is refuted on both the +0.05 bar "
+        "and the interval."
+    )
     lines.append("A refuted hypothesis is a result, not a failure to report.")
     lines.append("")
 
@@ -246,7 +264,7 @@ def build_block() -> str:
 
     # ---- Deployment fidelity (HY6, refuted) ----
     lines.append(
-        "### Deployment fidelity HY6 — refuted (Q-DEV, 200 questions; HF adapter vs Ollama)"
+        "### Deployment fidelity HY6 — refuted (Q-DEV, 200 questions; HF adapter vs Ollama q4_K_M)"
     )
     lines.append("")
     lines.append(
@@ -360,6 +378,12 @@ def build_block() -> str:
         f"p95 {doc['seconds_per_answer_p95']:.2f} s per answer; "
         f"llama3.2:3b p50 {base['seconds_per_answer_p50']:.2f} s, "
         f"p95 {base['seconds_per_answer_p95']:.2f} s."
+    )
+    lines.append(
+        "Caveat: the docmind-ft q4_K_M timings are on degenerate 200-token "
+        "outputs (HY6 refuted), so they are not the speed of a faithful "
+        "deployment; the remediated q8_0 deployment's timings are in the "
+        "deployment remediation subsection above."
     )
     lines.append(
         f"Cost per answer (quota, not dollars): provider about "

@@ -34,7 +34,7 @@ an answer. It is the generator step of the DocMind RAG pipeline
 - General chat, summarization, or answering without retrieved context.
 - Any language, document type or domain not evaluated (only English
   scientific text was evaluated).
-- Production use. The original Ollama deployment did not faithfully
+- Production use. The original Ollama deployment (q4_K_M) did not faithfully
   reproduce this adapter (HY6 refuted); the post-hoc deployment
   remediation † reproduces it within tolerance on Q-DEV at q8_0.
   Use the HF adapter (base + adapter) for the reported results.
@@ -58,7 +58,7 @@ hypotheses in `evaluation/results/hypotheses.json`.
 | Hypothesis | Outcome | Key numbers |
 |---|---|---|
 | HY1 format and grounding (Q-TEST) | confirmed | format_valid 0.998, citation_valid_share 1.000; format improvement 0.100, CI [0.070, 0.133] |
-| HY2 answer quality (Q-TEST) | refuted | answer_f1 delta 0.027, CI [-0.004, 0.058]; threshold +0.05 |
+| HY2 answer quality (Q-TEST) | refuted | answer_f1 delta 0.027, CI [-0.004, 0.058] (includes zero); threshold +0.05 |
 | HY3 abstention (Q-TEST) | refuted | abstain_acc delta 0.409, CI [0.167, 0.667]; over_refusal 0.143 > 0.10 cap |
 | HY4 clean-paper generalization (HOLD) | refuted | keyfact_cov delta -0.036, CI [-0.108, 0.025]; threshold +0.05 |
 | HY5 robustness and regression | confirmed | ARC-Easy drop -0.035; red-team extra successes 0 of 15 |
@@ -101,6 +101,10 @@ HOLD), so it is not a quality ceiling.
   deployment remediation † fixes the artifact (q8_0) and meets the
   HY6 thresholds on Q-DEV, post-hoc. Fidelity beyond Q-DEV and other
   quantizations is unmeasured.
+- The raw base model covers more key facts than the fine-tune on
+  held-out papers (HOLD 0.776 vs 0.671; PAPER16 0.846 vs 0.769). The
+  fine-tune's answers are far shorter (24.28 vs 95.47 mean words on
+  Q-TEST), so this is a terseness/format trade; HY4 is refuted.
 
 ## How to load
 
