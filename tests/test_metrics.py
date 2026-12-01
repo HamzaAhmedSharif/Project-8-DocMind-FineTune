@@ -29,6 +29,8 @@ from docmind_ft.metrics import (
     gold_recall,
     hold_fact_in_text,
     is_abstention,
+    is_abstention_primary,
+    is_abstention_strict,
     mean_answer_length,
     paired_paper_bootstrap,
     paper16_fact_in_text,
@@ -138,8 +140,7 @@ def test_abstention_positive(output):
     assert is_abstention(output)
 
 
-@pytest.mark.parametrize(
-    "output",
+@pytest.mark.parametrize("output",
     [
         "The answer is 42.",
         "Yes, it does.",
@@ -156,7 +157,30 @@ def test_abstention_positive(output):
 def test_abstention_negative(output):
     assert not is_abstention(output)
 
+@pytest.mark.parametrize(
+    "output,expected",
+    [
+        (NO_EVIDENCE_ANSWER, True),
+        ("The model is not large but it is fast [c1].", False),
+        ("There is no evidence for that claim.", True),
+        ("There is no evidence for that claim. The model uses 8 heads [c1].", False),
+    ],
+)
+def test_abstention_primary(output, expected):
+    assert is_abstention_primary(output) is expected
 
+
+@pytest.mark.parametrize(
+    "output,expected",
+    [
+        (NO_EVIDENCE_ANSWER, True),
+        ("There is no evidence for that claim.", False),
+        ("The model is not large but it is fast [c1].", False),
+    ],
+)
+def test_abstention_strict(output, expected):
+    assert is_abstention_strict(output) is expected
+    
 def test_empty_output_tests():
     assert not is_abstention("")
     assert citation_ids("").ids == ()

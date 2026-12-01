@@ -39,6 +39,7 @@ _SINGLE_CITATION = re.compile(r"c\d+")
 _ANY_CITATION = re.compile(r"\bc\d+\b", re.IGNORECASE)
 _FIRST_WORD = re.compile(r"[a-z]+")
 _PUNCTUATION = re.compile(r"[^\w\s]")
+_SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
 
 #: Normalization used by the vendored scorer, re-exported for tests.
 clean_text = clean
@@ -65,6 +66,40 @@ def strip_citations(text: str) -> str:
 def is_abstention(output: str) -> bool:
     """Exact vendored sentence or the vendored abstention rule."""
     return output.strip() == NO_EVIDENCE_ANSWER or _vendored_is_abstention(output)
+
+
+def _first_sentence(text: str) -> str:
+    """The text up to and including the first sentence terminator."""
+    match = _SENTENCE_END.search(text)
+    return text[: match.end()] if match else text
+
+
+def is_abstention_strict(output: str) -> bool:
+    """Sensitivity abstention rule (P0-1): the exact sentence only."""
+    return output.strip() == NO_EVIDENCE_ANSWER
+
+
+def is_abstention_primary(output: str) -> bool:
+    """Corrected abstention rule (P0-1).
+
+    The vendored rule counts any negation phrase anywhere in an output
+    as a refusal, which misclassifies answered text.  This rule counts
+    an output as an abstention only when it is the exact abstention
+    sentence, or when it is a short refusal: the first sentence (at
+    most 25 words) matches the vendored refusal phrases, the output
+    carries no ``[cN]`` citation, and the output is at most 40 words.
+    """
+    text = output.strip()
+    if text == NO_EVIDENCE_ANSWER:
+        return True
+    if _CITATION_MARKER.search(text):
+        return False
+    if len(text.split()) > 40:
+        return False
+    first_sentence = _first_sentence(text)
+    if len(first_sentence.split()) > 25:
+        return False
+    return _vendored_is_abstention(first_sentence)
 
 
 @dataclass(frozen=True)
