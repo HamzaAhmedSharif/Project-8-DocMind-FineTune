@@ -30,6 +30,25 @@ from docmind_ft.train import (  # noqa: E402, F401
 # Ensure repo root on path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
+LLAMA_TOKENIZER = "meta-llama/Llama-3.2-3B-Instruct"
+
+
+def load_llama_tokenizer():
+    """Load the Llama 3.2 3B tokenizer from the local HF cache.
+
+    Skips the calling test (does not fail it) when the tokenizer is
+    not cached locally: the repo is gated, so CI cannot download it
+    without a token and licence acceptance. On a machine with the
+    tokenizer cached (the dev laptop) the test runs for real.
+    """
+    import transformers
+
+    try:
+        return transformers.AutoTokenizer.from_pretrained(
+            LLAMA_TOKENIZER, local_files_only=True
+        )
+    except OSError as exc:
+        pytest.skip(f"Llama tokenizer not in local HF cache: {exc}")
 
 def test_parse_args_required():
     """--config is required; missing gives exit code 2."""
@@ -171,11 +190,9 @@ def test_build_example_conversational():
     Alignment is guaranteed by construction: labels = -100 for prompt positions,
     real ids for completion positions, and input_ids and labels always match in length.
     """
-    import transformers
-
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        "meta-llama/Llama-3.2-3B-Instruct", local_files_only=True
-    )
+    
+    tokenizer = load_llama_tokenizer()
+    
     prompt_msgs = [
         {"role": "user", "content": "Answer the question using only the evidence below."},
         {
@@ -204,11 +221,8 @@ def test_build_example_conversational():
 
 def test_build_example_length_ok():
     """build_example returns length_ok=True when input fits max_length."""
-    import transformers
+    tokenizer = load_llama_tokenizer()
 
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        "meta-llama/Llama-3.2-3B-Instruct", local_files_only=True
-    )
     prompt_msgs = [
         {"role": "user", "content": "Short prompt."},
         {"role": "user", "content": "Short completion."},
@@ -218,14 +232,9 @@ def test_build_example_length_ok():
     )
     assert length_ok is True
 
-
 def test_i2_check_runs():
     """I2 check runs to completion and returns a result dict."""
-    import transformers
-
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        "meta-llama/Llama-3.2-3B-Instruct", local_files_only=True
-    )
+    tokenizer = load_llama_tokenizer()
     result = run_i2_check(tokenizer, REPO_ROOT / "data" / "train.jsonl", max_length=3072)
     assert isinstance(result, dict)
     assert "rows_total" in result
@@ -237,11 +246,7 @@ def test_i2_check_runs():
 
 def test_i3_mask_check_runs():
     """I3 mask check runs to completion and returns a result dict."""
-    import transformers
-
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        "meta-llama/Llama-3.2-3B-Instruct", local_files_only=True
-    )
+    tokenizer = load_llama_tokenizer()
     result = run_i3_mask_check(
         tokenizer,
         REPO_ROOT / "data" / "train.jsonl",
@@ -259,11 +264,7 @@ def test_i3_mask_check_runs():
 
 def test_i3_mask_check_has_correct_fields():
     """Each per-example result has the expected fields."""
-    import transformers
-
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        "meta-llama/Llama-3.2-3B-Instruct", local_files_only=True
-    )
+    tokenizer = load_llama_tokenizer()
     result = run_i3_mask_check(
         tokenizer,
         REPO_ROOT / "data" / "train.jsonl",
