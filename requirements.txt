@@ -23,4 +23,4 @@ numpy==2.2.6
 PyYAML==6.0.3
 tqdm==4.70.0
 pytest==9.2.0
-ruff==0.17.5
+ruff==0.17.6
