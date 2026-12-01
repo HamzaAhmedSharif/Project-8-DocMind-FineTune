@@ -1,0 +1,1045 @@
+{
+  "sample": "100 trained items from data/train_f4_2560.jsonl, seed 20261207, excluding the 25 F1.3-audited items",
+  "method": "programmatic screen on all 100 (citation validity, abstention form, citation-support overlap, reference agreement); close read of 20 answerable items (10 screen-flagged, 10 spot-checks); all 21 unanswerable items carry the canonical abstention sentence",
+  "defects": 4,
+  "defect_kinds": {
+    "unsupported-citation": 4,
+    "wrong-answer": 0,
+    "wrong-abstention": 0,
+    "invalid-citation": 0
+  },
+  "defect_rate": 0.04,
+  "defect_rate_wilson95": [
+    0.016,
+    0.098
+  ],
+  "answerable_defect_rate": 0.05063291139240506,
+  "answerable_wilson95": [
+    0.02,
+    0.123
+  ],
+  "combined_with_f13_pilot": {
+    "defects": 6,
+    "n": 125,
+    "rate": 0.048,
+    "wilson95": [
+      0.022,
+      0.101
+    ]
+  },
+  "hamza_reads_pending": [
+    5,
+    15,
+    25,
+    35,
+    45,
+    55,
+    65,
+    75,
+    85,
+    95
+  ],
+  "date": "2026-12-01",
+  "verdicts": [
+    {
+      "n": 1,
+      "question_id": "3ee721c3531bf1b9a1356a40205d088c9a7a44fc",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 2,
+      "question_id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 3,
+      "question_id": "3a8d65eb8e1dbb995981a0e02d86ebf3feab107a",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 4,
+      "question_id": "39cfb8473c8be4e5d8ecc3227b800a10477c5f80",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 5,
+      "question_id": "88d9d32fb7a22943e1f4868263246731a1726e6e",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 6,
+      "question_id": "8051927f914d730dfc61b2dc7a8580707b462e56",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 7,
+      "question_id": "7b44bee49b7cb39cb7d5eec79af5773178c27d4d",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 8,
+      "question_id": "226ae469a65611f041de3ae545be0e386dba7d19",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 9,
+      "question_id": "09a993756d2781a89f7ec5d7992f812d60e24232",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 10,
+      "question_id": "21a96b328b43a568f9ba74cbc6d4689dbc4a3d7b",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "DEFECT",
+      "basis": "close-read",
+      "defect": "unsupported-citation: answer correct (No), cited chunk does not address the validation-set claim",
+      "hamza_read": false
+    },
+    {
+      "n": 11,
+      "question_id": "f6556d2a8b42b133eaa361f562745edbe56c0b51",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 12,
+      "question_id": "f103789b85b00ec973076652c639bd31c605381e",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 13,
+      "question_id": "846a1992d66d955fa1747bca9a139141c19908e8",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 14,
+      "question_id": "3b7798a6bce1a5faf411bb12e2e011dbab1e279d",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 15,
+      "question_id": "da4d25dd9de09d16168788bb02ad600f5b0b3ba4",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 16,
+      "question_id": "5b6aec1b88c9832075cd343f59158078a91f3597",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 17,
+      "question_id": "04a4b0c6c8bd4c170c93ea7ea1bf693965ef38f4",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "DEFECT",
+      "basis": "close-read",
+      "defect": "unsupported-citation: answer correct (Yes), cited chunk does not state the dataset language",
+      "hamza_read": false
+    },
+    {
+      "n": 18,
+      "question_id": "51aaec4c511d96ef5f5c8bae3d5d856d8bc288d3",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 19,
+      "question_id": "a779d452d11f368c66f7b51f7190d0fe9402f505",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 20,
+      "question_id": "b1ced2d6dcd1d7549be2594396cbda34da6c3bca",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 21,
+      "question_id": "351510da69ab6879df5ff5c7c5f49a8a7aea4632",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 22,
+      "question_id": "54fa5196d0e6d5e84955548f4ef51bfd9b707a32",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 23,
+      "question_id": "53640834d68cf3b86cf735ca31f1c70aa0006b72",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 24,
+      "question_id": "60fd7ef7986a5752b31d3bd12bbc7da6843547a4",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 25,
+      "question_id": "9bffc9a9c527e938b2a95ba60c483a916dbd1f6b",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 26,
+      "question_id": "f197e0f61f7980c64a76a3a9657762f1f0edb65b",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 27,
+      "question_id": "f887d5b7cf2bcc1412ef63bff4146f7208818184",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 28,
+      "question_id": "bea60603d78baeeb6df1afb53ed08d8296b42f1e",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 29,
+      "question_id": "c359ab8ebef6f60c5a38f5244e8c18d85e92761d",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 30,
+      "question_id": "6bc45d4f908672945192390642da5a2760971c40",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 31,
+      "question_id": "a65e5c97ade6e697ec10bcf3c3190dc6604a0cd5",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 32,
+      "question_id": "3554ac92d4f2d00dbf58f7b4ff2b36a852854e95",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 33,
+      "question_id": "73bb8b7d7e98ccb88bb19ecd2215d91dd212f50d",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 34,
+      "question_id": "fc69f5d9464cdba6db43a525cecde2bf6ddaaa57",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 35,
+      "question_id": "7917d44e952b58ea066dc0b485d605c9a1fe3dda",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 36,
+      "question_id": "66125cfdf11d3bf8e59728428e02021177142c3a",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 37,
+      "question_id": "1571e16063b53409f2d1bd6ec143fccc5b29ebb9",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 38,
+      "question_id": "280f863cfd63b711980ca6c7f1409c0306473de7",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 39,
+      "question_id": "fbd47705262bfa0a2ba1440a2589152def64cbbd",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 40,
+      "question_id": "2cc42d14c8c927939a6b8d06f4fdee0913042416",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 41,
+      "question_id": "e97545f4a5e7bc96515e60f2f9b23d8023d1eed9",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 42,
+      "question_id": "43878a6a8fc36aaae29d95815355aaa7d25c3b53",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 43,
+      "question_id": "29e5e055e01fdbf7b90d5907158676dd3169732d",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 44,
+      "question_id": "0bd992a6a218331aa771d922e3c7bb60b653949a",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 45,
+      "question_id": "589be705a5cc73a23f30decba23ce58ec39d313b",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 46,
+      "question_id": "95c7b27d192ab0edcdf203a74ce24f4a9a814e6c",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 47,
+      "question_id": "3334f50fe1796ce0df9dd58540e9c08be5856c23",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 48,
+      "question_id": "d216d715ec27ee2d4949f9e908895a18fb3238e2",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 49,
+      "question_id": "04aff4add28e6343634d342db92b3ac36aa8c255",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 50,
+      "question_id": "9cba2ee1f8e1560e48b3099d0d8cf6c854ddea2e",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 51,
+      "question_id": "a276d5931b989e0a33f2a0bc581456cca25658d9",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 52,
+      "question_id": "1a7d28c25bb7e7202230e1b70a885a46dac8a384",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 53,
+      "question_id": "4140d8b5a78aea985546aa1e323de12f63d24add",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 54,
+      "question_id": "221e9189a9d2431902d8ea833f486a38a76cbd8e",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 55,
+      "question_id": "d05d667822cb49cefd03c24a97721f1fe9dc0f4c",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 56,
+      "question_id": "c9ee70c481c801892556eb6b9fd8ee38197923be",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 57,
+      "question_id": "496b4ae3c0e26ec95ff6ded5e6790f24c35f0f5b",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 58,
+      "question_id": "0137ecebd84a03b224eb5ca51d189283abb5f6d9",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "DEFECT",
+      "basis": "close-read",
+      "defect": "unsupported-citation: answer lists 4 benchmark models; cited chunk supports only RuleDST and TRADE",
+      "hamza_read": false
+    },
+    {
+      "n": 59,
+      "question_id": "85aa125b3a15bbb6f99f91656ca2763e8fbdb0ff",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 60,
+      "question_id": "c58e60b99a6590e6b9a34de96c7606b004a4f169",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 61,
+      "question_id": "8670989ca39214eda6c1d1d272457a3f3a92818b",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 62,
+      "question_id": "9dd65dca9dffd2bf78ecc22b17824edc885d1fa2",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 63,
+      "question_id": "fd6c194632230e392088fc1f574c8626c6a2fa96",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 64,
+      "question_id": "3c0eaa2e24c1442d988814318de5f25729696ef5",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 65,
+      "question_id": "2480dfe2d996afef840a81bd920aeb9c26e5b31d",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 66,
+      "question_id": "182b6d77b51fa83102719a81862891f49c23a025",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 67,
+      "question_id": "ee279ace5bc69d15e640da967bd4214fe264aa1a",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 68,
+      "question_id": "694dd76a37ad9e8083c546e9bd083c5c3b65695c",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 69,
+      "question_id": "ef081d78be17ef2af792e7e919d15a235b8d7275",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 70,
+      "question_id": "e015d033d4ee1c83fe6f192d3310fb820354a553",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 71,
+      "question_id": "6270d5247f788c4627be57de6cf30112560c863f",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 72,
+      "question_id": "e44a5514d7464993997212341606c2c0f3a72eb4",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 73,
+      "question_id": "feedddb7ae4998b6a3eaa2d6323017ba278748cc",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 74,
+      "question_id": "8951fde01b1643fcb4b91e51f84e074ce3b69743",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 75,
+      "question_id": "2223d8f417c532bd845d5ade792e955486b536a3",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 76,
+      "question_id": "7ff48fe5b7bd6b56553caacc891ce3d7e0070440",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 77,
+      "question_id": "1f63ccc379f01ecdccaa02ed0912970610c84b72",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "DEFECT",
+      "basis": "close-read",
+      "defect": "unsupported-citation: answer numbers correct (EM 2.5%, F1 2.2%); cited chunk contains neither number",
+      "hamza_read": false
+    },
+    {
+      "n": 78,
+      "question_id": "a48cc6d3d322a7b159ff40ec162a541bf74321eb",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 79,
+      "question_id": "76405b76b930a5bbe895e9e96ce4a3cff1b0b1a1",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 80,
+      "question_id": "3460393d6888dd34113fa0813a1b3a1514c66aa6",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 81,
+      "question_id": "3582fac4b2705db056f75a14949db7b80cbc3197",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 82,
+      "question_id": "fab4ec639a0ea1e07c547cdef1837c774ee1adb8",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 83,
+      "question_id": "9cbea686732b5b85f77868ca47d2f93cf34516ed",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 84,
+      "question_id": "330f2cdeab689670b68583fc4125f5c0b26615a8",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 85,
+      "question_id": "c0a11ba0f6bbb4c69b5a0d4ae9d18e86a4a8f354",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 86,
+      "question_id": "1231934db6adda87c1b15e571468b8e9d225d6fe",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 87,
+      "question_id": "bbeb74731b9ac7f61e2d74a7d9ea74caa85e62ef",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 88,
+      "question_id": "f704d182c9e01a2002381b76bf21e4bb3c0d3efc",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 89,
+      "question_id": "45a2ce68b4a9fd4f04738085865fbefa36dd0727",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 90,
+      "question_id": "871c34219eb623bde9ac3937aa0f28fc3ad69445",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 91,
+      "question_id": "e26e7e9bcd7e2cea561af596c59b98e823653a4b",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 92,
+      "question_id": "e020677261d739c35c6f075cde6937d0098ace7f",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 93,
+      "question_id": "3c378074111a6cc7319c0db0aced5752c30bfffb",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 94,
+      "question_id": "0e57a0983b4731eba9470ba964d131045c8c7ea7",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 95,
+      "question_id": "482b4cc7676cf13912e27899c718f4dc5d92846d",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": true
+    },
+    {
+      "n": 96,
+      "question_id": "3be8859103016ce2afe4c0a8552b9d980f7958bf",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 97,
+      "question_id": "d9eacd965bbdc468da522e5e6fe7491adc34b93b",
+      "answer_type": "extractive",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "close-read",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 98,
+      "question_id": "14e259a312e653f8fc0d52ca5325b43c3bdfb968",
+      "answer_type": "free_form",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 99,
+      "question_id": "a37e4a21ba98b0259c36deca0d298194fa611d2f",
+      "answer_type": "unanswerable",
+      "case": "U",
+      "verdict": "PASS",
+      "basis": "canonical abstention sentence (21 of 21)",
+      "defect": null,
+      "hamza_read": false
+    },
+    {
+      "n": 100,
+      "question_id": "3518d8eb84f6228407cfabaf509fd63d60351203",
+      "answer_type": "yes_no",
+      "case": "A",
+      "verdict": "PASS",
+      "basis": "programmatic screen only (no flag)",
+      "defect": null,
+      "hamza_read": false
+    }
+  ]
+}

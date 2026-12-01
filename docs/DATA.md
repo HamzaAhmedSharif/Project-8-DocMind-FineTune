@@ -202,6 +202,35 @@ also not reproducible from `configs/train_main.yaml` alone
 (max_length 3072); the exact trained set is
 `data_release/train_f4_2560.jsonl.gz`.
 
+## Teacher-label noise audit (P1, 2026-12-01)
+
+The teacher labels are hint-fed (the teacher saw the human answer),
+and the only earlier check was the 25-item F1.3 pilot audit. A second
+audit sampled 100 trained items from `data/train_f4_2560.jsonl`
+(seed 20261207, excluding the 25 pilot items;
+`scripts/teacher_audit_sample.py`). Method: a programmatic screen on
+all 100 (citation validity, abstention form, citation-support
+overlap, agreement with the human reference), then a close read of
+20 answerable items (the 10 screen-flagged plus 10 spot-checks).
+Results (`evaluation/results/teacher_audit.json`):
+
+- 4 defects in 100 items (defect rate 0.040, 95% Wilson interval
+  0.016 to 0.098). On answerable items: 4 of 79 (interval 0.020 to
+  0.123).
+- All 4 defects are unsupported citations: the answer is correct,
+  but the cited chunk does not contain the evidence. There were
+  0 wrong answers and 0 wrong abstentions; all 21 sampled
+  unanswerable rows carry the canonical abstention sentence.
+- Combined with the F1.3 pilot audit (2 defects in 25): 6 defects
+  in 125 audited items (interval 0.022 to 0.101).
+
+So the hint-fed teacher's noise sits in citation choice, not in
+answer correctness — consistent with FT-main's citation support
+(0.645 on Q-TEST) trailing its citation validity (1.000). The
+screen-plus-close-read method can miss defects the screen does not
+flag; 10 of the 100 items are marked for Hamza's own read, and his
+verdicts will be folded in when they land.
+
 ## Data release (P0-5, 2026-12-01)
 
 The derived training data is released in `data_release/` under

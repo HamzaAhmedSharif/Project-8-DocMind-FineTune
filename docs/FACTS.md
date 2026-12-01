@@ -317,6 +317,10 @@ DECISIONS.md (F1.4). †
 | 2560-cutoff completion words | dropped 40.7 vs kept 35.6 (+14.2%) | Mean teacher-answer length, dropped vs kept rows | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
 | 2560-cutoff type shares (dropped vs kept) | extractive 55.6% vs 50.4%; free-form 22.2% vs 17.0%; unanswerable 12.7% vs 19.3%; yes/no 9.5% vs 13.3% | Answer-type mix of dropped vs kept rows | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
 | 2560-cutoff drop rates | answerable 9.4% (110 of 1,173); unanswerable 5.9% (16 of 271) | Answerable rows dropped at about 1.6 times the unanswerable rate | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
+| Teacher-label audit defects | 4 of 100 | 100 trained items sampled (seed 20261207, excluding the 25 F1.3-audited); all 4 defects are unsupported citations; 0 wrong answers, 0 wrong abstentions | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
+| Teacher-label defect rate | 0.040 (95% Wilson interval 0.016 to 0.098) | Answerable items only: 4 of 79, interval 0.020 to 0.123 | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
+| Teacher-label defects combined | 6 of 125 (interval 0.022 to 0.101) | This audit plus the F1.3 pilot audit (2 defects in 25) | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
+| Teacher abstention form | 21 of 21 | Sampled unanswerable training rows carrying the canonical abstention sentence | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
 | Failure log | 50 sampled FT-main failures (30 Q-TEST, 20 HOLD) | Seeded sample with question id, set and taxonomy label; seeds the Project 9 dev set, never joins a frozen test set | `evaluation/results/failure_log.jsonl` | 2611803 | 2026-11-27 |
 
 ## F3 pipeline numbers

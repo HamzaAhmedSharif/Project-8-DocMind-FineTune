@@ -964,3 +964,14 @@ were dropped at 9.4% against 5.9% unanswerable. Recorded as a
 documented limitation in `docs/DATA.md`; no retraining follows from
 it (P2 scope). The exact trained set remains
 `data_release/train_f4_2560.jsonl.gz`.
+
+### Note: Teacher-label noise measured (P1, 2026-12-01)
+
+A 100-item audit of the trained set (`scripts/teacher_audit_sample.py`,
+verdicts in `evaluation/results/teacher_audit.json`) found 4 defects,
+all unsupported citations (defect rate 0.040, 95% Wilson interval
+0.016 to 0.098; combined with the F1.3 pilot, 6 of 125). No wrong
+answers and no wrong abstentions were found: the hint-fed teacher's
+noise is in citation choice, which matches FT-main's
+citation-support gap. Hamza's 10 marked reads are still pending and
+will be folded into the rate when they land.
