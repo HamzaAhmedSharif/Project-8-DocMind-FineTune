@@ -313,6 +313,10 @@ DECISIONS.md (F1.4). †
 | train.jsonl.gz SHA-256 | 973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3 | 1,444 rows, CC BY 4.0 | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
 | train_f4_2560.jsonl.gz SHA-256 | e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da | 1,318 rows actually trained on | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
 | Fresh-venv environment proof | 305 passed | requirements-lock.txt installed into B:\p8\venv-proof (117 packages, torch 2.6.0+cu124, CUDA available); import smoke 19 modules; train/run_eval --help exit 0 | `scripts/job_p04_proof.ps1` | 70905f1 | 2026-12-01 |
+| 2560-cutoff dropped rows | 126 of 1,444 | Rows removed by the F4 max-length filter before training | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
+| 2560-cutoff completion words | dropped 40.7 vs kept 35.6 (+14.2%) | Mean teacher-answer length, dropped vs kept rows | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
+| 2560-cutoff type shares (dropped vs kept) | extractive 55.6% vs 50.4%; free-form 22.2% vs 17.0%; unanswerable 12.7% vs 19.3%; yes/no 9.5% vs 13.3% | Answer-type mix of dropped vs kept rows | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
+| 2560-cutoff drop rates | answerable 9.4% (110 of 1,173); unanswerable 5.9% (16 of 271) | Answerable rows dropped at about 1.6 times the unanswerable rate | `scripts/analysis_cutoff_bias.py` | - | 2026-12-01 |
 | Failure log | 50 sampled FT-main failures (30 Q-TEST, 20 HOLD) | Seeded sample with question id, set and taxonomy label; seeds the Project 9 dev set, never joins a frozen test set | `evaluation/results/failure_log.jsonl` | 2611803 | 2026-11-27 |
 
 ## F3 pipeline numbers

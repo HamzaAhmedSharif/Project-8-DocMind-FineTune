@@ -90,6 +90,9 @@ or NaN.
   allocated). The longest 2816 rows do not fit for full training.
 - **Fallback**: the 2560 set (1,318 rows) passed its canary (6 of 6
   steps, peak VRAM 6.72 GB) and attempt 5 trained to completion.
+  The filter's selection bias is measured in `docs/DATA.md`: dropped
+  answers average 40.7 words against 35.6 kept (+14.2%), and
+  answerable rows were dropped at 9.4% against 5.9% unanswerable.
 
 ## Selection
 

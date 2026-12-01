@@ -953,3 +953,14 @@ docmind_ft module and exercises the train/eval entry points — the
 training/eval import path is now CI-tested. bitsandbytes is excluded
 from the smoke stack (CUDA-only, not imported at module level); the
 laptop venv proof covers the full stack.
+
+### Note: 2560-cutoff bias measured (P1, 2026-12-01)
+
+The F4 fallback filter's selection bias is now measured from the
+released files (`scripts/analysis_cutoff_bias.py`): the 126 dropped
+rows carry longer answers (40.7 vs 35.6 mean completion words,
++14.2%), more extractive and free-form items, and answerable rows
+were dropped at 9.4% against 5.9% unanswerable. Recorded as a
+documented limitation in `docs/DATA.md`; no retraining follows from
+it (P2 scope). The exact trained set remains
+`data_release/train_f4_2560.jsonl.gz`.

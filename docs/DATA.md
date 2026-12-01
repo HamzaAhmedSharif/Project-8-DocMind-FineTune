@@ -177,6 +177,31 @@ The 2560 set is a subset of `data/train.jsonl` filtered by token length
 (`configs/train_main.yaml`) keeps max_length 3072, so I2 keeps all
 1,318 rows. The 2816 set's I2 valid share was 1.000 and I3 20 of 20.
 
+## 2560-token cutoff bias (measured 2026-12-01)
+
+The 2560 filter did not drop rows at random. Comparing the 126 dropped
+rows with the 1,318 kept rows in the released files
+(`scripts/analysis_cutoff_bias.py`):
+
+| Measure | Kept (1,318) | Dropped (126) |
+|---|---|---|
+| Mean completion words | 35.6 | 40.7 (+14.2%) |
+| Extractive share | 50.4% | 55.6% |
+| Free-form share | 17.0% | 22.2% |
+| Unanswerable share | 19.3% | 12.7% |
+| Yes/no share | 13.3% | 9.5% |
+
+Answerable rows were dropped at 9.4% (110 of 1,173) against 5.9%
+(16 of 271) for unanswerable rows, and the dropped answers are longer.
+The trained model therefore saw proportionally fewer long extractive
+and free-form answers than the full set contains. This is consistent
+with FT-main's terseness on Q-TEST (mean 24.28 words against B0's
+95.47), but it does not by itself prove the cutoff caused the
+terseness: the teacher answers are short in both sets. The filter is
+also not reproducible from `configs/train_main.yaml` alone
+(max_length 3072); the exact trained set is
+`data_release/train_f4_2560.jsonl.gz`.
+
 ## Data release (P0-5, 2026-12-01)
 
 The derived training data is released in `data_release/` under
