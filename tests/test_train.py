@@ -44,11 +44,10 @@ def load_llama_tokenizer():
     import transformers
 
     try:
-        return transformers.AutoTokenizer.from_pretrained(
-            LLAMA_TOKENIZER, local_files_only=True
-        )
+        return transformers.AutoTokenizer.from_pretrained(LLAMA_TOKENIZER, local_files_only=True)
     except OSError as exc:
         pytest.skip(f"Llama tokenizer not in local HF cache: {exc}")
+
 
 def test_parse_args_required():
     """--config is required; missing gives exit code 2."""
@@ -190,9 +189,9 @@ def test_build_example_conversational():
     Alignment is guaranteed by construction: labels = -100 for prompt positions,
     real ids for completion positions, and input_ids and labels always match in length.
     """
-    
+
     tokenizer = load_llama_tokenizer()
-    
+
     prompt_msgs = [
         {"role": "user", "content": "Answer the question using only the evidence below."},
         {
@@ -231,6 +230,7 @@ def test_build_example_length_ok():
         tokenizer, prompt_msgs, prompt_msgs, max_length=3072
     )
     assert length_ok is True
+
 
 def test_i2_check_runs():
     """I2 check runs to completion and returns a result dict."""
