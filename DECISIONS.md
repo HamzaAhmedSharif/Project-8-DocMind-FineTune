@@ -877,3 +877,39 @@ Verdict: PASS-WITH-NOTES (see reports/F6-verdict.md).
 - Result: Q-TEST abstain_acc corrects to FT-main 0.636, B1 0.091, B0 0.045; over_refusal to 0.140, 0.009, 0.000. HY3 by halves: abstain_acc delta 0.545, CI [0.333, 0.800] (the gain is real and larger than filed), but over_refusal 0.140 > 0.10 cap, so HY3 stays refuted. HY1 stays confirmed (FT-main citation_valid_share 1.000 under every rule). No verdict changes; the original numbers stay in the tables as the pre-registered record and corrected values are marked †.
 - Marked with † in: README.md, docs/EVALUATION.md, docs/FACTS.md, docs/MODEL_CARD.md. Record: `evaluation/post_hoc_changes.json` (id abstention-measurement-correction).
 - Would revisit if: a future evaluation defines abstention differently; the corrected rules in metrics.py are then the starting point, not the vendored rule.
+
+### Note: Deployment remediation (P0-2, 2026-12-01)
+
+**What changed.** The deployed Ollama artifact was rebuilt after its root
+cause was found. The F6 GGUF lacked `llama.rope.freq_base` (500000) and
+the `rope_freqs.weight` tensor: the merged `config.json` carried the rope
+settings only under `rope_parameters` (transformers 5.16.1), while
+Ollama's safetensors importer reads the older top-level `rope_theta` /
+`rope_scaling` keys. With default positional encoding, long prompts
+degenerated into 200-token loops; short prompts were unaffected, which is
+why the F6 smoke test passed. The fix restores the top-level rope fields
+in the merged config (original backed up) and rebuilds at q8_0;
+`scripts/check_deployment.py` verifies both rope pieces in the GGUF and
+is the regression guard.
+
+**Evidence.** Q-DEV follow-up under F6 conditions (200 questions,
+temperature 0, same prompts): answer_f1 0.268 vs HF 0.257
+(|delta| 0.011, threshold 0.03), format_valid 1.000 vs 1.000
+(|delta| 0.000, threshold 0.02), citation_support 0.647 vs 0.608,
+abstain_acc 0.583 (7 of 12) both sides, over_refusal 0.157 (24 of 153)
+vs 0.176 (27 of 153) under the primary abstention rule; 72 of 200
+outputs byte-identical to HF. Metrics:
+`evaluation/results/metrics_ft_main_dev_ollama_v2.json` (ad58918).
+
+**Labels.** HY6 stays refuted as pre-registered; the original measurement
+was on the broken artifact. The remediation was tuned on Q-DEV after the
+test results were known and is reported as a post-hoc follow-up
+(deployment remediation †), marked in README.md, docs/EVALUATION.md,
+docs/FACTS.md, and docs/MODEL_CARD.md. The fidelity claim is Q-DEV-only
+and q8_0-specific. The shipped Modelfile keeps the evaluated
+configuration (num_ctx 4096, temperature 0, no repeat penalty) so the
+deployed artifact is the measured one.
+
+**Revisit when:** the service-path evaluation (F6.4) is run, a different
+quantization is shipped, or fidelity on a set other than Q-DEV is
+claimed; each needs its own measurement.

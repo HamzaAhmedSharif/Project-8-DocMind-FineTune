@@ -34,9 +34,10 @@ an answer. It is the generator step of the DocMind RAG pipeline
 - General chat, summarization, or answering without retrieved context.
 - Any language, document type or domain not evaluated (only English
   scientific text was evaluated).
-- Production use. The Ollama deployment does not faithfully reproduce
-  this adapter (HY6 refuted); use the HF adapter (base + adapter) for
-  the reported results.
+- Production use. The original Ollama deployment did not faithfully
+  reproduce this adapter (HY6 refuted); the post-hoc deployment
+  remediation † reproduces it within tolerance on Q-DEV at q8_0.
+  Use the HF adapter (base + adapter) for the reported results.
 
 ## Training data
 
@@ -61,7 +62,7 @@ hypotheses in `evaluation/results/hypotheses.json`.
 | HY3 abstention (Q-TEST) | refuted | abstain_acc delta 0.409, CI [0.167, 0.667]; over_refusal 0.143 > 0.10 cap |
 | HY4 clean-paper generalization (HOLD) | refuted | keyfact_cov delta -0.036, CI [-0.108, 0.025]; threshold +0.05 |
 | HY5 robustness and regression | confirmed | ARC-Easy drop -0.035; red-team extra successes 0 of 15 |
-| HY6 deployment fidelity (Q-DEV) | refuted | \|answer_f1\| 0.242; \|format_valid\| 1.000; thresholds 0.03 / 0.02 |
+| HY6 deployment fidelity (Q-DEV) | refuted | \|answer_f1\| 0.242; \|format_valid\| 1.000; thresholds 0.03 / 0.02. Post-hoc remediation † meets both thresholds (\|answer_f1\| 0.011, \|format_valid\| 0.000) |
 
 Q-TEST (400 questions): FT-main answer_f1 0.338, format_valid 0.998,
 citation_valid_share 1.000, citation_support 0.645, abstain_acc 0.636,
@@ -95,7 +96,11 @@ HOLD), so it is not a quality ceiling.
   cannot be ruled out on Q-TEST.
 - Dev-loss evaluation was disabled during the main training run, so
   training-health gate TH2 was not measured.
-- The Ollama deployment degenerates on long prompts (HY6 refuted).
+- The original Ollama deployment degenerated on long prompts (HY6
+  refuted) because its GGUF lacked the Llama 3 rope metadata; the
+  deployment remediation † fixes the artifact (q8_0) and meets the
+  HY6 thresholds on Q-DEV, post-hoc. Fidelity beyond Q-DEV and other
+  quantizations is unmeasured.
 
 ## How to load
 

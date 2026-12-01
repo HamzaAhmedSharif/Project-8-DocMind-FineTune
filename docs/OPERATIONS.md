@@ -95,7 +95,7 @@ powershell -NoProfile -File scripts\run_detached.ps1 -Name f6-merge `
   -Script scripts\job_merge.ps1
 # Import into Ollama (Ollama is NOT on PATH; use the full path)
 & 'C:\Users\ha684\AppData\Local\Programs\Ollama\ollama.exe' create docmind-ft `
-  -f deploy\ollama\Modelfile --quantize q4_K_M
+  -f deploy\ollama\Modelfile --quantize q8_0
 # Smoke: three prompts through http://127.0.0.1:11434/v1/chat/completions
 ```
 
@@ -157,6 +157,14 @@ B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\check_claims.py
 - **Stale claim file.** A hard-killed test run can leave a claim file
   in `evaluation/results/.claims/`. Remove it manually before retrying;
   the file carries pid + time so a stale one is identifiable.
+- **Ollama rope metadata (P0-2).** Before `ollama create`, restore the
+  top-level `rope_theta` (500000) and `rope_scaling` (llama3, factor 32)
+  in the merged `config.json`: transformers 5.x writes them only under
+  `rope_parameters`, which Ollama's safetensors importer does not read,
+  and the resulting GGUF silently lacks `llama.rope.freq_base` and the
+  `rope_freqs.weight` tensor, so long prompts degenerate (HY6 refuted;
+  deployment remediation †). After creating, run
+  `python scripts/check_deployment.py docmind-ft`; it must print OK.
 - **Ollama template.** `ollama create` from merged safetensors can
   produce a raw `TEMPLATE {{.Prompt}}` with no chat template. Set an
   explicit `TEMPLATE` copied from the base model (`ollama show

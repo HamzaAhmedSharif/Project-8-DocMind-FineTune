@@ -28,6 +28,21 @@
       "marker_text": "abstention measurement correction",
       "original_rule": "An output is an abstention if it equals the exact abstention sentence or matches any of six vendored refusal regexes anywhere in the text.",
       "source": "DECISIONS.md, 'Note: Abstention measurement correction (P0-1, 2026-12-01)'; evaluation/results/abstention_correction.json; scripts/recompute_abstention.py; tests/test_metrics.py."
+    },
+    {
+      "change": "The deployment remediation rebuilds the Ollama artifact after its root cause was found: the F6 GGUF lacked the Llama 3 rope metadata (llama.rope.freq_base 500000 and the rope_freqs.weight tensor) because transformers 5.16.1 writes the rope config under rope_parameters, which Ollama's safetensors importer does not read. The merged config's top-level rope_theta and rope_scaling were restored and the artifact rebuilt at q8_0. The Q-DEV follow-up meets both HY6 thresholds (|answer_f1| 0.011 <= 0.03; |format_valid| 0.000 <= 0.02). HY6 stays refuted as pre-registered; the remediation was tuned on Q-DEV after the test results were known and is reported as a post-hoc follow-up, not a verdict change.",
+      "decided": "2026-12-01, P0-2 (after the F2.7 freeze; deployment-artifact remediation, tuned on Q-DEV)",
+      "gate": "deployment (HY6 follow-up)",
+      "id": "deployment-remediation",
+      "marked_in": [
+        "README.md",
+        "docs/EVALUATION.md",
+        "docs/FACTS.md",
+        "docs/MODEL_CARD.md"
+      ],
+      "marker_text": "deployment remediation",
+      "original_rule": "HY6 measures deployment fidelity of the Ollama artifact built at F6 against the HF adapter on Q-DEV; the verdict is taken from that artifact as built.",
+      "source": "DECISIONS.md, 'Note: Deployment remediation (P0-2, 2026-12-01)'; evaluation/results/metrics_ft_main_dev_ollama_v2.json (ad58918); scripts/check_deployment.py."
     }
   ],
   "note": "Post-hoc changes to integrity-gate procedures (script 15.3). Hypotheses and thresholds cannot have a post-hoc change after the freeze; only integrity-gate procedures can, and only for a demonstrated test defect. gates.json itself is frozen and records no post-hoc changes; this file is the record the claims check (scripts/check_claims.py, gate I6) reads. Each entry must be marked with a dagger in every file listed under marked_in."

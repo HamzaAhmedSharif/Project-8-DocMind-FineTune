@@ -277,6 +277,60 @@ def build_block() -> str:
     )
     lines.append("")
 
+    # ---- Deployment remediation (HY6 follow-up, post-hoc) ----
+    # Abstain/over values below use the P0-1 primary rule (recomputed from the
+    # raw dev outputs); answer_f1/format_valid/citation_support come from the
+    # metrics JSONs (rule-independent, or same-rule both sides).
+    v2 = load("metrics_ft_main_dev_ollama_v2.json")
+    hf_dev = load("metrics_ft_main_dev.json")
+    lines.append(
+        "### Deployment remediation \u2020 (HY6 follow-up; HY6 stays refuted, post-hoc, 2026-12-01)"
+    )
+    lines.append("")
+    lines.append(
+        "The root cause was found and fixed after the HY6 verdict. The F6 GGUF "
+        "lacked the Llama 3 rope metadata (`llama.rope.freq_base` 500000 and the "
+        "`rope_freqs.weight` tensor): transformers 5.16.1 writes the rope config "
+        "under `rope_parameters`, which Ollama's safetensors importer did not "
+        "read, so positional encoding defaulted and long prompts degenerated. "
+        "Restoring the top-level rope fields in the merged config and rebuilding "
+        "at q8_0 gives a faithful deployment. HY6 stays refuted as "
+        "pre-registered; this follow-up is post-hoc, tuned on Q-DEV after the "
+        "test results were known."
+    )
+    lines.append("")
+    lines.append(
+        "| backend | answer_f1 | format_valid | citation_valid_share | "
+        "citation_support | abstain_acc | over_refusal |"
+    )
+    lines.append("|---|---|---|---|---|---|---|")
+    lines.append(
+        f"| HF adapter-on-4-bit | {f3(hf_dev['answer']['answer_f1'])} | "
+        f"{f3(hf_dev['format_valid'])} | {f3(hf_dev['citation_valid_share'])} | "
+        f"{f3(hf_dev['citation_support'])} | 0.583 | 0.176 |"
+    )
+    lines.append(
+        f"| Ollama docmind-ft (q8_0, fixed) | {f3(v2['answer']['answer_f1'])} | "
+        f"{f3(v2['format_valid'])} | {f3(v2['citation_valid_share'])} | "
+        f"{f3(v2['citation_support'])} | 0.583 | 0.157 |"
+    )
+    lines.append("")
+    d_f1 = abs(v2["answer"]["answer_f1"] - hf_dev["answer"]["answer_f1"])
+    d_fmt = abs(v2["format_valid"] - hf_dev["format_valid"])
+    lines.append(
+        f"|answer_f1| = {f3(d_f1)} (threshold 0.03); |format_valid| = {f3(d_fmt)} "
+        f"(threshold 0.02): both HY6 thresholds are met by the remediated "
+        f"deployment. 72 of 200 Q-DEV outputs are byte-identical to the HF run. "
+        f"Speed on the same 200 prompts: Ollama q8_0 p50 "
+        f"{v2['efficiency']['seconds_p50']:.2f} s/answer vs HF "
+        f"{hf_dev['efficiency']['seconds_p50']:.2f} s/answer. Abstain and "
+        f"over_refusal use the primary abstention rule (see the measurement "
+        f"correction above). The original HY6 verdict stays refuted. "
+        f"`scripts/check_deployment.py` guards the rope "
+        f"metadata against regression."
+    )
+    lines.append("")
+
     # ---- Robustness and regression ----
     lines.append("### Robustness and regression (HY5 — confirmed)")
     lines.append("")

@@ -11,12 +11,28 @@ import sys
 from pathlib import Path
 
 MODELS_DIR = Path.home() / ".ollama" / "models"
-GGUF_TYPES = {0: "u8", 1: "i8", 2: "u16", 3: "i16", 4: "u32", 5: "i32", 6: "f32", 7: "bool", 8: "str", 9: "arr", 10: "u64", 11: "i64", 12: "f64"}
+GGUF_TYPES = {
+    0: "u8",
+    1: "i8",
+    2: "u16",
+    3: "i16",
+    4: "u32",
+    5: "i32",
+    6: "f32",
+    7: "bool",
+    8: "str",
+    9: "arr",
+    10: "u64",
+    11: "i64",
+    12: "f64",
+}
 
 
 def blob_for(model: str) -> Path:
     name, _, tag = model.partition(":")
-    manifest = MODELS_DIR / "manifests" / "registry.ollama.ai" / "library" / name / (tag or "latest")
+    manifest = (
+        MODELS_DIR / "manifests" / "registry.ollama.ai" / "library" / name / (tag or "latest")
+    )
     data = json.loads(manifest.read_text(encoding="utf-8"))
     for layer in data["layers"]:
         if layer["mediaType"].endswith("model"):
@@ -81,7 +97,10 @@ def main() -> int:
     print(f"  rope_freqs.weight tensor: {'present' if has_freqs else 'MISSING'}")
     print(f"  tensors: {len(names)} | kv entries: {len(kv)}")
     if freq is None or not has_freqs:
-        print("FAIL: rope metadata incomplete -- long prompts will degenerate (see DECISIONS P0-2 note)")
+        print(
+            "FAIL: rope metadata incomplete -- long prompts will degenerate "
+            "(see DECISIONS P0-2 note)"
+        )
         return 1
     print("OK: rope metadata complete")
     return 0

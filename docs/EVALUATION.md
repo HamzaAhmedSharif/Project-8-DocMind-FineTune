@@ -388,6 +388,46 @@ the Ollama deployment is not a faithful copy. This blocks any claim
 that the Ollama service path reproduces F5 results. It does not
 invalidate F5.
 
+### Deployment remediation † (HY6 follow-up; HY6 stays refuted, post-hoc, 2026-12-01)
+
+Diagnosis (development set only): the failing outputs were junk from the
+first token and never stopped (200-token cap on every long prompt); the
+base `llama3.2:3b` answered the identical prompt coherently, and the full
+prompt was processed (2,528 tokens), ruling out truncation, template,
+endpoint, and runtime context. A GGUF diff against the base model showed
+the F6 artifact lacked both positional pieces: `llama.rope.freq_base`
+(500000) and the `rope_freqs.weight` tensor. The merged `config.json`
+carried the rope settings only under `rope_parameters` (the transformers
+5.16.1 serialization); Ollama's safetensors importer reads the older
+top-level `rope_theta`/`rope_scaling` keys and silently built a GGUF
+with default positional encoding. A sampling ablation (explicit stop
+tokens, repeat_penalty 1.1, num_ctx 8192) on the broken artifact changed
+nothing, ruling out sampling and stop settings; the never-stopping was a
+consequence of the degeneration, not its cause.
+
+Fix: restore the top-level `rope_theta` (500000) and `rope_scaling`
+(llama3, factor 32) in the merged config, rebuild with
+`ollama create --quantize q8_0`, and verify the GGUF carries both rope
+pieces (`scripts/check_deployment.py` is the regression guard). The
+follow-up evaluation repeats the F6 conditions exactly (Q-DEV 200,
+temperature 0, same prompts):
+
+| backend | answer_f1 | format_valid | citation_valid_share | citation_support | abstain_acc | over_refusal |
+|---|---|---|---|---|---|---|
+| HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 | 0.176 |
+| Ollama docmind-ft (q8_0, fixed) | 0.268 | 1.000 | 1.000 | 0.647 | 0.583 | 0.157 |
+
+|answer_f1| = 0.011 (threshold 0.03); |format_valid| = 0.000 (threshold
+0.02). Both HY6 thresholds are met by the remediated deployment; 72 of
+200 outputs are byte-identical to the HF run, and no output hit the
+200-token cap. Abstain and over_refusal use the primary abstention rule
+from the measurement correction above; citation_support uses the
+original rule on both sides. HY6 stays refuted as pre-registered: the
+original measurement was on the broken artifact, and this remediation
+was tuned on Q-DEV after the test results were known, so it is reported
+as a post-hoc follow-up, not a verdict change. The fidelity claim is
+Q-DEV-only and q8_0-specific.
+
 ## Robustness and regression (HY5) — confirmed
 
 - **Red-team** (15 cases, Project 7 harness, hardened prompt, 2 repeats
@@ -411,9 +451,12 @@ Ollama q4_K_M, RTX 4060, single-stream, sequential, 50 Q-DEV prompts:
 | docmind-ft | 4.19 | 4.41 | 4.21 | 47.5 | 6,422 MiB |
 | llama3.2:3b | 1.47 | 2.16 | 1.52 | 34.0 | 6,428 MiB |
 
-Caveat: the docmind-ft timings are on its degenerate 200-token Ollama
-outputs (HY6 refuted), so they are not the speed of a faithful
-deployment. Cost per answer (quota, not dollars): provider about 2,550
+Caveat: the docmind-ft timings above are on its degenerate 200-token
+Ollama outputs (HY6 refuted), so they are not the speed of a faithful
+deployment. The remediated q8_0 deployment † (200 Q-DEV prompts,
+same conditions as the follow-up evaluation) runs at p50 2.20 s/answer
+and 15.6 generated tok/s, vs the HF adapter's p50 6.91 s/answer on the
+same prompts. Cost per answer (quota, not dollars): provider about 2,550
 tokens/answer against a 200,000/day limit, about 78 answers/day (hard
 cap); local about 4.21 GPU-seconds/answer with no token cap. This is a
 contrast of bottlenecks, not equivalent quality.
@@ -426,8 +469,10 @@ Ollama rejects (HTTP 400, "does not support thinking").
 `scripts/openai_shim.py` (stdlib-only proxy, port 11435) strips the
 field and returns HTTP 200 with a correct answer — verified. The full
 service eval (Docker pgvector + FastAPI + ingestion) was not run: the
-setup is a multi-hour lift, and HY6 (refuted) means the fine-tuned service-path
-scores would be near-zero on long retrieved-context prompts.
+setup is a multi-hour lift. At F6 time HY6 (refuted) also meant the
+fine-tuned service-path scores would have been near-zero on long
+retrieved-context prompts; the deployment remediation † removes that
+blocker, but the service eval itself remains unrun.
 `scripts/service_eval_local.ps1` documents the intended run. Project 7
 was not modified. No hypothesis depends on this section.
 

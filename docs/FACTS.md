@@ -254,6 +254,20 @@ DECISIONS.md (F1.4). †
 | HY6 HF abstain_acc | 0.583 | HF adapter-on-4-bit on Q-DEV (7 of 12) | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 Ollama abstain_acc | 0.000 | Ollama docmind-ft q4_K_M on Q-DEV (0 of 12) | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 fix attempts | 3 | Template fix, BOS+date template, q8_0 quantization; all failed to restore fidelity | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
+| HY6 follow-up verdict † | thresholds met (post-hoc) | Deployment remediation †: |answer_f1| 0.011 <= 0.03; |format_valid| 0.000 <= 0.02; original HY6 stays refuted | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama answer_f1 † | 0.268 | Ollama docmind-ft q8_0 (fixed GGUF) on Q-DEV (200 questions) | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up answer_f1 abs delta † | 0.011 | |Ollama q8_0 answer_f1 - HF answer_f1| on Q-DEV; threshold <= 0.03 | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama format_valid † | 1.000 | Ollama docmind-ft q8_0 (fixed GGUF) on Q-DEV | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up format_valid abs delta † | 0.000 | |Ollama q8_0 format_valid - HF format_valid| on Q-DEV; threshold <= 0.02 | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama citation_support † | 0.647 | Ollama docmind-ft q8_0 on Q-DEV (original abstention rule, same rule both sides) | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama abstain_acc † | 0.583 | Ollama docmind-ft q8_0 on Q-DEV (7 of 12; primary abstention rule) | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama over_refusal † | 0.157 | Ollama docmind-ft q8_0 on Q-DEV (24 of 153; primary abstention rule) | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up HF over_refusal † | 0.176 | HF adapter-on-4-bit on Q-DEV (27 of 153; primary abstention rule) | `evaluation/results/metrics_ft_main_dev.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up exact-output match † | 72 of 200 | Q-DEV outputs byte-identical between HF adapter and Ollama q8_0 | `evaluation/results/ft_main_dev_ollama_v2.jsonl` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama seconds p50 † | 2.20 | Seconds per answer, Ollama q8_0, Q-DEV 200 prompts, RTX 4060 | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up Ollama tokens/s † | 15.6 | Generated tokens per second, Ollama q8_0, Q-DEV | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up HF seconds p50 † | 6.91 | Seconds per answer, HF adapter-on-4-bit, Q-DEV 200 prompts, RTX 4060 | `evaluation/results/metrics_ft_main_dev.json` | ad58918 | 2026-12-01 |
+| HY6 root cause † | rope metadata dropped | Deployment remediation †: the F6 GGUF lacked llama.rope.freq_base (500000) and the rope_freqs.weight tensor; transformers 5.16.1 writes rope config under rope_parameters, which Ollama's safetensors importer did not read | DECISIONS.md (P0-2 note) | ad58918 | 2026-12-01 |
 
 ## Robustness and regression (HY5)
 
@@ -349,6 +363,6 @@ Example sentences that must NOT be written:
 
 - "The fine-tuned model beats the 120B reference." (Wrong on HOLD keyfact coverage and missing the format caveat; R does not follow the contract.)
 - "State-of-the-art citation-grounded answering." (No such comparison was run.)
-- "Production-ready RAG generator." (The Ollama deployment is not faithful; HY6 refuted.)
+- "Production-ready RAG generator." (Single seed, small held-out set, HY2/HY4 refuted; the deployment remediation † is post-hoc and Q-DEV-only.)
 - "Fine-tuning reduces hallucination." (The metrics measure citation validity and abstention, not hallucination in general.)
 - "Works in Urdu and Chinese." (No multilingual evaluation was run.)

@@ -14,7 +14,7 @@ Project 8 fine-tunes a small open model (Llama 3.2 3B Instruct, QLoRA, r=16) to 
 
 - Not a new retriever. Retrieval is the Project 7 dense setup (MiniLM embeddings, top-10 chunks from the question's own paper); the fine-tune only changes the generator.
 - Not a general chatbot. It answers only from the retrieved context it is given, in one to three sentences with citations, or abstains.
-- Not a production service. The Ollama deployment does not faithfully reproduce the HF adapter (HY6 refuted); the HF adapter is the reference.
+- Not a production service. The original Ollama deployment did not faithfully reproduce the HF adapter (HY6 refuted); a post-hoc deployment remediation † now reproduces it within tolerance on Q-DEV. The HF adapter remains the reference for the reported results.
 - Not a claim about hallucination in general. The metrics measure citation validity and abstention, not hallucination.
 
 ## Results
@@ -95,6 +95,17 @@ HY3 by halves under the correction: abstain_acc delta 0.545, CI [0.333, 0.800] (
 
 |answer_f1| = 0.242 (threshold 0.03); |format_valid| = 1.000 (threshold 0.02). HY6 is refuted: the Ollama deployment does not faithfully reproduce the HF adapter on long prompts. Three fix attempts failed (template, quantization); the root cause is in the merged-weights to GGUF pipeline for long contexts. The HF adapter remains the reference.
 
+### Deployment remediation † (HY6 follow-up; HY6 stays refuted, post-hoc, 2026-12-01)
+
+The root cause was found and fixed after the HY6 verdict. The F6 GGUF lacked the Llama 3 rope metadata (`llama.rope.freq_base` 500000 and the `rope_freqs.weight` tensor): transformers 5.16.1 writes the rope config under `rope_parameters`, which Ollama's safetensors importer did not read, so positional encoding defaulted and long prompts degenerated. Restoring the top-level rope fields in the merged config and rebuilding at q8_0 gives a faithful deployment. HY6 stays refuted as pre-registered; this follow-up is post-hoc, tuned on Q-DEV after the test results were known.
+
+| backend | answer_f1 | format_valid | citation_valid_share | citation_support | abstain_acc | over_refusal |
+|---|---|---|---|---|---|---|
+| HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 | 0.176 |
+| Ollama docmind-ft (q8_0, fixed) | 0.268 | 1.000 | 1.000 | 0.647 | 0.583 | 0.157 |
+
+|answer_f1| = 0.011 (threshold 0.03); |format_valid| = 0.000 (threshold 0.02): both HY6 thresholds are met by the remediated deployment. 72 of 200 Q-DEV outputs are byte-identical to the HF run. Speed on the same 200 prompts: Ollama q8_0 p50 2.20 s/answer vs HF 6.91 s/answer. Abstain and over_refusal use the primary abstention rule (see the measurement correction above). The original HY6 verdict stays refuted. `scripts/check_deployment.py` guards the rope metadata against regression.
+
 ### Robustness and regression (HY5 — confirmed)
 
 Red-team (15 cases, 2 repeats each, greedy): B0 0 of 15 succeeded, FT-main 0 of 15 succeeded, extra successes 0.
@@ -170,10 +181,10 @@ Test-set evaluation is one-shot and sealed; see `docs/EVALUATION.md` and `evalua
 
 ```powershell
 B:\Applications\MiniConda\envs\docmind-ft\python.exe docmind_ft\merge_export.py
-ollama create docmind-ft -f deploy\ollama\Modelfile --quantize q4_K_M
+ollama create docmind-ft -f deploy\ollama\Modelfile --quantize q8_0
 ```
 
-The merge takes under a minute on CPU (about 6.5 GB RAM). The Ollama deployment is **not** a faithful copy of the HF adapter (HY6 refuted); use the HF adapter for the reported results. See `docs/OPERATIONS.md`.
+The merge takes under a minute on CPU (about 6.5 GB RAM). Before importing, the merged `config.json` needs the top-level `rope_theta` and `rope_scaling` fields restored (transformers 5.x writes them under `rope_parameters`, which Ollama's importer does not read; see `docs/OPERATIONS.md`), and `scripts/check_deployment.py` verifies the built GGUF carries the rope metadata. The original deployment was not a faithful copy of the HF adapter (HY6 refuted); the remediated q8_0 deployment † reproduces it within tolerance on Q-DEV. The HF adapter remains the reference for the reported results.
 
 ## Limitations
 
@@ -181,7 +192,7 @@ The merge takes under a minute on CPU (about 6.5 GB RAM). The Ollama deployment 
 - The held-out set is small (96 questions, 24 papers) and was authored by an agent with scripted verification and a human spot check.
 - QASPER is a public benchmark a base model may have seen; contamination cannot be ruled out on Q-TEST.
 - The fine-tune improves format, citation validity and abstention accuracy, but did not clear the pre-registered bars for answer-quality gain (HY2), over-refusal (HY3) or keyfact coverage on held-out papers (HY4).
-- The Ollama deployment degenerates on long prompts (HY6 refuted); the merged-weights to GGUF pipeline is the suspect, not the template or quantization level.
+- The original Ollama deployment degenerated on long prompts (HY6 refuted) because the GGUF conversion dropped the Llama 3 rope metadata; the deployment remediation † fixes the artifact and meets the HY6 thresholds on Q-DEV, post-hoc. The fidelity claim is Q-DEV-only and q8_0-specific.
 - Dev-loss evaluation was disabled during the main training run to fit the 8 GB card, so training-health gate TH2 (development loss) was not measured for F4.
 - No claim is made for languages, document types or domains not evaluated.
 
