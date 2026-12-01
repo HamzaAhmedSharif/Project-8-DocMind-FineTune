@@ -1,0 +1,616 @@
+{
+  "config": {
+    "image": "docmind-service:p73",
+    "prompt_version": "p7-v3",
+    "evidence_min_score": 0.35,
+    "require_citation": true,
+    "cache_enabled": false,
+    "corpus": "attention (arXiv 1706.03762v7)",
+    "generator_path": "Ollama via openai_shim (reasoning_effort stripped)",
+    "date": "2026-12-01"
+  },
+  "runs": {
+    "FT": {
+      "model": "docmind-ft",
+      "metrics": {
+        "s1_key_facts_found": 23,
+        "s1_key_facts_total": 26,
+        "s2_absent_abstained_primary": 2,
+        "s2_absent_abstained_p7rule": 3,
+        "s2_absent_total": 4,
+        "s3_valid_citation_share": 1.0,
+        "s3_answers_with_citation_share": 1.0,
+        "s4_citation_supports_fact_share": 0.75,
+        "s5_mean_prompt_tokens": 2895.0714285714284
+      },
+      "all_facts_questions": 9,
+      "provider_requests": 20,
+      "invalid_citations_delta": 0,
+      "questions": [
+        {
+          "id": "d01",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:15"
+          ],
+          "prompt_tokens": 2369,
+          "completion_tokens": 79,
+          "api_seconds": 3.1512960169998223,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d02",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:10",
+            "6703b459-218c-44cd-8f85-a523606b399e:11"
+          ],
+          "prompt_tokens": 2378,
+          "completion_tokens": 133,
+          "api_seconds": 3.8106922820002183,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 3,
+          "facts_total": 3
+        },
+        {
+          "id": "d03",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:13"
+          ],
+          "prompt_tokens": 2370,
+          "completion_tokens": 43,
+          "api_seconds": 2.2722327860001315,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d04",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:8"
+          ],
+          "prompt_tokens": 2427,
+          "completion_tokens": 45,
+          "api_seconds": 2.340796835999754,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d05",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:8"
+          ],
+          "prompt_tokens": 5187,
+          "completion_tokens": 106,
+          "api_seconds": 4.076745925000523,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d06",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:13",
+            "6703b459-218c-44cd-8f85-a523606b399e:12"
+          ],
+          "prompt_tokens": 2345,
+          "completion_tokens": 108,
+          "api_seconds": 3.4236171229999854,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d07",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:18"
+          ],
+          "prompt_tokens": 2458,
+          "completion_tokens": 71,
+          "api_seconds": 2.8799465689999124,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 3
+        },
+        {
+          "id": "d08",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:25"
+          ],
+          "prompt_tokens": 2705,
+          "completion_tokens": 78,
+          "api_seconds": 3.0375964849999946,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 1,
+          "facts_total": 2
+        },
+        {
+          "id": "d09",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:27"
+          ],
+          "prompt_tokens": 2731,
+          "completion_tokens": 33,
+          "api_seconds": 2.126593332000084,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d10",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:28",
+            "6703b459-218c-44cd-8f85-a523606b399e:27"
+          ],
+          "prompt_tokens": 2714,
+          "completion_tokens": 58,
+          "api_seconds": 2.7283871479999107,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d11",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:21"
+          ],
+          "prompt_tokens": 2329,
+          "completion_tokens": 49,
+          "api_seconds": 2.3914744389999214,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 1,
+          "facts_total": 2
+        },
+        {
+          "id": "d12",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:9"
+          ],
+          "prompt_tokens": 2348,
+          "completion_tokens": 73,
+          "api_seconds": 2.7825255319999087,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "a01",
+          "status": 200,
+          "retries_503": 0,
+          "refused": true,
+          "refusal_reason": "ungrounded",
+          "citations": [],
+          "prompt_tokens": 5321,
+          "completion_tokens": 24,
+          "api_seconds": 2.4802476959998785,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": true,
+          "abstained_p7rule": true
+        },
+        {
+          "id": "a02",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:27",
+            "6703b459-218c-44cd-8f85-a523606b399e:36"
+          ],
+          "prompt_tokens": 5457,
+          "completion_tokens": 63,
+          "api_seconds": 3.32451896900011,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": false,
+          "abstained_p7rule": false
+        },
+        {
+          "id": "a03",
+          "status": 200,
+          "retries_503": 0,
+          "refused": true,
+          "refusal_reason": "ungrounded",
+          "citations": [],
+          "prompt_tokens": 6023,
+          "completion_tokens": 24,
+          "api_seconds": 2.6364330240003255,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": true,
+          "abstained_p7rule": true
+        },
+        {
+          "id": "a04",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:26"
+          ],
+          "prompt_tokens": 2713,
+          "completion_tokens": 53,
+          "api_seconds": 2.7186387159999867,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "abstained_primary": false,
+          "abstained_p7rule": true
+        }
+      ]
+    },
+    "BASE": {
+      "model": "llama3.2:3b",
+      "metrics": {
+        "s1_key_facts_found": 21,
+        "s1_key_facts_total": 26,
+        "s2_absent_abstained_primary": 2,
+        "s2_absent_abstained_p7rule": 4,
+        "s2_absent_total": 4,
+        "s3_valid_citation_share": 1.0,
+        "s3_answers_with_citation_share": 1.0,
+        "s4_citation_supports_fact_share": 0.8181818181818182,
+        "s5_mean_prompt_tokens": 3411.3571428571427
+      },
+      "all_facts_questions": 8,
+      "provider_requests": 23,
+      "invalid_citations_delta": 0,
+      "questions": [
+        {
+          "id": "d01",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:6"
+          ],
+          "prompt_tokens": 4805,
+          "completion_tokens": 270,
+          "api_seconds": 6.223379487999864,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d02",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:7",
+            "6703b459-218c-44cd-8f85-a523606b399e:11",
+            "6703b459-218c-44cd-8f85-a523606b399e:10",
+            "6703b459-218c-44cd-8f85-a523606b399e:5",
+            "6703b459-218c-44cd-8f85-a523606b399e:14",
+            "6703b459-218c-44cd-8f85-a523606b399e:6",
+            "6703b459-218c-44cd-8f85-a523606b399e:36",
+            "6703b459-218c-44cd-8f85-a523606b399e:8",
+            "6703b459-218c-44cd-8f85-a523606b399e:4",
+            "6703b459-218c-44cd-8f85-a523606b399e:37"
+          ],
+          "prompt_tokens": 2368,
+          "completion_tokens": 254,
+          "api_seconds": 4.8539971540003535,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 3,
+          "facts_total": 3
+        },
+        {
+          "id": "d03",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:11"
+          ],
+          "prompt_tokens": 4807,
+          "completion_tokens": 124,
+          "api_seconds": 3.860168459000306,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "facts_found": 1,
+          "facts_total": 2
+        },
+        {
+          "id": "d04",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:8",
+            "6703b459-218c-44cd-8f85-a523606b399e:7"
+          ],
+          "prompt_tokens": 2417,
+          "completion_tokens": 135,
+          "api_seconds": 3.349017945000014,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d05",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:14",
+            "6703b459-218c-44cd-8f85-a523606b399e:13"
+          ],
+          "prompt_tokens": 5167,
+          "completion_tokens": 238,
+          "api_seconds": 5.7678504129999055,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d06",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:14",
+            "6703b459-218c-44cd-8f85-a523606b399e:12",
+            "6703b459-218c-44cd-8f85-a523606b399e:6",
+            "6703b459-218c-44cd-8f85-a523606b399e:13",
+            "6703b459-218c-44cd-8f85-a523606b399e:9",
+            "6703b459-218c-44cd-8f85-a523606b399e:8",
+            "6703b459-218c-44cd-8f85-a523606b399e:11"
+          ],
+          "prompt_tokens": 2335,
+          "completion_tokens": 229,
+          "api_seconds": 4.486282254999878,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d07",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:18",
+            "6703b459-218c-44cd-8f85-a523606b399e:8"
+          ],
+          "prompt_tokens": 4983,
+          "completion_tokens": 374,
+          "api_seconds": 7.524355861000458,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "facts_found": 3,
+          "facts_total": 3
+        },
+        {
+          "id": "d08",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:25"
+          ],
+          "prompt_tokens": 2695,
+          "completion_tokens": 124,
+          "api_seconds": 3.3783040469998014,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 1,
+          "facts_total": 2
+        },
+        {
+          "id": "d09",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:27",
+            "6703b459-218c-44cd-8f85-a523606b399e:41"
+          ],
+          "prompt_tokens": 2721,
+          "completion_tokens": 118,
+          "api_seconds": 3.231047060000037,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d10",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:29"
+          ],
+          "prompt_tokens": 2704,
+          "completion_tokens": 79,
+          "api_seconds": 2.769798508999884,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 1,
+          "facts_total": 2
+        },
+        {
+          "id": "d11",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:20",
+            "6703b459-218c-44cd-8f85-a523606b399e:23",
+            "6703b459-218c-44cd-8f85-a523606b399e:15"
+          ],
+          "prompt_tokens": 2319,
+          "completion_tokens": 333,
+          "api_seconds": 5.804463434999889,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 2,
+          "facts_total": 2
+        },
+        {
+          "id": "d12",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:20",
+            "6703b459-218c-44cd-8f85-a523606b399e:8",
+            "6703b459-218c-44cd-8f85-a523606b399e:22"
+          ],
+          "prompt_tokens": 2338,
+          "completion_tokens": 111,
+          "api_seconds": 3.049139352000111,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "facts_found": 0,
+          "facts_total": 2
+        },
+        {
+          "id": "a01",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:8"
+          ],
+          "prompt_tokens": 2607,
+          "completion_tokens": 49,
+          "api_seconds": 2.3171537819998775,
+          "wait_seconds": 0.0,
+          "calls": 1,
+          "abstained_primary": false,
+          "abstained_p7rule": true
+        },
+        {
+          "id": "a02",
+          "status": 200,
+          "retries_503": 0,
+          "refused": true,
+          "refusal_reason": "ungrounded",
+          "citations": [],
+          "prompt_tokens": 5437,
+          "completion_tokens": 121,
+          "api_seconds": 3.922480324999924,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": true,
+          "abstained_p7rule": true
+        },
+        {
+          "id": "a03",
+          "status": 200,
+          "retries_503": 0,
+          "refused": true,
+          "refusal_reason": "ungrounded",
+          "citations": [],
+          "prompt_tokens": 6003,
+          "completion_tokens": 131,
+          "api_seconds": 4.21885962899978,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": true,
+          "abstained_p7rule": true
+        },
+        {
+          "id": "a04",
+          "status": 200,
+          "retries_503": 0,
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "6703b459-218c-44cd-8f85-a523606b399e:24",
+            "6703b459-218c-44cd-8f85-a523606b399e:26"
+          ],
+          "prompt_tokens": 5493,
+          "completion_tokens": 223,
+          "api_seconds": 5.581713718999708,
+          "wait_seconds": 0.0,
+          "calls": 2,
+          "abstained_primary": false,
+          "abstained_p7rule": true
+        }
+      ]
+    }
+  }
+}

@@ -488,20 +488,57 @@ tokens/answer against a 200,000/day limit, about 78 answers/day (hard
 cap); local about 4.21 GPU-seconds/answer with no token cap. This is a
 contrast of bottlenecks, not equivalent quality.
 
-## Service path (F6.4) — partial
+## Service path (F6.4) — run 2026-12-01 (exploratory)
 
-The full Project 7 service-level evaluation was not run. What was
-verified: the P7 `HostedLLM` adapter sends `reasoning_effort`, which
-Ollama rejects (HTTP 400, "does not support thinking").
-`scripts/openai_shim.py` (stdlib-only proxy, port 11435) strips the
-field and returns HTTP 200 with a correct answer — verified. The full
-service eval (Docker pgvector + FastAPI + ingestion) was not run: the
-setup is a multi-hour lift. At F6 time HY6 (refuted) also meant the
-fine-tuned service-path scores would have been near-zero on long
-retrieved-context prompts; the deployment remediation † removes that
-blocker, but the service eval itself remains unrun.
-`scripts/service_eval_local.ps1` documents the intended run. Project 7
-was not modified. No hypothesis depends on this section.
+The 16 PAPER16 questions were run through the unchanged Project 7
+service (image `docmind-service:p73`, the A4/B4 measured image;
+guardrails on, evidence threshold 0.35, citation required, cache
+off) with only the generator swapped: docmind-ft (q8_0, the
+deployment remediation † artifact) and the raw
+base llama3.2:3b, both via Ollama behind `scripts/openai_shim.py`
+(which strips the `reasoning_effort` field Ollama rejects). Harness:
+`scripts/service_eval_f64.py`; results:
+`evaluation/results/service_path.json`; ledger split
+`paper16-service`. Project 7 was not modified. No hypothesis
+depends on this section; PAPER16 n=16 supports description, not
+inference.
+
+- Key facts (S1): FT 23 of 26, base 21 of 26. For reference, the
+  frozen-context PAPER16 scores were FT 0.769, B1 0.769, B0 0.846:
+  the service path (reranker, repair loop, evidence gate) lifts
+  both generators, and the fine-tune leads the raw base through
+  the service while trailing it in frozen context.
+- Absent questions (S2, primary rule): FT 2 of 4, base 2 of 4.
+  The P7 vendored rule counts FT 3 of 4 and base 4 of 4 — the
+  base model's two extra "abstentions" are prose non-answers
+  containing negation phrases, the same phantom the abstention
+  measurement correction † removed from the F5 numbers.
+- FT's two non-abstentions: a02 answered with true but
+  off-question facts (28.4 EN-DE, 41.8 EN-FR; the question asks
+  EN-ZH), a04 gave a cited partial answer ("does not provide a
+  specific estimate... training took 3.5 days on 8 P100 GPUs").
+  Both are honest but neither is the canonical abstention.
+- Citations: every answered question in both runs carried a
+  valid citation (S3 1.0, zero invalid citations). Citation
+  support (S4): FT 0.750, base 0.818 — the base model's longer,
+  quote-heavy answers support their facts more often; FT's
+  terseness costs support here as it did on Q-TEST.
+- Provider requests: FT 20, base 21 for 16 questions (the extra
+  calls are the service repair loop). Mean prompt tokens: FT
+  2,895, base 3,411.
+
+Configuration note: the service's shipped provider pacing
+(`hosted_tpm` 8000, max wait 20 s, sized for a hosted free tier)
+503s burst traffic against a local provider — the token bucket
+drains within three queries and later requests exceed the wait
+cap. The eval container therefore ran with the pacing lifted
+(`DOCMIND_HOSTED_TPM=1000000`, `DOCMIND_HOSTED_RPM=100000`,
+`DOCMIND_LLM_MAX_WAIT_SECONDS=300`), the configuration a local
+deployment would use. Two earlier runs under the shipped pacing
+are recorded in the job logs; their 503s were pacing artifacts,
+not model failures. Raw answers are hash-only in
+`reports/hashes.json` (7 of 32 answers contain a 25-word
+verbatim span of the source paper).
 
 ## Post-hoc change †
 

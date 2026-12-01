@@ -975,3 +975,17 @@ answers and no wrong abstentions were found: the hint-fed teacher's
 noise is in citation choice, which matches FT-main's
 citation-support gap. Hamza's 10 marked reads are still pending and
 will be folded into the rate when they land.
+
+### Note: F6.4 service-path evaluation run (2026-12-01)
+
+The deferred F6.4 service evaluation ran (`scripts/service_eval_f64.py`,
+results `evaluation/results/service_path.json`, ledger split
+`paper16-service`). Through the unchanged P7 service, FT scored
+23 of 26 PAPER16 key facts against the raw base's 21 of 26, with
+absent abstention 2 of 4 for both under the primary rule. The
+service's shipped Groq-tier pacing (hosted_tpm 8000, 20 s max wait)
+503s local-provider bursts; the eval container ran with pacing
+lifted, as a local deployment would. The base model's P7-rule
+4 of 4 absent score is the negation-phrase phantom from the P0-1
+correction, visible live. Raw answers are hash-only (25-word span
+guard).

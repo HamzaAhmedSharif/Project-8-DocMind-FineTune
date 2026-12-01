@@ -321,6 +321,13 @@ DECISIONS.md (F1.4). †
 | Teacher-label defect rate | 0.040 (95% Wilson interval 0.016 to 0.098) | Answerable items only: 4 of 79, interval 0.020 to 0.123 | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
 | Teacher-label defects combined | 6 of 125 (interval 0.022 to 0.101) | This audit plus the F1.3 pilot audit (2 defects in 25) | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
 | Teacher abstention form | 21 of 21 | Sampled unanswerable training rows carrying the canonical abstention sentence | `evaluation/results/teacher_audit.json` | - | 2026-12-01 |
+| Service-path key facts (FT) | 23 of 26 | PAPER16 through the unchanged P7 service (p73 image, A4 config), generator docmind-ft q8_0 via Ollama; exploratory | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path key facts (base) | 21 of 26 | Same service path, generator llama3.2:3b | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path absent abstention (FT) | 2 of 4 | Primary abstention rule; the P7 vendored rule counts 3 of 4 | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path absent abstention (base) | 2 of 4 | Primary abstention rule; the P7 vendored rule counts 4 of 4 (negation phrases inside answers) | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path citation support (FT) | 0.750 | Share of found facts whose cited chunk supports the fact (S4) | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path citation support (base) | 0.818 | Share of found facts whose cited chunk supports the fact (S4) | `evaluation/results/service_path.json` | - | 2026-12-01 |
+| Service-path provider requests | FT 20, base 21 | 16 questions each; extra calls are the service repair loop | `evaluation/results/service_path.json` | - | 2026-12-01 |
 | Failure log | 50 sampled FT-main failures (30 Q-TEST, 20 HOLD) | Seeded sample with question id, set and taxonomy label; seeds the Project 9 dev set, never joins a frozen test set | `evaluation/results/failure_log.jsonl` | 2611803 | 2026-11-27 |
 
 ## F3 pipeline numbers

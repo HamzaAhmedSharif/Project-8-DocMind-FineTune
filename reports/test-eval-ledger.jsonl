@@ -9,3 +9,5 @@
 {"model": "FT-main", "split": "paper16", "time": "2026-11-26T18:50:29.536100+00:00", "sha256": "d22522692b4eec1f89bc457b51d4afdeac9e182bfd36740372fad76dc0617a87"}
 {"model": "FT-main", "split": "qtest", "time": "2026-11-26T19:40:12.964025+00:00", "sha256": "a0fa32a2eca955473970d33a1c6a338c79344dde9c679205ee6cccb045277e9c"}
 {"model": "FT-main", "split": "hold", "time": "2026-11-26T19:53:18.117424+00:00", "sha256": "eb0e75f077dacfa0e461e290c6a1ffb2f3f599451b8b7fa29c8d28b709a7fea2"}
+{"model": "FT-main (service)", "split": "paper16-service", "time": "2026-12-01T12:48:50+00:00", "sha256": "f7dac243d3aae94294aa8938f558fddd53ebb1b78d17d94c5a3d1a11f1c27a35"}
+{"model": "B0-base (service)", "split": "paper16-service", "time": "2026-12-01T12:48:50+00:00", "sha256": "f7dac243d3aae94294aa8938f558fddd53ebb1b78d17d94c5a3d1a11f1c27a35"}

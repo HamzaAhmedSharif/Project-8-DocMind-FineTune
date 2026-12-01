@@ -78,6 +78,11 @@ as an abstention. Corrected Q-TEST values: FT-main abstain_acc 0.636,
 over_refusal 0.140; B1 0.091, 0.009; B0 0.045, 0.000. The HY3
 abstain_acc delta corrects to 0.545, CI [0.333, 0.800], and
 over_refusal 0.140 still exceeds the 0.10 cap, so HY3 stays refuted.
+
+Service path (exploratory, 2026-12-01): through the unchanged P7
+service, FT scored 23 of 26 PAPER16 key facts against the raw
+base's 21 of 26, with absent abstention 2 of 4 for both under
+the primary rule. See `docs/EVALUATION.md`.
 See `evaluation/results/abstention_correction.json`.
 
 HOLD (96 questions, 85 key facts): FT-main keyfact_cov 0.671 (57 of 85),

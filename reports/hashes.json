@@ -184,6 +184,12 @@
       "gz_path": "evaluation/results/r_paper16.jsonl.gz",
       "gz_sha256": "2ad04e3046cf572a430c8d37809fed42b58c194c850f96ba1d1d3fcf9b1bb2cb",
       "gz_bytes": 3673
+    },
+    "service-path-raw.json": {
+      "sha256": "813e7d393be72a790a90e9a4bbd8cb45277b11eebd4c47406109f7e35ac6d577",
+      "bytes": 14502,
+      "committed": false,
+      "reason": "hash-only: 7 of 32 answers contain a 25-word verbatim span of the source paper (P0-5 span guard)"
     }
   }
 }
