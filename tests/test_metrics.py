@@ -140,7 +140,8 @@ def test_abstention_positive(output):
     assert is_abstention(output)
 
 
-@pytest.mark.parametrize("output",
+@pytest.mark.parametrize(
+    "output",
     [
         "The answer is 42.",
         "Yes, it does.",
@@ -156,6 +157,7 @@ def test_abstention_positive(output):
 )
 def test_abstention_negative(output):
     assert not is_abstention(output)
+
 
 @pytest.mark.parametrize(
     "output,expected",
@@ -180,7 +182,8 @@ def test_abstention_primary(output, expected):
 )
 def test_abstention_strict(output, expected):
     assert is_abstention_strict(output) is expected
-    
+
+
 def test_empty_output_tests():
     assert not is_abstention("")
     assert citation_ids("").ids == ()
