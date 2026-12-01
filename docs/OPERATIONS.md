@@ -16,6 +16,15 @@ Select-String -Path .env -Pattern '^[A-Za-z_][A-Za-z0-9_]*=' |
 git check-ignore -v .env
 ```
 
+Reproduce the environment from `environment.yml` (conda) or
+`requirements-lock.txt` (exact pip freeze; proven in a fresh venv
+2026-12-01: install clean, import smoke 19 modules, 305 tests
+passed, CUDA available). `requirements.txt` lists direct
+dependencies only; `requirements-smoke.txt` is the CI import-smoke
+stack (CPU torch). One lock deviation: fsspec 2026.6.0 (the live
+interpreter loads 2026.7.0 from user site-packages, which a fresh
+resolve rejects alongside datasets 5.0.1).
+
 Never print, log, commit or copy a secret value. Before every commit:
 staged-file list, `git ls-files` for `.env*`, and a secret-pattern scan
 of the staged diff (expect 0 hits).

@@ -932,3 +932,24 @@ actually trained on), with SHA-256 in the model card. This reverses
 the F7-era gitignored status of the ledger/outputs/data; the ruling's
 span guard is the control that makes it safe. Raw `.jsonl` outputs
 stay gitignored; only the `.gz` files are tracked.
+
+### Note: Reproducible environment (P0-4, 2026-12-01)
+
+The environment is now reproducible from the repo (commit 70905f1):
+`requirements-lock.txt` (exact pip freeze, 117 pins, torch
+2.6.0+cu124 via the PyTorch cu124 index), `environment.yml` (conda
+export), and a curated `requirements.txt` (direct dependencies only).
+Proof: a fresh venv install of the lock succeeded, the import smoke
+passed (19 modules), `docmind_ft.train --help` and
+`scripts/run_eval.py --help` exit 0, the full suite passed (305
+tests), and CUDA is available (torch 2.6.0+cu124). One deviation:
+fsspec is pinned to 2026.6.0, the maximum datasets 5.0.1 allows and
+the version recorded in the env; the live interpreter loads 2026.7.0
+from user site-packages, which a fresh resolve rejects. The old
+requirements.txt (2026-11-14 freeze, torch 2.5.1+cu121, clone-only)
+is replaced. CI gains an `import-smoke` job (Python 3.10, CPU torch
+at the locked versions, `requirements-smoke.txt`) that imports every
+docmind_ft module and exercises the train/eval entry points — the
+training/eval import path is now CI-tested. bitsandbytes is excluded
+from the smoke stack (CUDA-only, not imported at module level); the
+laptop venv proof covers the full stack.
