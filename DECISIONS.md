@@ -913,3 +913,22 @@ deployed artifact is the measured one.
 **Revisit when:** the service-path evaluation (F6.4) is run, a different
 quantization is shipped, or fidelity on a set other than Q-DEV is
 claimed; each needs its own measurement.
+
+### Note: Evidence in git (P0-5, 2026-12-01)
+
+The sealed-test evidence is now version-controlled (commit acfc1a3):
+`reports/test-eval-ledger.jsonl` (11 lines), `reports/hashes.json`
+(extended with per-output raw/gz SHA-256), and the raw outputs gzipped
+under `evaluation/results/`. Before committing, every output was
+scanned for a 25-word span copied from a HOLD/PAPER16 source paper
+(`scripts/check_output_spans.py`, 25 papers, 202,855 shingles): four
+files contain one (b0_hold, longest 67 words; b0_paper16, 26;
+b1_paper16, 25; r_hold, 25) and are recorded by hash only. All
+FT-main outputs are clear. Ledger hashes were verified against the
+committed outputs (11 of 11 match; gz round-trips byte-identical).
+The training data is released in `data_release/` under CC BY 4.0
+(train.jsonl.gz, 1,444 rows; train_f4_2560.jsonl.gz, the 1,318 rows
+actually trained on), with SHA-256 in the model card. This reverses
+the F7-era gitignored status of the ledger/outputs/data; the ruling's
+span guard is the control that makes it safe. Raw `.jsonl` outputs
+stay gitignored; only the `.gz` files are tracked.

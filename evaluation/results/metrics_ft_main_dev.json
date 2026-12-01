@@ -1,0 +1,34 @@
+{
+  "split": "dev",
+  "outputs": "evaluation\\results\\ft_main_dev.jsonl",
+  "n_outputs": 200,
+  "n_expected": 200,
+  "partial": false,
+  "format_valid": 1.0,
+  "citation_valid_share": 1.0,
+  "answers_with_valid_citation": 1.0,
+  "citation_support": 0.6081081081081081,
+  "abstain_acc": 0.5833333333333334,
+  "over_refusal": 0.1830065359477124,
+  "n_unanswerable": 12,
+  "n_answerable_with_gold": 153,
+  "gold_recall": 0.8138297872340425,
+  "mean_answer_length": 22.475,
+  "efficiency": {
+    "answers": 200,
+    "seconds_p50": 6.9068895,
+    "seconds_p95": 12.71705575,
+    "prompt_tokens_mean": 2465.6,
+    "generated_tokens_mean": 33.255,
+    "tokens_per_second": 4.526561766441435
+  },
+  "answer": {
+    "answer_f1": 0.2567412146448245,
+    "n_scored": 188,
+    "answer_f1_by_type": {
+      "extractive": 0.29551089625750443,
+      "free_form": 0.1579566194364079,
+      "yes_no": 0.19505494505494506
+    }
+  }
+}

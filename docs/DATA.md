@@ -176,3 +176,22 @@ The 2560 set is a subset of `data/train.jsonl` filtered by token length
 (measured with the real tokenizer); the training configuration
 (`configs/train_main.yaml`) keeps max_length 3072, so I2 keeps all
 1,318 rows. The 2816 set's I2 valid share was 1.000 and I3 20 of 20.
+
+## Data release (P0-5, 2026-12-01)
+
+The derived training data is released in `data_release/` under
+CC BY 4.0 (QASPER's license, with attribution):
+
+- `train.jsonl.gz` — 1,444 rows, SHA-256
+  `973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3`.
+- `train_f4_2560.jsonl.gz` — the 1,318 rows the shipped model trained
+  on, SHA-256
+  `e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da`.
+
+`data_release/manifest.json` records raw and gzipped hashes. The
+sealed-test evidence is likewise in git: `reports/test-eval-ledger.jsonl`
+(11 lines), `reports/hashes.json`, and the raw outputs gzipped under
+`evaluation/results/` — 16 of 20; four outputs (b0_hold, b0_paper16,
+b1_paper16, r_hold) contain a 25-word span copied from a HOLD/PAPER16
+source paper and are recorded by hash only
+(`scripts/check_output_spans.py`).

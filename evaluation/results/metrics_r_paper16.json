@@ -1,0 +1,111 @@
+{
+  "split": "paper16",
+  "outputs": "evaluation\\results\\r_paper16.jsonl",
+  "n_outputs": 16,
+  "n_expected": 16,
+  "partial": false,
+  "format_valid": 0.125,
+  "citation_valid_share": 0.13333333333333333,
+  "answers_with_valid_citation": 0.16666666666666666,
+  "citation_support": 0.16666666666666666,
+  "abstain_acc": 1.0,
+  "over_refusal": 0.0,
+  "n_unanswerable": 4,
+  "n_answerable_with_gold": 11,
+  "gold_recall": 0.9166666666666666,
+  "mean_answer_length": 56.625,
+  "efficiency": {
+    "answers": 16,
+    "seconds_p50": 21.699921,
+    "seconds_p95": 25.516474249999998,
+    "prompt_tokens_mean": 2601.3125,
+    "generated_tokens_mean": 145.625,
+    "tokens_per_second": 8.54323499500305
+  },
+  "keyfacts": {
+    "keyfact_cov": 0.7307692307692307,
+    "keyfact_found": 19,
+    "keyfact_total": 26,
+    "strict_verbatim_cov": null,
+    "strict_verbatim_found": 0,
+    "groundable_ceiling": 22,
+    "keyfact_cov_groundable": "19 of 22 reachable",
+    "keyfact_cov_groundable_value": 0.8636363636363636,
+    "memory_bleed": 0,
+    "all_facts_found": 0.5833333333333334,
+    "per_question": [
+      {
+        "question_id": "d01",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d02",
+        "found": 2,
+        "total": 3,
+        "all_found": false
+      },
+      {
+        "question_id": "d03",
+        "found": 1,
+        "total": 2,
+        "all_found": false
+      },
+      {
+        "question_id": "d04",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d05",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d06",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d07",
+        "found": 1,
+        "total": 3,
+        "all_found": false
+      },
+      {
+        "question_id": "d08",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d09",
+        "found": 0,
+        "total": 2,
+        "all_found": false
+      },
+      {
+        "question_id": "d10",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d11",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "d12",
+        "found": 1,
+        "total": 2,
+        "all_found": false
+      }
+    ]
+  }
+}

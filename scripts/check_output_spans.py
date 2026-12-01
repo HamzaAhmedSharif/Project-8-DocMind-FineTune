@@ -48,9 +48,7 @@ def main() -> int:
     for d in PAGE_DIRS:
         for f in sorted(d.glob("*.pages.json")):
             pages = json.loads(f.read_text(encoding="utf-8"))
-            text = " ".join(
-                p.get("text", "") if isinstance(p, dict) else str(p) for p in pages
-            )
+            text = " ".join(p.get("text", "") if isinstance(p, dict) else str(p) for p in pages)
             ref |= shingles(words(text))
             papers += 1
     print(f"reference: {papers} papers, {len(ref)} {SPAN}-word shingles")
@@ -78,10 +76,7 @@ def main() -> int:
         tag = "BLOCKED" if hits else "clear"
         if hits:
             blocked.append(f.name)
-        print(
-            f"{f.name}: rows={rows} hit_rows={hits} longest={worst} "
-            f"worst_id={worst_id} -> {tag}"
-        )
+        print(f"{f.name}: rows={rows} hit_rows={hits} longest={worst} worst_id={worst_id} -> {tag}")
     print(f"blocked files: {blocked}")
     return 1 if (strict and blocked) else 0
 

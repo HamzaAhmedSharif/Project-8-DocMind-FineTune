@@ -309,6 +309,9 @@ DECISIONS.md (F1.4). †
 | Provider probe/verification calls | 3 | Limit probe (1) plus verification calls during the key rotation | `evaluation/results/provider-limits.json`, DECISIONS.md (F2.5) | e9432b5 | 2026-11-24 |
 | Groq rate limits | 1,000 requests/day, 8,000 tokens/min | From the rate-limit headers of the F2.4 probe | `evaluation/results/provider-limits.json` | e9432b5 | 2026-11-22 |
 | Test-eval ledger lines | 11 | B0/B1/FT-main on Q-TEST, HOLD, PAPER16 (9) + R on HOLD, PAPER16 (2); hashes verified | `reports/test-eval-ledger.jsonl` | e9432b5 | 2026-11-27 |
+| Evidence in git | ledger + hashes + 16 of 20 raw outputs gzipped | 4 outputs hash-only (25-word source spans): b0_hold, b0_paper16, b1_paper16, r_hold; ledger hashes match committed outputs | `reports/hashes.json` | acfc1a3 | 2026-12-01 |
+| train.jsonl.gz SHA-256 | 973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3 | 1,444 rows, CC BY 4.0 | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
+| train_f4_2560.jsonl.gz SHA-256 | e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da | 1,318 rows actually trained on | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
 | Failure log | 50 sampled FT-main failures (30 Q-TEST, 20 HOLD) | Seeded sample with question id, set and taxonomy label; seeds the Project 9 dev set, never joins a frozen test set | `evaluation/results/failure_log.jsonl` | 2611803 | 2026-11-27 |
 
 ## F3 pipeline numbers

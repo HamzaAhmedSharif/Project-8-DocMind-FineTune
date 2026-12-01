@@ -1,0 +1,543 @@
+{
+  "split": "hold",
+  "outputs": "evaluation\\results\\b1_hold.jsonl",
+  "n_outputs": 96,
+  "n_expected": 96,
+  "partial": false,
+  "format_valid": 0.9166666666666666,
+  "citation_valid_share": 0.9555555555555556,
+  "answers_with_valid_citation": 0.9069767441860465,
+  "citation_support": 0.5357142857142857,
+  "abstain_acc": 0.8333333333333334,
+  "over_refusal": 0.0,
+  "n_unanswerable": 12,
+  "n_answerable_with_gold": 74,
+  "gold_recall": 0.8809523809523809,
+  "mean_answer_length": 26.895833333333332,
+  "efficiency": {
+    "answers": 96,
+    "seconds_p50": 6.6290565,
+    "seconds_p95": 35.14883225,
+    "prompt_tokens_mean": 2908.0208333333335,
+    "generated_tokens_mean": 39.208333333333336,
+    "tokens_per_second": 2.6981487465261123
+  },
+  "keyfacts": {
+    "keyfact_cov": 0.7058823529411765,
+    "keyfact_found": 60,
+    "keyfact_total": 85,
+    "strict_verbatim_cov": 0.5176470588235295,
+    "strict_verbatim_found": 44,
+    "groundable_ceiling": 77,
+    "keyfact_cov_groundable": "60 of 77 reachable",
+    "keyfact_cov_groundable_value": 0.7792207792207793,
+    "memory_bleed": 0,
+    "all_facts_found": 0.7023809523809523,
+    "per_question": [
+      {
+        "question_id": "h01",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h02",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h03",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h05",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h06",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h07",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h09",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h10",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h11",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h13",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h14",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h15",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h17",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h18",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h19",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h21",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h22",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h23",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h25",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h26",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h27",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h29",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h30",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h31",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h33",
+        "found": 2,
+        "total": 2,
+        "all_found": true
+      },
+      {
+        "question_id": "h34",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h35",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h37",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h38",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h39",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h41",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h42",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h43",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h45",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h46",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h47",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h49",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h50",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h51",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h52",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h53",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h54",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h55",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h56",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h57",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h58",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h59",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h60",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h61",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h62",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h63",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h64",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h65",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h66",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h67",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h68",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h69",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h70",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h71",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h72",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h73",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h74",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h75",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h76",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h77",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h78",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h79",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h80",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h81",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h82",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h83",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h84",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h85",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h86",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h87",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h88",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h89",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h90",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h91",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h92",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h93",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h94",
+        "found": 0,
+        "total": 1,
+        "all_found": false
+      },
+      {
+        "question_id": "h95",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      },
+      {
+        "question_id": "h96",
+        "found": 1,
+        "total": 1,
+        "all_found": true
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@ with calibrated abstention, trained on QASPER-derived teacher data
 targets q/k/v/o/gate/up/down, trained 2 epochs (180 steps, GA 16) on
 1,318 rows (max_length cutoff 2560; the 21 longest rows of the 1,444-row
 set were dropped after the 2816-cutoff run OOM'd on the 8 GB card).
+Training data: `data_release/train_f4_2560.jsonl.gz`, SHA-256 `e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da`.
 
 ## Intended use
 

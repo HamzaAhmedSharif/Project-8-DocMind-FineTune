@@ -46,7 +46,10 @@ QASPER train: the local `qwen3:8b` teacher (Apache-2.0) wrote targets
 from the prompt plus a hint block (the human answer and supporting chunk
 ids); targets were verified against the human answers (V1-V4) and the
 teacher pass rate on gold rows was 0.558. The derived training data is
-not published. See `docs/DATA.md`.
+released in `data_release/` under CC BY 4.0: `train.jsonl.gz`
+(1,444 rows, SHA-256 `973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3`) and
+`train_f4_2560.jsonl.gz` (the 1,318 rows actually trained on,
+SHA-256 `e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da`). See `docs/DATA.md`.
 
 ## Evaluation
 

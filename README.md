@@ -127,7 +127,7 @@ I2 length exception: training-file validity (gate I2) is 0.990 of 1,444 rows val
 
 ## Data and licenses
 
-- **QASPER** (Dasigi et al., 2021), CC BY 4.0. Training data: 1,444 distilled examples from QASPER train; development set Q-DEV (200 questions); test set Q-TEST (400 questions). The derived training data is not published. See `docs/DATA.md`.
+- **QASPER** (Dasigi et al., 2021), CC BY 4.0. Training data: 1,444 distilled examples from QASPER train; development set Q-DEV (200 questions); test set Q-TEST (400 questions). The derived training data is released in `data_release/` under CC BY 4.0 (`train.jsonl.gz`, 1,444 rows; `train_f4_2560.jsonl.gz`, the 1,318 rows actually trained on). See `docs/DATA.md`.
 - **Held-out set (HOLD)**: 96 questions authored for this project on 24 arXiv papers published after the base model's training cutoff; frozen, SHA-256 in `evaluation/gates.json`. See `docs/DATA.md`.
 - **PAPER16**: 16 questions from Projects 6 and 7 on "Attention Is All You Need"; a single famous paper, indicative only.
 - **Teacher**: local `qwen3:8b` (Apache-2.0) via Ollama; targets verified against human answers. No provider was used for training data.
@@ -141,14 +141,19 @@ Hardware used: HP Victus laptop, RTX 4060 (8 GB VRAM), 16 GB RAM, Windows 11. Tr
 
 ### Environment
 
+The original env was created by cloning `llm_finetune`; `environment.yml`
+(conda) and `requirements-lock.txt` (exact pip freeze) now freeze the
+resulting stack, with torch 2.6.0+cu124 from the PyTorch cu124 index.
+The lock was proven by a fresh-venv install plus the full test suite
+(2026-12-01). `requirements.txt` lists direct dependencies only.
+
 ```powershell
-# conda env docmind-ft (Python 3.10), HF cache on B:
-# Created by CLONING llm_finetune, NOT by installing requirements.txt:
-# requirements.txt only pins versions for reference -- torch==2.5.1+cu121
-# is not on PyPI (it comes from the cu121 index via the clone).
+# conda env docmind-ft (Python 3.10.21), HF cache on B:
 $env:HF_HOME = "B:\p8\hf-cache"
-conda create -y --clone llm_finetune -p B:\Applications\MiniConda\envs\docmind-ft
-B:\Applications\MiniConda\envs\docmind-ft\python.exe -m pip install fastembed pypdf openai pytest ruff pydantic-settings prometheus_client
+conda env create -f environment.yml
+# or exact pip reproduction:
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements-lock.txt
 ```
 
 ### Data build

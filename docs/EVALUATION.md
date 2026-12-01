@@ -260,7 +260,12 @@ are format, citation validity, and abstention, not coverage.
   `DOCMIND_FT_ALLOW_TEST=1`, a model id from the pre-declared list, and
   no earlier ledger line for the same (model id, split). It appends to
   `reports/test-eval-ledger.jsonl` the model id, split, time and SHA-256
-  of the output file. 11 ledger lines exist; all hashes verified.
+  of the output file. 11 ledger lines exist; all hashes verified. The
+ledger, `reports/hashes.json`, and the raw outputs are committed in
+git (P0-5, 2026-12-01): 16 of 20 outputs gzipped under
+`evaluation/results/`; four (b0_hold, b0_paper16, b1_paper16,
+r_hold) are hash-only because they contain a 25-word span copied
+from a HOLD/PAPER16 source paper (`scripts/check_output_spans.py`).
 - **Metrics** (script 3.8): `format_valid`, `citation_valid_share`,
   `answers_with_valid_citation`, `citation_support`, `answer_f1`
   (SQuAD-style, max over annotators, citations removed),
