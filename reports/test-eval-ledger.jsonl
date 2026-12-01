@@ -1,0 +1,11 @@
+{"model": "R", "split": "paper16", "time": "2026-11-22T23:06:57.746083+00:00", "sha256": "30057754395d18ce123720f9031f7e18ca1459a626157e8e71dcad0f999a10c3"}
+{"model": "B0", "split": "qtest", "time": "2026-11-23T00:10:02.733746+00:00", "sha256": "9849ca13538a8e868491223ee83d869447970acb642b14406a07f4357b628786"}
+{"model": "B0", "split": "hold", "time": "2026-11-23T01:43:08.415558+00:00", "sha256": "1469c336370948614b6c294632688c91475250a7149cf5598e673b6fc70f6c87"}
+{"model": "B0", "split": "paper16", "time": "2026-11-23T02:16:41.476505+00:00", "sha256": "128a5d2cad430d8acaf45485a3481a006151def663e9ad7c9e530ffe10db32d6"}
+{"model": "B1", "split": "qtest", "time": "2026-11-23T22:46:27.756897+00:00", "sha256": "67175512af4f6fe677336c91bd3c4c0f2c2081a0f6238f59376e26829f937559"}
+{"model": "B1", "split": "hold", "time": "2026-11-23T23:09:44.479941+00:00", "sha256": "ac8b56a356e3d6b9c88b9864fc77968dad4007e6846f9d76dda76ee9d69d399d"}
+{"model": "B1", "split": "paper16", "time": "2026-11-23T23:16:15.655899+00:00", "sha256": "93a8c718f5b805d5bd09308b4f329f0703ef08105cd017d44a54507fb2dcd5ef"}
+{"model": "R", "split": "hold", "time": "2026-11-24T07:23:35.885081+00:00", "sha256": "ed586e6100de1f220052d6c06b3fa13401858bde1adc1c7fb0a7cbfa214d290a"}
+{"model": "FT-main", "split": "paper16", "time": "2026-11-26T18:50:29.536100+00:00", "sha256": "d22522692b4eec1f89bc457b51d4afdeac9e182bfd36740372fad76dc0617a87"}
+{"model": "FT-main", "split": "qtest", "time": "2026-11-26T19:40:12.964025+00:00", "sha256": "a0fa32a2eca955473970d33a1c6a338c79344dde9c679205ee6cccb045277e9c"}
+{"model": "FT-main", "split": "hold", "time": "2026-11-26T19:53:18.117424+00:00", "sha256": "eb0e75f077dacfa0e461e290c6a1ffb2f3f599451b8b7fa29c8d28b709a7fea2"}

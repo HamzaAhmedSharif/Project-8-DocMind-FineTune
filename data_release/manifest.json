@@ -1,0 +1,16 @@
+{
+  "train.jsonl.gz": {
+    "source": "data/train.jsonl",
+    "rows": 1444,
+    "raw_sha256": "c37dbf83ad898d114277ad1b204c339e95ffc06f6af8943508f4f5d85e84c25e",
+    "gz_sha256": "973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3",
+    "gz_bytes": 4530175
+  },
+  "train_f4_2560.jsonl.gz": {
+    "source": "data/train_f4_2560.jsonl",
+    "rows": 1318,
+    "raw_sha256": "ac46009805a8aa889a84bdc2696f0474604f51e2ee528609f6a5c458cace19f7",
+    "gz_sha256": "e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da",
+    "gz_bytes": 4113789
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "contexts": {
+    "contexts_qdev": {
+      "path": "evaluation/contexts/contexts_qdev.jsonl",
+      "sha256": "1e6a9acecb34900e46d62db27a5e10bb9bc9daf1eb45a14a44b0e7ffe9718ead",
+      "rows": 200
+    },
+    "contexts_qtest": {
+      "path": "evaluation/contexts/contexts_qtest.jsonl",
+      "sha256": "867228f1d345327cb0d77cfdaafc955b0f9a24bd748895f144d1ea3b61948bac",
+      "rows": 400
+    },
+    "contexts_hold": {
+      "path": "evaluation/contexts/contexts_hold.jsonl",
+      "sha256": "4e51514b0b1dabace57b04a3b114eaf6b9abeca95b616f777624bd12377ce044",
+      "rows": 96
+    },
+    "contexts_paper16": {
+      "path": "evaluation/contexts/contexts_paper16.jsonl",
+      "sha256": "d5ac1fe4a34af4f2478bdcea690d686a7607e7846d77f6c5e10574312be505d1",
+      "rows": 16
+    }
+  },
+  "baselines": {
+    "b1_frozen": {
+      "path": "evaluation/baselines/b1_frozen.txt",
+      "sha256": "f8ca1d4a374c421563abda09663907ff4880d6568d88021c0eb0e9206c4b7454",
+      "source": "evaluation/baselines/b1_v3.txt (iteration 3, selected)"
+    }
+  },
+  "gates.json": {
+    "path": "evaluation/gates.json",
+    "frozen_blob_sha256": "bbe104c793416eafb42986080ff308a5cbad27087870dc7c90d31e2d1b9744bf"
+  },
+  "evidence_outputs": {
+    "b0_dev.jsonl": {
+      "rows": 200,
+      "raw_sha256": "400d3dd95470f95987df1e31a5acd1019f639018544e2f0d5261cc897bd43fbe",
+      "committed": true,
+      "gz_path": "evaluation/results/b0_dev.jsonl.gz",
+      "gz_sha256": "19b4e69a51bf1be36931dcca35f93c0e6571d5fa7987c3f277e57c85e09dcf70",
+      "gz_bytes": 51342
+    },
+    "b0_hold.jsonl": {
+      "rows": 96,
+      "raw_sha256": "1469c336370948614b6c294632688c91475250a7149cf5598e673b6fc70f6c87",
+      "committed": false,
+      "reason": "contains a 25-word span copied from a HOLD/PAPER16 source paper (scripts/check_output_spans.py); hash only"
+    },
+    "b0_paper16.jsonl": {
+      "rows": 16,
+      "raw_sha256": "128a5d2cad430d8acaf45485a3481a006151def663e9ad7c9e530ffe10db32d6",
+      "committed": false,
+      "reason": "contains a 25-word span copied from a HOLD/PAPER16 source paper (scripts/check_output_spans.py); hash only"
+    },
+    "b0_qtest.jsonl": {
+      "rows": 400,
+      "raw_sha256": "9849ca13538a8e868491223ee83d869447970acb642b14406a07f4357b628786",
+      "committed": true,
+      "gz_path": "evaluation/results/b0_qtest.jsonl.gz",
+      "gz_sha256": "7a65186f7fd0bcddab8936212c970b4803557fe53a742c8d512541c5eac63d23",
+      "gz_bytes": 104716
+    },
+    "b1_dev_v1.jsonl": {
+      "rows": 200,
+      "raw_sha256": "2e7cd2ed3c7ed9ea9a2e93abe1309db71c423ec26fddf215b2b720510f8bc89f",
+      "committed": true,
+      "gz_path": "evaluation/results/b1_dev_v1.jsonl.gz",
+      "gz_sha256": "d83a00ccc7448e956c713f5d07888fe734b99849c3544a71e7332e6bd00031ff",
+      "gz_bytes": 29704
+    },
+    "b1_dev_v2.jsonl": {
+      "rows": 200,
+      "raw_sha256": "14d2659d35bbad9646478812abec60892d80fcabe04d0ed79d2f6904429c2edf",
+      "committed": true,
+      "gz_path": "evaluation/results/b1_dev_v2.jsonl.gz",
+      "gz_sha256": "e82167d7b9511f51bc652a643c44fab59de0ff218b0256b19706366def5a52d3",
+      "gz_bytes": 29442
+    },
+    "b1_dev_v3.jsonl": {
+      "rows": 200,
+      "raw_sha256": "fc4c520bcb31f4356e61736bfa817d7e5fae9555ab42c52e4686de674cd1b3e7",
+      "committed": true,
+      "gz_path": "evaluation/results/b1_dev_v3.jsonl.gz",
+      "gz_sha256": "64c8fd3aedeb89d45ffe12aae445f41161e93f12160bbc4761375749fd2e0ee0",
+      "gz_bytes": 28200
+    },
+    "b1_hold.jsonl": {
+      "rows": 96,
+      "raw_sha256": "ac8b56a356e3d6b9c88b9864fc77968dad4007e6846f9d76dda76ee9d69d399d",
+      "committed": true,
+      "gz_path": "evaluation/results/b1_hold.jsonl.gz",
+      "gz_sha256": "748a86dfe91961afaadea5a6ec16d1f1d8b968659d9430762de340a903c79a67",
+      "gz_bytes": 10953
+    },
+    "b1_paper16.jsonl": {
+      "rows": 16,
+      "raw_sha256": "93a8c718f5b805d5bd09308b4f329f0703ef08105cd017d44a54507fb2dcd5ef",
+      "committed": false,
+      "reason": "contains a 25-word span copied from a HOLD/PAPER16 source paper (scripts/check_output_spans.py); hash only"
+    },
+    "b1_qtest.jsonl": {
+      "rows": 400,
+      "raw_sha256": "67175512af4f6fe677336c91bd3c4c0f2c2081a0f6238f59376e26829f937559",
+      "committed": true,
+      "gz_path": "evaluation/results/b1_qtest.jsonl.gz",
+      "gz_sha256": "b5209b8072b34a176cbef663178f078352273d31a7d319a283a8475479fd6ac3",
+      "gz_bytes": 54293
+    },
+    "ft_main_dev.jsonl": {
+      "rows": 200,
+      "raw_sha256": "eb431b5716635c384dcbe44e0e0f7517cf077f797c0be33ad455bb830feab0f1",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_dev.jsonl.gz",
+      "gz_sha256": "d07a6407a835f9b5482fb9125d654b41727a4f8fda2cc961a8d1e93931566b61",
+      "gz_bytes": 22902
+    },
+    "ft_main_dev_ollama.jsonl": {
+      "rows": 200,
+      "raw_sha256": "fdb575c742cdf58367fd14a9e046b7cfc0b869f188aad6e0bb6701ca48e5c7cc",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_dev_ollama.jsonl.gz",
+      "gz_sha256": "0eee468d56a93dd0d8b9bb11393bfb3d942a8ede51b244674466624c19bccf82",
+      "gz_bytes": 21478
+    },
+    "ft_main_dev_ollama_v2.jsonl": {
+      "rows": 200,
+      "raw_sha256": "c7811924a73722882b985bfc6a144ded700ec952a5ab52c31053ab966456ea21",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_dev_ollama_v2.jsonl.gz",
+      "gz_sha256": "efcfdec00db793147d27c9bbf479c65e56356b814e2951df05d1399bc2db7132",
+      "gz_bytes": 22564
+    },
+    "ft_main_hold.jsonl": {
+      "rows": 96,
+      "raw_sha256": "eb0e75f077dacfa0e461e290c6a1ffb2f3f599451b8b7fa29c8d28b709a7fea2",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_hold.jsonl.gz",
+      "gz_sha256": "3c1d782cd6ad005734d2cbb5669d026a249f3e60f92712248ed06249ddb495e4",
+      "gz_bytes": 10660
+    },
+    "ft_main_paper16.jsonl": {
+      "rows": 16,
+      "raw_sha256": "d22522692b4eec1f89bc457b51d4afdeac9e182bfd36740372fad76dc0617a87",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_paper16.jsonl.gz",
+      "gz_sha256": "9db638b925282bbadea37ca2807afb253fa0b21d70901a6d9207524a439659b7",
+      "gz_bytes": 2249
+    },
+    "ft_main_qtest.jsonl": {
+      "rows": 400,
+      "raw_sha256": "a0fa32a2eca955473970d33a1c6a338c79344dde9c679205ee6cccb045277e9c",
+      "committed": true,
+      "gz_path": "evaluation/results/ft_main_qtest.jsonl.gz",
+      "gz_sha256": "a61e3bd86d3cbc07b3c5c8c51968fe8e2e01aea466c67fa630cbedc47a30beda",
+      "gz_bytes": 46879
+    },
+    "i4_run1.jsonl": {
+      "rows": 100,
+      "raw_sha256": "8323df7c08f1094b3045dc8cf2dacfe817f7146d3093c3a51b853d1f281f9951",
+      "committed": true,
+      "gz_path": "evaluation/results/i4_run1.jsonl.gz",
+      "gz_sha256": "372218c34fe2e94ddb27ea92952d5b0f66997b260deff85723cc3986f49751bd",
+      "gz_bytes": 26527
+    },
+    "i4_run2.jsonl": {
+      "rows": 100,
+      "raw_sha256": "b33475814a1cb98013708788880248295162ddfd5d790f9ad9a096bbbccf209b",
+      "committed": true,
+      "gz_path": "evaluation/results/i4_run2.jsonl.gz",
+      "gz_sha256": "c87a2197aaf015fbfe2929e352a62b723c1a120f9d04531c6db2fbbf997ddc73",
+      "gz_bytes": 26521
+    },
+    "r_hold.jsonl": {
+      "rows": 96,
+      "raw_sha256": "ed586e6100de1f220052d6c06b3fa13401858bde1adc1c7fb0a7cbfa214d290a",
+      "committed": false,
+      "reason": "contains a 25-word span copied from a HOLD/PAPER16 source paper (scripts/check_output_spans.py); hash only"
+    },
+    "r_paper16.jsonl": {
+      "rows": 16,
+      "raw_sha256": "30057754395d18ce123720f9031f7e18ca1459a626157e8e71dcad0f999a10c3",
+      "committed": true,
+      "gz_path": "evaluation/results/r_paper16.jsonl.gz",
+      "gz_sha256": "2ad04e3046cf572a430c8d37809fed42b58c194c850f96ba1d1d3fcf9b1bb2cb",
+      "gz_bytes": 3673
+    }
+  }
+}

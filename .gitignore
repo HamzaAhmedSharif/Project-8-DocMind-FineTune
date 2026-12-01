@@ -1,8 +1,13 @@
 # Project 8 git-ignored files (script 3.12)
 STATE.md
 OPEN_QUESTIONS.md
-reports/
+reports/*
+!reports/test-eval-ledger.jsonl
+!reports/hashes.json
 data/
+# Raw model outputs stay local; they are committed gzipped (P0-5).
+# failure_log.jsonl is tracked and unaffected by this rule.
+evaluation/results/*.jsonl
 evaluation/results/.claims/
 .env
 .env.*
