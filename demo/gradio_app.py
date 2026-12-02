@@ -20,11 +20,11 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 import gradio as gr  # noqa: E402
-from docmind_ft.vendor.domain import RetrievedChunk  # noqa: E402
 
 from docmind_ft.generate import OllamaBackend  # noqa: E402
 from docmind_ft.prompts import build_prompt_variant  # noqa: E402
 from docmind_ft.vendor.chunking import chunk_pages  # noqa: E402
+from docmind_ft.vendor.domain import RetrievedChunk  # noqa: E402
 
 PROMPT_FILE = REPO / "evaluation" / "baselines" / "b1_frozen.txt"
 BACKEND = OllamaBackend(model="docmind-ft")
