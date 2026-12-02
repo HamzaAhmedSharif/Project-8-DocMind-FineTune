@@ -1,4 +1,12 @@
-FROM B:\p8\models\docmind-ft-merged
+# Build: ollama create docmind-ft -f deploy/ollama/Modelfile --quantize q8_0
+# FROM points at the merged safetensors directory produced by
+# docmind_ft.merge_export (default: runs/ft-main-merged). The measured
+# F6/P0-2 artifact was built from the same merged weights; the template
+# below is the frozen Llama 3.2 chat template, including its
+# "Today Date: 27 Nov 2026" line, kept verbatim so deployed prompts
+# match the evaluated ones. After creating, verify the rope metadata:
+#   python scripts/check_deployment.py docmind-ft
+FROM ./runs/ft-main-merged
 PARAMETER temperature 0
 PARAMETER num_ctx 4096
 PARAMETER stop <|start_header_id|>

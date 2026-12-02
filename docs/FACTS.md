@@ -7,6 +7,23 @@ in this file, it must not appear in the README or the docs (gate I6,
 count ("k of n") or a percentage is shown; the full-precision values are
 in the source JSON files.
 
+## Headline facts
+
+| Fact | Value |
+|---|---|
+| FT-main answer_f1 (Q-TEST) | 0.338 |
+| FT-main format_valid (Q-TEST) | 0.998 |
+| FT-main citation_valid_share (Q-TEST) | 1.000 |
+| FT-main abstain_acc † (Q-TEST) | 0.636 |
+| FT-main over_refusal † (Q-TEST) | 0.140 |
+| FT-main keyfact_cov (HOLD) | 0.671 |
+| Hypotheses | HY1, HY5 confirmed; HY2, HY3, HY4, HY6 refuted |
+| Training | 180 steps, 1,318 rows, seed 20261207 |
+| Unit tests (current) | 309 passed |
+
+The full ledger follows. Every value above also appears as a dated row
+below with its source.
+
 Post-hoc change: the I2 length exception (†). 14 rows of `data/train.jsonl`
 are verbatim human targets with 4-6 sentences, kept under an authorized
 length exception. The file still passes the I2 threshold (0.9903 of 1,444
@@ -343,7 +360,7 @@ DECISIONS.md (F1.4). †
 | F3.4 resume test | PASS | Resumed from checkpoint-4 at step 5; LR at step 5 after resume 0.00015, identical to pre-kill; final global_step 12 | DECISIONS.md (F3) | ebe3891 | 2026-11-26 |
 | Torch version | 2.6.0+cu124 | Upgraded from 2.5.1+cu121 to unblock resume (torch.load security gate, CVE-2025-32434) | DECISIONS.md (F3) | ebe3891 | 2026-11-26 |
 | Unit tests | 289 passed | Full pytest suite at F6 (ruff check clean, ruff format clean) | DECISIONS.md (F6) | 1510533 | 2026-11-27 |
-| Unit tests (current) | 305 passed | Full pytest suite after P0 fixes; fresh-venv proof + CI | `docs/OPERATIONS.md` | 99c6c29 | 2026-12-01 |
+| Unit tests (current) | 309 passed | Full pytest suite incl. deployment-guard and shim tests; fresh-venv proof + CI | `docs/OPERATIONS.md` | 99c6c29 | 2026-12-02 |
 | Gates frozen | 2026-11-24T12:26:58Z | `evaluation/gates.json` frozen_at; blob SHA-256 bbe104c793416eafb42986080ff308a5cbad27087870dc7c90d31e2d1b9744bf | `evaluation/gates.json`, `reports/hashes.json` | 00fd147 | 2026-11-24 |
 
 ## Project 7 context (for the architecture rationale only)

@@ -66,13 +66,29 @@ RESULTS_DIR = REPO_ROOT / "evaluation" / "results"
 TOL = 1e-9
 
 
+def _read_outputs(path: Path) -> list[dict]:
+    """Read sealed outputs; committed evidence ships gzipped (P0-5)."""
+    if path.is_file():
+        return cm._read_jsonl(path)
+    gz = path.with_suffix(path.suffix + ".gz")
+    if gz.is_file():
+        import gzip
+
+        return [
+            json.loads(line)
+            for line in gzip.decompress(gz.read_bytes()).decode("utf-8").splitlines()
+            if line.strip()
+        ]
+    raise FileNotFoundError(f"neither {path} nor {gz} exists")
+
+
 def build_rows(split: str, outputs_path: Path) -> list[OutputRow]:
     """Rebuild scored rows exactly as compute_metrics.compute does."""
     context_path = cm.CONTEXT_FILES[split]
     if context_path.resolve().parent == CONTEXTS_DIR.resolve():
         verify_context_hash(context_path)
     contexts = cm._read_jsonl(context_path)
-    outputs = cm._read_jsonl(outputs_path)
+    outputs = _read_outputs(outputs_path)
     by_id: dict[str, dict] = {}
     for row in outputs:
         question_id = str(row["question_id"])

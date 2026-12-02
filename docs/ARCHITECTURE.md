@@ -1,6 +1,6 @@
 # Architecture
 
-## Diagram (script 3.2)
+## Pipeline diagram
 
 ```
 QASPER train/dev/test ──> data builder (chunk 150/25, MiniLM retrieval, gold mapping)

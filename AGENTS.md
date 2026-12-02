@@ -1,5 +1,11 @@
 # Project 8 — DocMind FineTune: agent instructions
 
+These are the working instructions given to the AI coding agent that
+built this project alongside the author. They are kept public as part of
+the project's record: the verification discipline they describe (frozen
+gates, sealed tests, recompute-before-trust) is the same discipline the
+results were produced under.
+
 QLoRA fine-tune of Llama 3.2 3B Instruct for citation-grounded answering
 over retrieved evidence, with calibrated abstention. One agent builds and
 verifies (script section 0); every milestone ends with verification

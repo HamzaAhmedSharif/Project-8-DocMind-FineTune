@@ -149,16 +149,19 @@ def main() -> None:
             f'fill="{INK}">{gv:+.1f}</text>'
         )
     s.append(
-        f'<line x1="{dx(0):.1f}" y1="{y0}" x2="{dx(0):.1f}" y2="{y0 + ph}" stroke="{ZERO}" stroke-width="1.4"/>'
+        f'<line x1="{dx(0):.1f}" y1="{y0}" x2="{dx(0):.1f}" y2="{y0 + ph}" '
+        f'stroke="{ZERO}" stroke-width="1.4"/>'
     )
     s.append(
-        f'<line x1="{dx(0.05):.1f}" y1="{y0}" x2="{dx(0.05):.1f}" y2="{y0 + ph}" stroke="#dc2626" stroke-dasharray="4 3"/>'
+        f'<line x1="{dx(0.05):.1f}" y1="{y0}" x2="{dx(0.05):.1f}" y2="{y0 + ph}" '
+        f'stroke="#dc2626" stroke-dasharray="4 3"/>'
     )
     s.append(
-        f'<text x="{dx(0.05) + 4:.1f}" y="{y0 + 12}" font-size="9.5" fill="#dc2626">HY2 bar +0.05</text>'
+        f'<text x="{dx(0.05) + 4:.1f}" y="{y0 + 12}" font-size="9.5" '
+        f'fill="#dc2626">HY2 bar +0.05</text>'
     )
     short = ["format", "citation †", "abstain †", "answer_f1", "keyfact"]
-    for i, (name, ft, b1, _b0, ci, d_override) in enumerate(metrics):
+    for i, (_name, ft, b1, _b0, ci, d_override) in enumerate(metrics):
         cy = y0 + ph * (i + 0.5) / len(metrics)
         d = d_override if d_override is not None else ft - b1
         s.append(
@@ -167,11 +170,13 @@ def main() -> None:
         )
         if ci:
             s.append(
-                f'<line x1="{dx(ci[0]):.1f}" y1="{cy:.1f}" x2="{dx(ci[1]):.1f}" y2="{cy:.1f}" stroke="{FT}" stroke-width="2"/>'
+                f'<line x1="{dx(ci[0]):.1f}" y1="{cy:.1f}" x2="{dx(ci[1]):.1f}" '
+                f'y2="{cy:.1f}" stroke="{FT}" stroke-width="2"/>'
             )
             for e in ci:
                 s.append(
-                    f'<line x1="{dx(e):.1f}" y1="{cy - 5:.1f}" x2="{dx(e):.1f}" y2="{cy + 5:.1f}" stroke="{FT}" stroke-width="2"/>'
+                    f'<line x1="{dx(e):.1f}" y1="{cy - 5:.1f}" x2="{dx(e):.1f}" '
+                    f'y2="{cy + 5:.1f}" stroke="{FT}" stroke-width="2"/>'
                 )
             label_x = dx(ci[1]) + 7
         else:

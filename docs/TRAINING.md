@@ -18,7 +18,7 @@ warmup_ratio), weight decay 0.0, per-device batch 1, gradient accumulation
 bf16, packing off, logging_steps 1, eval_steps 100, save_steps 2,
 save_total_limit 3, load_best_model_at_end false.
 
-Environment: `B:\Applications\MiniConda\envs\docmind-ft\python.exe`
+Environment: `$env:DOCMIND_PY`
 (Python 3.10.21), torch 2.6.0+cu124, transformers 5.16.1, trl 1.12.0,
 peft 0.20.0, bitsandbytes 0.50.2, accelerate 1.14.0, datasets 5.0.1.
 
@@ -55,7 +55,7 @@ truncate) was applied: 2816 first (canary passed), then 2560 after the
 Command (via `scripts/run_detached.ps1`, job `p8-f4-main`):
 
 ```powershell
-B:\Applications\MiniConda\envs\docmind-ft\python.exe -m docmind_ft.train `
+$env:DOCMIND_PY -m docmind_ft.train `
   --config configs\train_main.yaml --max-steps 180 `
   --output-dir runs\ft-main --data data\train_f4_2560.jsonl --no-final-eval
 ```

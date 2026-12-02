@@ -27,3 +27,5 @@ Thumbs.db
 Desktop.ini
 .pytest-tmp/
 runs/
+build/
+*.egg-info/

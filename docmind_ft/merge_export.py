@@ -3,12 +3,12 @@
 
 Loads the base model in bf16 ON THE CPU (about 6.5 GB of RAM; check free RAM
 first), loads the final adapter (runs/ft-main), merge_and_unload(), and saves
-safetensors + tokenizer to B:\\p8\\models\\docmind-ft-merged\\. Records the
-SHA-256 of every saved file to B:\\p8\\models\\docmind-ft-merged\\sha256.json.
+safetensors + tokenizer to runs/ft-main-merged/. Records the
+SHA-256 of every saved file to <out>/sha256.json.
 
 Usage:
     python -m docmind_ft.merge_export
-    python -m docmind_ft.merge_export --adapter runs/ft-main --out B:\\p8\\models\\docmind-ft-merged
+    python -m docmind_ft.merge_export --adapter runs/ft-main --out runs/ft-main-merged
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "configs" / "train_main.yaml")
     parser.add_argument("--adapter", type=Path, default=REPO_ROOT / "runs" / "ft-main")
-    parser.add_argument("--out", type=Path, default=Path(r"B:\p8\models\docmind-ft-merged"))
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "runs" / "ft-main-merged")
     args = parser.parse_args(argv)
 
     import torch

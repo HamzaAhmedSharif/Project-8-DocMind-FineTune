@@ -54,14 +54,21 @@ def main() -> int:
     print(f"reference: {papers} papers, {len(ref)} {SPAN}-word shingles")
 
     blocked = []
-    for f in sorted(RESULTS.glob("*.jsonl")):
+    files = sorted(RESULTS.glob("*.jsonl")) + sorted(RESULTS.glob("*.jsonl.gz"))
+    for f in files:
         if f.name == "failure_log.jsonl":
             continue
         hits = 0
         rows = 0
         worst = 0
         worst_id = ""
-        for line in f.read_text(encoding="utf-8").splitlines():
+        if f.suffix == ".gz":
+            import gzip
+
+            lines = gzip.decompress(f.read_bytes()).decode("utf-8").splitlines()
+        else:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        for line in lines:
             if not line.strip():
                 continue
             row = json.loads(line)

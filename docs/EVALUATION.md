@@ -1,10 +1,20 @@
 # Evaluation (F5)
 
+**TL;DR:** on the sealed Q-TEST set the fine-tune is format-valid
+(0.998) with fully valid citations (1.000) and much better abstention
+accuracy (0.636 †) than the prompting baseline, but its answer-quality
+gain (+0.027, 95% CI [-0.004, 0.058]) is below the pre-registered +0.05
+bar and it over-refuses (0.140 † vs a 0.10 cap). On held-out papers its
+key-fact coverage (0.671) trails both the prompting baseline (0.706) and
+the raw base model (0.776). HY1 and HY5 confirmed; HY2, HY3, HY4, HY6
+refuted. Start with the headline table in the README, then the verdicts
+and error analysis below.
+
 Fine-tuned model FT-main (QLoRA, Llama 3.2 3B, 2560-token cutoff, 1,318 rows,
 180 steps) evaluated once on the sealed sets Q-TEST (400), HOLD (96),
 PAPER16 (16). Baselines B0 (base model, B0 prompt) and B1 (base model, frozen
 v3 prompt); reference R = Groq `openai/gpt-oss-120b` (HOLD/PAPER16 only).
-Metrics are section 3.8; intervals are 95% paper-cluster bootstrap
+Intervals are 95% paper-cluster bootstrap
 (resample papers, seed 20261207, 10,000 resamples). Full tables in
 `evaluation/results/test_metrics.json`; hypotheses in
 `evaluation/results/hypotheses.json`.
@@ -262,12 +272,14 @@ are format, citation validity, and abstention, not coverage.
   `reports/test-eval-ledger.jsonl` the model id, split, time and SHA-256
   of the output file. 13 ledger lines exist (the original 11 plus 2
   exploratory service-path entries from F6.4); all hashes verified. The
-ledger, `reports/hashes.json`, and the raw outputs are committed in
+ledger, `reports/hashes.json`, and the outputs are committed in
 git (P0-5, 2026-12-01): 16 of 20 outputs gzipped under
-`evaluation/results/`; four (b0_hold, b0_paper16, b1_paper16,
-r_hold) are hash-only because they contain a 25-word span copied
-from a HOLD/PAPER16 source paper (`scripts/check_output_spans.py`).
-- **Metrics** (script 3.8): `format_valid`, `citation_valid_share`,
+`evaluation/results/` (raw `.jsonl` files were removed from git on
+2026-12-02; the gzipped files decompress byte-identical to the
+ledger hashes); four (b0_hold, b0_paper16, b1_paper16, r_hold) are
+hash-only because they contain a 25-word span copied from a
+HOLD/PAPER16 source paper (`scripts/check_output_spans.py`).
+- **Metrics**: `format_valid`, `citation_valid_share`,
   `answers_with_valid_citation`, `citation_support`, `answer_f1`
   (SQuAD-style, max over annotators, citations removed),
   `gold_recall`, mean answer length, `keyfact_cov`,

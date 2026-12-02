@@ -61,10 +61,23 @@ def count_collected_tests() -> int:
     return sum(1 for line in result.stdout.splitlines() if "::" in line and "test" in line)
 
 
+def _evidence_bytes(path: Path) -> bytes:
+    # Committed evidence ships gzipped; the ledger hash is over the raw
+    # bytes, which decompress byte-identical (verified in P0-5).
+    if path.is_file():
+        return path.read_bytes()
+    gz = path.with_suffix(path.suffix + ".gz")
+    if gz.is_file():
+        import gzip
+
+        return gzip.decompress(gz.read_bytes())
+    raise FileNotFoundError(f"neither {path} nor {gz} exists")
+
+
 def count_jsonl_lines(path: Path) -> int:
     # Independent code path: count newline bytes in the raw file (not the
     # metrics module that produced the numbers).
-    data = path.read_bytes()
+    data = _evidence_bytes(path)
     n = data.count(b"\n")
     if data and not data.endswith(b"\n"):
         n += 1
@@ -81,7 +94,7 @@ def ledger_sha256(model: str, split: str) -> str:
 
 
 def recompute_file_sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(_evidence_bytes(path)).hexdigest()
 
 
 CHECKS_F0 = {

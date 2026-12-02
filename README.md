@@ -5,7 +5,7 @@
 [![CI](https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune/actions/workflows/ci.yml/badge.svg)](https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Llama 3.2](https://img.shields.io/badge/Built%20with-Llama%203.2-blue.svg)](https://llama.meta.com/llama-downloads/)
-[![Tests](https://img.shields.io/badge/tests-305-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-309-brightgreen.svg)](tests/)
 
 A reproducible QLoRA pipeline that fine-tunes Llama 3.2 3B to answer questions over retrieved paper text with checkable chunk citations — or to abstain when the evidence does not support an answer. Six hypotheses were pre-registered and tested on sealed, one-shot test sets with paper-cluster bootstrap intervals: format validity, citation validity, and abstention accuracy improved decisively; the answer-quality gain was small and not statistically significant, and held-out key-fact coverage did not beat the prompting baseline. Both halves are reported with the same prominence. One model, one seed, small held-out set. The Ollama deployment (q8_0) reproduces the adapter within tolerance on the development set after a post-hoc fix; the HF adapter is the reference for the reported results.
 
@@ -179,6 +179,17 @@ python scripts/check_vendor.py --offline
 Reproducing the training run needs an 8 GB NVIDIA GPU and about five
 hours; see [How to run](#how-to-run) below.
 
+## Demo
+
+![Demo transcript](docs/assets/demo-transcript.png)
+
+Two real runs on the frozen PAPER16 contexts: a cited answer, and the
+fixed abstention on a question the paper cannot answer. Full
+transcript: [`docs/assets/demo-transcript.md`](docs/assets/demo-transcript.md);
+reproduce with `python scripts/demo_transcript.py` (needs Ollama serving
+`docmind-ft`). Interactive version over your own PDF:
+`pip install -r demo/requirements.txt && python demo/gradio_app.py`.
+
 ## Repository map
 
 | Path | What is there |
@@ -191,7 +202,7 @@ hours; see [How to run](#how-to-run) below.
 | `release/hf/` | Adapter packaging: model card, config, licenses |
 | `deploy/ollama/` | Ollama deployment (Modelfile) |
 | `docs/` | Documentation (start at `docs/README.md`) |
-| `tests/` | Test suite (305 tests) |
+| `tests/` | Test suite (309 tests) |
 | `reports/` | Sealed-eval ledger and evidence hashes (rest is local-only) |
 
 ## Skills demonstrated
@@ -222,6 +233,8 @@ Hardware used: HP Victus laptop, RTX 4060 (8 GB VRAM), 16 GB RAM, Windows 11. Tr
 
 ### Environment
 
+Commands below use `$env:DOCMIND_PY` for the environment's Python (set it once per shell, e.g. `$env:DOCMIND_PY = "<path-to-conda>\envs\docmind-ft\python.exe"` on Windows, or use `python` after activating the env). `<repo>` is this repository's root and `<workdir>` a scratch directory for large artifacts (model cache, merged weights) kept outside git.
+
 The original env was created by cloning `llm_finetune`; `environment.yml`
 (conda) and `requirements-lock.txt` (exact pip freeze) now freeze the
 resulting stack, with torch 2.6.0+cu124 from the PyTorch cu124 index.
@@ -230,7 +243,7 @@ The lock was proven by a fresh-venv install plus the full test suite
 
 ```powershell
 # conda env docmind-ft (Python 3.10.21), HF cache on B:
-$env:HF_HOME = "B:\p8\hf-cache"
+$env:HF_HOME = "<workdir>\hf-cache"
 conda env create -f environment.yml
 # or exact pip reproduction:
 #   python -m venv .venv
@@ -240,8 +253,8 @@ conda env create -f environment.yml
 ### Data build
 
 ```powershell
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\fetch_qasper.py
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\build_train.py
+$env:DOCMIND_PY scripts\fetch_qasper.py
+$env:DOCMIND_PY scripts\build_train.py
 ```
 
 Embedding 46,411 chunks took about 5.6 hours single-threaded on CPU (cached on re-run). The teacher build is a long, resumable job (append-only `teacher_out.jsonl`). See `docs/DATA.md` and `docs/OPERATIONS.md`.
@@ -250,7 +263,7 @@ Embedding 46,411 chunks took about 5.6 hours single-threaded on CPU (cached on r
 
 ```powershell
 # Main run: 180 steps, 2 epochs, GA 16, max_length 2560 (data pre-filtered)
-B:\Applications\MiniConda\envs\docmind-ft\python.exe -m docmind_ft.train `
+$env:DOCMIND_PY -m docmind_ft.train `
   --config configs\train_main.yaml --max-steps 180 `
   --output-dir runs\ft-main --data data\train_f4_2560.jsonl --no-final-eval
 ```
@@ -261,7 +274,7 @@ Long runs go through `scripts\run_detached.ps1` (a one-time scheduled task with 
 
 ```powershell
 # Development set only (test sets need DOCMIND_FT_ALLOW_TEST=1 and a ledger line)
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\run_eval.py `
+$env:DOCMIND_PY scripts\run_eval.py `
   --model ft-main --split dev --backend hf --adapter runs\ft-main --prompt-file evaluation\baselines\b1_frozen.txt
 ```
 
@@ -270,7 +283,7 @@ Test-set evaluation is one-shot and sealed; see `docs/EVALUATION.md` and `evalua
 ### Ollama import
 
 ```powershell
-B:\Applications\MiniConda\envs\docmind-ft\python.exe docmind_ft\merge_export.py
+$env:DOCMIND_PY docmind_ft\merge_export.py
 ollama create docmind-ft -f deploy\ollama\Modelfile --quantize q8_0
 ```
 

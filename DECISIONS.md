@@ -1,8 +1,22 @@
 # Project 8 — DocMind FineTune: decisions
 
 Append-only record. Entries are never rewritten; a superseding entry is
-added with its date. Format per script 15.3. The eight defining decisions
-of script 3.1 open the F0 section, with their evidence.
+added with its date.
+
+How to read this file: milestones run F0 to F7 in order; "Note:" entries
+record post-hoc corrections and measurements. The ten decisions that
+matter most:
+
+1. Pre-register six hypotheses with numeric gates before training (F2).
+2. Freeze gates, splits, and contexts at F2.7; later edits are Class C.
+3. One-shot sealed test discipline: each test set evaluated once per model.
+4. Train on hint-verified teacher targets, audited for label noise (F1, P1).
+5. Fall back from the 2816-token cutoff to 2560 after four OOM failures (F4).
+6. Report HY2/HY3/HY4/HY6 as refuted, with intervals (F5/F6).
+7. Correct the abstention scorer post-hoc, originals preserved (P0-1).
+8. Fix the GGUF RoPE metadata defect; HY6 stays refuted as filed (P0-2).
+9. Commit sealed evidence gzipped; hash-only what cannot be redistributed (P0-5).
+10. Evaluate the fine-tune through the unchanged P7 service (F6.4).
 
 ## F0 - Repository, environment, runner, vendored Project 7 pieces (2026-11-14)
 
@@ -989,3 +1003,16 @@ lifted, as a local deployment would. The base model's P7-rule
 4 of 4 absent score is the negation-phrase phantom from the P0-1
 correction, visible live. Raw answers are hash-only (25-word span
 guard).
+
+### Note: Raw sealed outputs removed from git (2026-12-02)
+
+The 14 tracked raw `.jsonl` files under `evaluation/results/` were
+removed from the git index (local copies retained). The committed
+evidence is the 16 gzipped outputs plus `reports/hashes.json` and the
+ledger; the four hash-only files (25-word span rule, P0-5) are no
+longer tracked at HEAD, though they remain in pre-2026-12-02 history.
+`scripts/recompute_abstention.py`, `scripts/spotcheck.py`, and
+`scripts/check_output_spans.py` now read the gzipped evidence, so a
+fresh clone reproduces every check. No metric, gate, or ledger entry
+changed.
+

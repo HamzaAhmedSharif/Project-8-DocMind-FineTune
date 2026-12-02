@@ -2,14 +2,14 @@
 
 Every stage's commands, the long-run protocol, and troubleshooting from
 the incidents of this project. All commands run from the repository root
-(`A:\HDD\Work\VS Code - Python\GitHub\Project-8-DocMind-FineTune`)
+(`<repo>`)
 unless noted. The conda environment is
-`B:\Applications\MiniConda\envs\docmind-ft\python.exe` (Python 3.10.21).
+the `docmind-ft` conda env (Python 3.10.21); commands use `$env:DOCMIND_PY` for its interpreter (set it once per shell).
 
 ## Environment and access
 
 ```powershell
-$env:HF_HOME = "B:\p8\hf-cache"
+$env:HF_HOME = "<workdir>\hf-cache"
 # Secrets live only in .env (git-ignored). Check key names only:
 Select-String -Path .env -Pattern '^[A-Za-z_][A-Za-z0-9_]*=' |
   ForEach-Object { ($_.Line -split '=',2)[0] }
@@ -61,14 +61,14 @@ check with `nvidia-smi --query-gpu=memory.used,utilization.gpu
 
 ```powershell
 # Fetch QASPER (verifies SHA-256, retries 3 times)
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\fetch_qasper.py
+$env:DOCMIND_PY scripts\fetch_qasper.py
 # Build chunks, embeddings, retrieval, gold mapping, splits
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\build_train.py
+$env:DOCMIND_PY scripts\build_train.py
 # Held-out fetch (24 PDFs, hash-verified) and verification
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\fetch_heldout.py
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\verify_holdout.py
+$env:DOCMIND_PY scripts\fetch_heldout.py
+$env:DOCMIND_PY scripts\verify_holdout.py
 # Leakage gate
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\check_leakage.py
+$env:DOCMIND_PY scripts\check_leakage.py
 ```
 
 ### Training
@@ -84,14 +84,14 @@ powershell -NoProfile -File scripts\run_detached.ps1 -Name f4-main `
 
 ```powershell
 # Development set (no test guard needed)
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\run_eval.py `
+$env:DOCMIND_PY scripts\run_eval.py `
   --model ft-main --split dev --backend hf --adapter runs\ft-main `
   --prompt-file evaluation\baselines\b1_frozen.txt
 # Test sets: ONLY through scripts\final_eval.ps1 (sets DOCMIND_FT_ALLOW_TEST=1)
 powershell -NoProfile -File scripts\final_eval.ps1
 powershell -NoProfile -File scripts\final_eval.ps1 -Compute
 # Metrics (refuses test splits unless DOCMIND_FT_ALLOW_TEST=1)
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\compute_metrics.py `
+$env:DOCMIND_PY scripts\compute_metrics.py `
   --split qtest --outputs evaluation\results\ft_main_qtest.jsonl `
   --out evaluation\results\metrics_ft_main_qtest.json
 ```
@@ -116,11 +116,11 @@ powershell -NoProfile -File scripts\check.ps1
 # Verification protocol V (F0 and F2 implemented; F7 added in F7)
 powershell -NoProfile -File scripts\verify.ps1 -Milestone F7
 # Gates
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\check_gates.py --schema-only
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\check_gates.py --verify-freeze
+$env:DOCMIND_PY scripts\check_gates.py --schema-only
+$env:DOCMIND_PY scripts\check_gates.py --verify-freeze
 # README drift test and claims check
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\sync_readme.py --check
-B:\Applications\MiniConda\envs\docmind-ft\python.exe scripts\check_claims.py
+$env:DOCMIND_PY scripts\sync_readme.py --check
+$env:DOCMIND_PY scripts\check_claims.py
 ```
 
 ## Troubleshooting (incidents of this project)

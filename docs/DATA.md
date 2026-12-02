@@ -7,7 +7,7 @@
   Cohan, A., Smith, N. A., & Gardner, M. (2021). A Dataset of
   Information-Seeking Questions and Answers Anchored in Research Papers.
   See `NOTICE`.
-- Local location: `B:\p8\data\qasper\`.
+- Local location: `<workdir>\data\qasper\`.
 
 | Split | Papers | Questions |
 |---|---|---|
@@ -53,7 +53,7 @@ Q-TEST stratification uses them.
   top-10 comes from that paper's chunks only. Embeddings: fastembed
   `sentence-transformers/all-MiniLM-L6-v2` (ONNX, 384-dim), exact cosine,
   chunk-id tie-break. Embeddings are cached fingerprint-keyed under
-  `B:\p8\data\work\`; the full chunk embedding took 20,216 s
+  `<workdir>\data\work\`; the full chunk embedding took 20,216 s
   single-threaded, and the re-run hit the cache (build in 225 s).
 - Gold coverage (script section 3.5 step 4): 4,303 of 5,049 questions
   have gold chunks (the rest are unanswerable or gold-less). A gold chunk
@@ -66,7 +66,7 @@ Q-TEST stratification uses them.
 - Train composition for F1.4: 2,593 questions — 2,101 answerable with
   gold, 271 unanswerable, 221 answerable without gold (excluded from
   training: they cannot pass the V2 gold-citation check).
-- Artifacts under `B:\p8\data\work\`: `chunks.jsonl` (46,411 rows),
+- Artifacts under `<workdir>\data\work\`: `chunks.jsonl` (46,411 rows),
   `embeddings.npy` (46,411 x 384), `questions.jsonl` (5,049 rows,
   including `gold_scores`: gold chunk id to real cosine score).
 
@@ -103,7 +103,7 @@ Each row stores `prompt`, `completion` and `meta` (`question_id`, `paper_id`,
 - 16 questions (`d01`-`d12`, `a01`-`a04`) vendored from Project 7 into
   `evaluation/paper16/questions.py`; web questions (`w01`-`w04`) excluded.
 - Source paper: "Attention Is All You Need" (arXiv 1706.03762v7).
-- Local copy: `B:\p8\data\paper16\attention.pages.json` (15 pages).
+- Local copy: `<workdir>\data\paper16\attention.pages.json` (15 pages).
 - PDF SHA-256: `bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697`
   (verified against the P7 corpus manifest).
 

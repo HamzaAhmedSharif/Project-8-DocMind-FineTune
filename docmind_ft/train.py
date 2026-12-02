@@ -88,7 +88,6 @@ def load_config(config_path: Path) -> dict:
 
     with config_path.open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    # Fix the typo from Round 2
     cfg.setdefault("base_model", "meta-llama/Llama-3.2-3B-Instruct")
     cfg.setdefault("revision", "0cb88a4f764b7a12671c53f0838cd831a0843b95")
     cfg.setdefault("seed", SEED)

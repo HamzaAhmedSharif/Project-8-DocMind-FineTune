@@ -16,7 +16,9 @@ Point the P7 service at the shim:
 Stripped parameters (Ollama rejects or ignores them):
   reasoning_effort, reasoning, thinking, effort
 Everything else (model, messages, max_completion_tokens, temperature, etc.)
-is forwarded verbatim. Only /v1/chat/completions is proxied.
+is forwarded verbatim. Only /v1/chat/completions is proxied; GET /health
+returns {"status": "ok"}. The shim binds 127.0.0.1 only and is
+unauthenticated — do not expose it beyond localhost.
 """
 
 from __future__ import annotations
@@ -44,6 +46,12 @@ class ShimHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path.rstrip("/") == "/health":
+            self._send_json(200, {"status": "ok"})
+        else:
+            self._send_json(404, {"error": "not found"})
 
     def do_POST(self):
         if self.path.rstrip("/") != "/v1/chat/completions":

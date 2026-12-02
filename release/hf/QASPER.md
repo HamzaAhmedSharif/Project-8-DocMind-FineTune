@@ -6,8 +6,9 @@ Research Papers", NAACL 2021).
 
 - QASPER source: https://github.com/allenai/qasper
 - QASPER paper: https://arxiv.org/abs/2105.03011
-- License: QASPER is distributed for research use; see the QASPER
-  repository for its license terms.
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  The derived training data in the project repository (`data_release/`)
+  is redistributed under CC BY 4.0 with this attribution.
 - Use in Project 8: QASPER train/dev papers were used to build the
   teacher training set (1,444 rows) and the dev-loss set (201 rows)
   via a local teacher model. The QASPER test split was NOT used for
