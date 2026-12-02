@@ -22,5 +22,4 @@ prometheus_client==0.26.0
 numpy==2.2.6
 PyYAML==6.0.3
 tqdm==4.70.0
-pytest==9.2.0
-ruff==0.17.6
+# Dev tools (pytest, ruff, pip-audit) live in requirements-dev.txt.

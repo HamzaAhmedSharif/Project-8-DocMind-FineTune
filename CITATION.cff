@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Project 8 — DocMind FineTune: citation-grounded QLoRA for scientific-paper QA"
+type: software
+authors:
+  - family-names: "Ahmed Sharif"
+    given-names: "Hamza"
+version: "1.0.0"
+date-released: "2026-12-02"
+url: "https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune"
+license: MIT
+keywords:
+  - qlora
+  - fine-tuning
+  - rag
+  - citation-grounding
+  - abstention
+  - qasper
+references:
+  - type: dataset
+    title: "QASPER: A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers"
+    authors:
+      - family-names: "Dasigi"
+        given-names: "Pradeep"
+    year: 2021

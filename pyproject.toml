@@ -1,13 +1,30 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "docmind-ft"
-version = "0.1.0"
-description = "QLoRA fine-tune of a small LLM for citation-grounded answering over retrieved text (Project 8, DocMind ecosystem)."
+version = "1.0.0"
+description = "QLoRA fine-tune of Llama 3.2 3B for citation-grounded answering over retrieved text, with pre-registered evaluation (Project 8, DocMind ecosystem)."
+readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+authors = [{ name = "Hamza Ahmed Sharif" }]
+keywords = ["qlora", "fine-tuning", "rag", "citation-grounding", "abstention", "qasper", "llama"]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune"
+Model = "https://huggingface.co/HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA"
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "pip-audit==2.10.1"]
+
+[tool.setuptools.packages.find]
+include = ["docmind_ft*"]
 
 [tool.ruff]
 line-length = 100
