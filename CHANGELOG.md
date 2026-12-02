@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Hugging Face publication of the adapter (2026-12-02):
+  `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA`, uploaded by the
+  manual `publish-hf` workflow from the v1.0.0 release assets.
+
+### Fixed
+
+- Model card license section: adapter weights are under the Llama 3.2
+  Community License (the card briefly said MIT, contradicting its own
+  header and the LICENSE file).
+
 ## 1.0.0 — 2026-12-02
 
 Recruiter-polish release. No metric, gate, split, or test-output changes;
