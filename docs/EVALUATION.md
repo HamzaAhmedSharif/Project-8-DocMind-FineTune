@@ -260,7 +260,8 @@ are format, citation validity, and abstention, not coverage.
   `DOCMIND_FT_ALLOW_TEST=1`, a model id from the pre-declared list, and
   no earlier ledger line for the same (model id, split). It appends to
   `reports/test-eval-ledger.jsonl` the model id, split, time and SHA-256
-  of the output file. 11 ledger lines exist; all hashes verified. The
+  of the output file. 13 ledger lines exist (the original 11 plus 2
+  exploratory service-path entries from F6.4); all hashes verified. The
 ledger, `reports/hashes.json`, and the raw outputs are committed in
 git (P0-5, 2026-12-01): 16 of 20 outputs gzipped under
 `evaluation/results/`; four (b0_hold, b0_paper16, b1_paper16,
@@ -395,7 +396,7 @@ Q-DEV (200 questions), HF adapter-on-4-bit vs Ollama `docmind-ft`
 | HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 |
 | Ollama docmind-ft (q4_K_M) | 0.015 | 0.000 | n/a | 0.000 | 0.000 |
 
-|answer_f1| = 0.242 (threshold 0.03); |format_valid| = 1.000
+\|answer_f1\| = 0.242 (threshold 0.03); \|format_valid\| = 1.000
 (threshold 0.02). HY6 is refuted.
 
 Diagnosis (three fix attempts, development set only, no retraining):
@@ -444,7 +445,7 @@ temperature 0, same prompts):
 | HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 | 0.176 |
 | Ollama docmind-ft (q8_0, fixed) | 0.268 | 1.000 | 1.000 | 0.647 | 0.583 | 0.157 |
 
-|answer_f1| = 0.011 (threshold 0.03); |format_valid| = 0.000 (threshold
+\|answer_f1\| = 0.011 (threshold 0.03); \|format_valid\| = 0.000 (threshold
 0.02). Both HY6 thresholds are met by the remediated deployment; 72 of
 200 outputs are byte-identical to the HF run, and no output hit the
 200-token cap. Abstain and over_refusal use the primary abstention rule

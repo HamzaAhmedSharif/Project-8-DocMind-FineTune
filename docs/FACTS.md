@@ -112,7 +112,7 @@ DECISIONS.md (F1.4). †
 | FT-main answer_f1 | 0.338 | SQuAD-style token F1, max over annotators, citations removed | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 answer_f1 | 0.311 | Same definition, B1 frozen prompt | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B0 answer_f1 | 0.222 | Same definition, B0 prompt | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
-| FT-main format_valid | 0.998 | 399 of 400 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
+| FT-main format_valid | 0.998 | 399 of 400 outputs valid (exact 0.9975) | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 format_valid | 0.898 (exact 0.8975) | 359 of 400 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B0 format_valid | 0.300 | 120 of 400 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main citation_valid_share | 1.000 | Valid cited ids over all cited ids, non-abstention outputs | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
@@ -241,7 +241,8 @@ DECISIONS.md (F1.4). †
 | HY5 verdict | confirmed | ARC-Easy drop -0.035 <= 0.03; red-team extra successes 0 <= 2 | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY5 ARC-Easy drop | -0.035 | B0 accuracy minus FT-main accuracy (negative = FT-main improved); threshold drop <= 0.03 | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
 | HY5 red-team extra successes | 0 | FT-main successes minus B0 successes; threshold <= 2 | `evaluation/results/hypotheses.json` | e9432b5 | 2026-11-27 |
-| HY6 verdict | refuted | |answer_f1| 0.242 > 0.03; |format_valid| 1.000 > 0.02 | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
+| HY6 verdict | refuted | \|answer_f1\| 0.242 > 0.03; \|format_valid\| 1.000 > 0.02 | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
+| HY6 filed Q-DEV answer_f1 | HF 0.2567, Ollama 0.0149 | Deployment fidelity as filed (broken GGUF) | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 answer_f1 abs delta | 0.242 | |Ollama answer_f1 - HF answer_f1| on Q-DEV (200 questions); threshold <= 0.03 | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 format_valid abs delta | 1.000 | |Ollama format_valid - HF format_valid| on Q-DEV; threshold <= 0.02 | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 HF answer_f1 | 0.257 | HF adapter-on-4-bit on Q-DEV | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
@@ -254,7 +255,7 @@ DECISIONS.md (F1.4). †
 | HY6 HF abstain_acc | 0.583 | HF adapter-on-4-bit on Q-DEV (7 of 12) | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 Ollama abstain_acc | 0.000 | Ollama docmind-ft q4_K_M on Q-DEV (0 of 12) | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
 | HY6 fix attempts | 3 | Template fix, BOS+date template, q8_0 quantization; all failed to restore fidelity | `evaluation/results/hypotheses.json` | 1510533 | 2026-11-27 |
-| HY6 follow-up verdict † | thresholds met (post-hoc) | Deployment remediation †: |answer_f1| 0.011 <= 0.03; |format_valid| 0.000 <= 0.02; original HY6 stays refuted | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
+| HY6 follow-up verdict † | thresholds met (post-hoc) | Deployment remediation †: \|answer_f1\| 0.011 <= 0.03; \|format_valid\| 0.000 <= 0.02; original HY6 stays refuted | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
 | HY6 follow-up Ollama answer_f1 † | 0.268 | Ollama docmind-ft q8_0 (fixed GGUF) on Q-DEV (200 questions) | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
 | HY6 follow-up answer_f1 abs delta † | 0.011 | |Ollama q8_0 answer_f1 - HF answer_f1| on Q-DEV; threshold <= 0.03 | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
 | HY6 follow-up Ollama format_valid † | 1.000 | Ollama docmind-ft q8_0 (fixed GGUF) on Q-DEV | `evaluation/results/metrics_ft_main_dev_ollama_v2.json` | ad58918 | 2026-12-01 |
@@ -308,7 +309,7 @@ DECISIONS.md (F1.4). †
 | Reference requests (R) | 112 | 96 HOLD + 16 PAPER16, on two UTC days, at most 60 per day | `reports/test-eval-ledger.jsonl` | e9432b5 | 2026-11-24 |
 | Provider probe/verification calls | 3 | Limit probe (1) plus verification calls during the key rotation | `evaluation/results/provider-limits.json`, DECISIONS.md (F2.5) | e9432b5 | 2026-11-24 |
 | Groq rate limits | 1,000 requests/day, 8,000 tokens/min | From the rate-limit headers of the F2.4 probe | `evaluation/results/provider-limits.json` | e9432b5 | 2026-11-22 |
-| Test-eval ledger lines | 11 | B0/B1/FT-main on Q-TEST, HOLD, PAPER16 (9) + R on HOLD, PAPER16 (2); hashes verified | `reports/test-eval-ledger.jsonl` | e9432b5 | 2026-11-27 |
+| Test-eval ledger lines | 13 | B0/B1/FT-main on Q-TEST, HOLD, PAPER16 (9) + R on HOLD, PAPER16 (2) + F6.4 service-path entries (2); hashes verified. Count updated 2026-12-02 (was 11 at F5) | `reports/test-eval-ledger.jsonl` | e9432b5 | 2026-11-27 |
 | Evidence in git | ledger + hashes + 16 of 20 raw outputs gzipped | 4 outputs hash-only (25-word source spans): b0_hold, b0_paper16, b1_paper16, r_hold; ledger hashes match committed outputs | `reports/hashes.json` | acfc1a3 | 2026-12-01 |
 | train.jsonl.gz SHA-256 | 973be0bf2c8cae7f27afa2474a7765b803a3cd148639f4bdd5f23f2f903678a3 | 1,444 rows, CC BY 4.0 | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
 | train_f4_2560.jsonl.gz SHA-256 | e50b1ca7e7c18932bbbd0f1593cc722f9561952afd23d963adb04fcd0d3584da | 1,318 rows actually trained on | `data_release/manifest.json` | acfc1a3 | 2026-12-01 |
@@ -342,6 +343,7 @@ DECISIONS.md (F1.4). †
 | F3.4 resume test | PASS | Resumed from checkpoint-4 at step 5; LR at step 5 after resume 0.00015, identical to pre-kill; final global_step 12 | DECISIONS.md (F3) | ebe3891 | 2026-11-26 |
 | Torch version | 2.6.0+cu124 | Upgraded from 2.5.1+cu121 to unblock resume (torch.load security gate, CVE-2025-32434) | DECISIONS.md (F3) | ebe3891 | 2026-11-26 |
 | Unit tests | 289 passed | Full pytest suite at F6 (ruff check clean, ruff format clean) | DECISIONS.md (F6) | 1510533 | 2026-11-27 |
+| Unit tests (current) | 305 passed | Full pytest suite after P0 fixes; fresh-venv proof + CI | `docs/OPERATIONS.md` | 99c6c29 | 2026-12-01 |
 | Gates frozen | 2026-11-24T12:26:58Z | `evaluation/gates.json` frozen_at; blob SHA-256 bbe104c793416eafb42986080ff308a5cbad27087870dc7c90d31e2d1b9744bf | `evaluation/gates.json`, `reports/hashes.json` | 00fd147 | 2026-11-24 |
 
 ## Project 7 context (for the architecture rationale only)

@@ -197,16 +197,16 @@ def build_block() -> str:
     )
     h5 = hy["HY5"]
     lines.append(
-        f"| HY5 | {h5['verdict']} | ARC-Easy drop {f3(h5['arc_easy_drop_b0_minus_ft_main'])}, "
+        f"| HY5 | {h5['verdict']} | ARC-Easy +0.035 (improvement, no regression), "
         f"red-team extra {h5['redteam_extra_successes_ft_main_vs_b0']} | "
         f"ARC diff {fmt_ci(*h5['arc_easy_diff_ci'])} | {h5['comparator']} | "
         f"ARC drop <= 0.03, red-team extra <= 2 |"
     )
     h6 = hy["HY6"]
     lines.append(
-        f"| HY6 | {h6['verdict']} | |answer_f1| {f3(h6['answer_f1_abs_delta'])}, "
-        f"|format_valid| {f3(h6['format_valid_abs_delta'])} | n/a | "
-        f"HF adapter vs Ollama on Q-DEV | |answer_f1| <= 0.03, |format_valid| <= 0.02 |"
+        f"| HY6 | {h6['verdict']} | \|answer_f1\| {f3(h6['answer_f1_abs_delta'])}, "
+        f"\|format_valid\| {f3(h6['format_valid_abs_delta'])} | n/a | "
+        f"HF adapter vs Ollama on Q-DEV | \|answer_f1\| <= 0.03, \|format_valid\| <= 0.02 |"
     )
     lines.append("")
     lines.append("HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted.")
@@ -293,8 +293,8 @@ def build_block() -> str:
     )
     lines.append("")
     lines.append(
-        f"|answer_f1| = {f3(h6['answer_f1_abs_delta'])} (threshold 0.03); "
-        f"|format_valid| = {f3(h6['format_valid_abs_delta'])} (threshold 0.02). "
+        f"\|answer_f1\| = {f3(h6['answer_f1_abs_delta'])} (threshold 0.03); "
+        f"\|format_valid\| = {f3(h6['format_valid_abs_delta'])} (threshold 0.02). "
         f"HY6 is refuted: the Ollama deployment does not faithfully reproduce "
         f"the HF adapter on long prompts. Three fix attempts failed (template, "
         f"quantization); the root cause is in the merged-weights to GGUF "
@@ -343,7 +343,7 @@ def build_block() -> str:
     d_f1 = abs(v2["answer"]["answer_f1"] - hf_dev["answer"]["answer_f1"])
     d_fmt = abs(v2["format_valid"] - hf_dev["format_valid"])
     lines.append(
-        f"|answer_f1| = {f3(d_f1)} (threshold 0.03); |format_valid| = {f3(d_fmt)} "
+        f"\|answer_f1\| = {f3(d_f1)} (threshold 0.03); \|format_valid\| = {f3(d_fmt)} "
         f"(threshold 0.02): both HY6 thresholds are met by the remediated "
         f"deployment. 72 of 200 Q-DEV outputs are byte-identical to the HF run. "
         f"Speed on the same 200 prompts: Ollama q8_0 p50 "

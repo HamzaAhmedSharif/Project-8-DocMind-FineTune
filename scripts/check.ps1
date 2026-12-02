@@ -2,7 +2,7 @@
 # Laptop-only; CI runs its own steps. Run from the repo root or anywhere.
 $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$PY = "B:\Applications\MiniConda\envs\docmind-ft\python.exe"
+$PY = if ($env:DOCMIND_PY) { $env:DOCMIND_PY } else { "python" }
 Set-Location $RepoRoot
 
 function Invoke-Step([string]$Name, [scriptblock]$Cmd) {

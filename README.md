@@ -17,8 +17,6 @@ Project 8 fine-tunes a small open model (Llama 3.2 3B Instruct, QLoRA, r=16) to 
 - Not a production service. The original Ollama deployment did not faithfully reproduce the HF adapter (HY6 refuted); a post-hoc deployment remediation † (q8_0) now reproduces it within tolerance on Q-DEV. The HF adapter remains the reference for the reported results.
 - Not a claim about hallucination in general. The metrics measure citation validity and abstention, not hallucination.
 
-## Results
-
 <!-- RESULTS:BEGIN -->
 ## Results
 
@@ -70,8 +68,8 @@ The raw base model (B0, no format contract) covers more key facts than the fine-
 | HY2 | refuted | answer_f1 delta 0.027 | [-0.004, 0.058] | B1 on Q-TEST | delta >= 0.05, CI lower > 0 |
 | HY3 | refuted | abstain_acc delta 0.409, over_refusal 0.143 | abstain delta [0.167, 0.667] | B1 on Q-TEST | abstain delta >= 0.15, over_refusal <= 0.10 |
 | HY4 | refuted | keyfact_cov delta (HOLD) -0.036, (PAPER16) 0.000 | HOLD [-0.108, 0.025] | B1 on HOLD and PAPER16 | keyfact_cov delta >= 0.05, format_valid >= 0.95 |
-| HY5 | confirmed | ARC-Easy drop -0.035, red-team extra 0 | ARC diff [0.000, 0.070] | B0 (base model) | ARC drop <= 0.03, red-team extra <= 2 |
-| HY6 | refuted | |answer_f1| 0.242, |format_valid| 1.000 | n/a | HF adapter vs Ollama on Q-DEV | |answer_f1| <= 0.03, |format_valid| <= 0.02 |
+| HY5 | confirmed | ARC-Easy +0.035 (improvement, no regression), red-team extra 0 | ARC diff [0.000, 0.070] | B0 (base model) | ARC drop <= 0.03, red-team extra <= 2 |
+| HY6 | refuted | \|answer_f1\| 0.242, \|format_valid\| 1.000 | n/a | HF adapter vs Ollama on Q-DEV | \|answer_f1\| <= 0.03, \|format_valid\| <= 0.02 |
 
 HY1 and HY5 are confirmed; HY2, HY3, HY4 and HY6 are refuted.
 HY2's interval [-0.004, 0.058] includes zero, so the +0.027 answer_f1 gain over B1 is not statistically distinguishable from no gain at this sample size; HY2 is refuted on both the +0.05 bar and the interval.
@@ -96,7 +94,7 @@ HY3 by halves under the correction: abstain_acc delta 0.545, CI [0.333, 0.800] (
 | HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 |
 | Ollama docmind-ft (q4_K_M) | 0.015 | 0.000 | n/a | 0.000 | 0.000 |
 
-|answer_f1| = 0.242 (threshold 0.03); |format_valid| = 1.000 (threshold 0.02). HY6 is refuted: the Ollama deployment does not faithfully reproduce the HF adapter on long prompts. Three fix attempts failed (template, quantization); the root cause is in the merged-weights to GGUF pipeline for long contexts. The HF adapter remains the reference.
+\|answer_f1\| = 0.242 (threshold 0.03); \|format_valid\| = 1.000 (threshold 0.02). HY6 is refuted: the Ollama deployment does not faithfully reproduce the HF adapter on long prompts. Three fix attempts failed (template, quantization); the root cause is in the merged-weights to GGUF pipeline for long contexts. The HF adapter remains the reference.
 
 ### Deployment remediation † (HY6 follow-up; HY6 stays refuted, post-hoc, 2026-12-01)
 
@@ -107,7 +105,7 @@ The root cause was found and fixed after the HY6 verdict. The F6 GGUF lacked the
 | HF adapter-on-4-bit | 0.257 | 1.000 | 1.000 | 0.608 | 0.583 | 0.176 |
 | Ollama docmind-ft (q8_0, fixed) | 0.268 | 1.000 | 1.000 | 0.647 | 0.583 | 0.157 |
 
-|answer_f1| = 0.011 (threshold 0.03); |format_valid| = 0.000 (threshold 0.02): both HY6 thresholds are met by the remediated deployment. 72 of 200 Q-DEV outputs are byte-identical to the HF run. Speed on the same 200 prompts: Ollama q8_0 p50 2.20 s/answer vs HF 6.91 s/answer. Abstain and over_refusal use the primary abstention rule (see the measurement correction above). The original HY6 verdict stays refuted. `scripts/check_deployment.py` guards the rope metadata against regression.
+\|answer_f1\| = 0.011 (threshold 0.03); \|format_valid\| = 0.000 (threshold 0.02): both HY6 thresholds are met by the remediated deployment. 72 of 200 Q-DEV outputs are byte-identical to the HF run. Speed on the same 200 prompts: Ollama q8_0 p50 2.20 s/answer vs HF 6.91 s/answer. Abstain and over_refusal use the primary abstention rule (see the measurement correction above). The original HY6 verdict stays refuted. `scripts/check_deployment.py` guards the rope metadata against regression.
 
 ### Robustness and regression (HY5 — confirmed)
 
@@ -131,8 +129,8 @@ I2 length exception: training-file validity (gate I2) is 0.990 of 1,444 rows val
 - **Held-out set (HOLD)**: 96 questions authored for this project on 24 arXiv papers published after the base model's training cutoff; frozen, SHA-256 in `evaluation/gates.json`. See `docs/DATA.md`.
 - **PAPER16**: 16 questions from Projects 6 and 7 on "Attention Is All You Need"; a single famous paper, indicative only.
 - **Teacher**: local `qwen3:8b` (Apache-2.0) via Ollama; targets verified against human answers. No provider was used for training data.
-- **Base model**: `meta-llama/Llama-3.2-3B-Instruct`, revision `0cb88a4f764b7a12671c53f0838cd831a0843b95`, under the Llama 3.2 Community License. The published model is named `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA` (name must start with "Llama").
-- **Llama notices**: "Built with Llama". "Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved." The full license text is in `release/hf/LICENSE` and the repository `NOTICE`.
+- **Base model**: `meta-llama/Llama-3.2-3B-Instruct`, revision `0cb88a4f764b7a12671c53f0838cd831a0843b95`, under the Llama 3.2 Community License. The model repository is named `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA` (name must start with "Llama"); publication status: [`docs/RELEASE-STATUS.md`](docs/RELEASE-STATUS.md).
+- **Llama notices**: "Built with Llama". "Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved." The full license text is in `LICENSE-LLAMA`; per-artifact licensing is in `LICENSES.md` (code MIT, adapter weights Llama 3.2 Community License, training data CC BY 4.0).
 - arXiv papers are never redistributed; only ids, URLs and hashes are stored.
 
 ## How to run
@@ -209,7 +207,7 @@ The merge takes under a minute on CPU (about 6.5 GB RAM). Before importing, the 
 
 - Decisions and incident notes: [`DECISIONS.md`](DECISIONS.md) (append-only).
 - Data: [`docs/DATA.md`](docs/DATA.md). Training: [`docs/TRAINING.md`](docs/TRAINING.md). Evaluation: [`docs/EVALUATION.md`](docs/EVALUATION.md). Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Operations and troubleshooting: [`docs/OPERATIONS.md`](docs/OPERATIONS.md). Every number: [`docs/FACTS.md`](docs/FACTS.md). Project 9 hand-off: [`docs/P9-HANDOFF.md`](docs/P9-HANDOFF.md).
-- Model repository (publication pending Hamza's review, [H7]): `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA`. Release folder: `release/hf/`.
+- Model: `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA` (Hugging Face publication status: [`docs/RELEASE-STATUS.md`](docs/RELEASE-STATUS.md)). Release folder: `release/hf/`.
 - Project 7 (DocMind Service, unchanged): [`HamzaAhmedSharif/Project-7-DocMind-Service`](https://github.com/HamzaAhmedSharif/Project-7-DocMind-Service).
 
 ## Citations

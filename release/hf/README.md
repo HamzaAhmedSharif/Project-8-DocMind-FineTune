@@ -1,6 +1,12 @@
 ---
-license: mit
+license: llama3.2
 base_model: meta-llama/Llama-3.2-3B-Instruct
+base_model_relation: adapter
+datasets:
+  - allenai/qasper
+language:
+  - en
+pipeline_tag: text-generation
 library_name: peft
 tags:
   - qlora
@@ -14,10 +20,11 @@ tags:
 
 # DocMind-FT — QLoRA adapter for Llama 3.2 3B Instruct
 
-Published 2026-12-02. Code, training-data release, and the full
-pre-registered evaluation: https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune
-The MIT license covers the adapter weights; the base model is governed
-by the Meta Llama 3.2 Community License (see NOTICE).
+Code, training-data release, and the full pre-registered evaluation:
+https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune
+The adapter weights are distributed under the Llama 3.2 Community
+License (see LICENSE and NOTICE); the project code is MIT-licensed in
+the GitHub repository.
 
 ## What this is
 
@@ -46,14 +53,17 @@ scientific papers. Not a general-purpose chat model.
   FT-main's abstention accuracy is unchanged; the baselines' was
   overstated. See the project README.)
 - HOLD (96): format_valid 1.0, citation_valid_share 1.0,
-  citation_support 0.675, abstain_acc 1.0 (12/12), over_refusal 0.068.
+  citation_support 0.675, abstain_acc 1.0 (12/12), over_refusal 0.068,
+  keyfact_cov 0.671 (B1 0.706, raw base B0 0.776 — the fine-tune did
+  not beat the prompting baseline on held-out coverage; HY4 refuted).
 - PAPER16 (16): format_valid 1.0, citation_valid_share 1.0,
-  citation_support 0.583, abstain_acc 1.0, over_refusal 0.0.
+  citation_support 0.583, abstain_acc 1.0 (4/4), over_refusal 0.0,
+  keyfact_cov 0.769 (B1 0.769, B0 0.846).
 - Service path (exploratory): through the unchanged P7 RAG
   service, 23/26 PAPER16 key facts vs the raw base model's
   21/26; absent-question abstention 2/4 (primary rule).
 - Hypotheses: HY1 confirmed (format/citation gates), HY2 refuted
-  (answer_f1 +0.027 < 0.05), HY3 refuted (over_refusal 0.143 > 0.1 cap),
+  (answer_f1 +0.027 < 0.05), HY3 refuted (over_refusal 0.140 † > 0.1 cap),
   HY4 refuted (keyfact_cov delta -0.036 hold / 0.0 paper16),
   HY5 confirmed (no ARC-Easy regression).
 
@@ -85,9 +95,7 @@ base = AutoModelForCausalLM.from_pretrained(
     load_in_4bit=True,
     device_map="auto",
 )
-model = PeftModel.from_pretrained(
-    base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA"
-)
+model = PeftModel.from_pretrained(base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA")
 ```
 
 ## Limitations

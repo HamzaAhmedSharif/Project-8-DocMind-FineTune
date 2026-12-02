@@ -42,6 +42,7 @@ SCANNED = [
     REPO_ROOT / "docs" / "MODEL_CARD.md",
     REPO_ROOT / "docs" / "OPERATIONS.md",
     REPO_ROOT / "docs" / "P9-HANDOFF.md",
+    REPO_ROOT / "release" / "hf" / "README.md",
 ]
 
 FORBIDDEN_ALWAYS = (
@@ -155,6 +156,21 @@ def check_post_hoc() -> list[str]:
     return violations
 
 
+TABLE_PIPE_RE = re.compile(r"(?<!\\)\|[A-Za-z_][A-Za-z0-9_]*\|")
+
+
+def check_table_pipes(path: Path, text: str) -> list[str]:
+    out = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|") and TABLE_PIPE_RE.search(line):
+            out.append(
+                f"{path.relative_to(REPO_ROOT)}:{lineno}: unescaped |identifier| in table row "
+                f"(escape as \\|identifier\\|): {line.strip()[:80]}"
+            )
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quiet", action="store_true")
@@ -174,6 +190,7 @@ def main() -> int:
         violations += check_forbidden(path, text)
         violations += check_numbers(path, text, facts_text)
         violations += check_hypotheses(path, text)
+        violations += check_table_pipes(path, text)
     violations += check_post_hoc()
 
     if violations:

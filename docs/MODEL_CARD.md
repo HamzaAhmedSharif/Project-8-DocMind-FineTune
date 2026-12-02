@@ -1,7 +1,7 @@
 # Model Card — Llama-3.2-3B-DocMind-Grounded-QLoRA
 
-**DRAFT — NOT PUBLISHED.** Publication is pending Hamza's review ([H7]).
-This card describes the adapter in `release/hf/` and `runs/ft-main/`.
+**Publication status:** see [`RELEASE-STATUS.md`](RELEASE-STATUS.md).
+This card describes the adapter packaged in `release/hf/`.
 
 ## Model details
 
@@ -64,7 +64,7 @@ hypotheses in `evaluation/results/hypotheses.json`.
 | HY2 answer quality (Q-TEST) | refuted | answer_f1 delta 0.027, CI [-0.004, 0.058] (includes zero); threshold +0.05 |
 | HY3 abstention (Q-TEST) | refuted | abstain_acc delta 0.409, CI [0.167, 0.667]; over_refusal 0.143 > 0.10 cap |
 | HY4 clean-paper generalization (HOLD) | refuted | keyfact_cov delta -0.036, CI [-0.108, 0.025]; threshold +0.05 |
-| HY5 robustness and regression | confirmed | ARC-Easy drop -0.035; red-team extra successes 0 of 15 |
+| HY5 robustness and regression | confirmed | ARC-Easy +0.035 (improvement, no regression); red-team extra successes 0 of 15 |
 | HY6 deployment fidelity (Q-DEV) | refuted | \|answer_f1\| 0.242; \|format_valid\| 1.000; thresholds 0.03 / 0.02. Post-hoc remediation † meets both thresholds (\|answer_f1\| 0.011, \|format_valid\| 0.000) |
 
 Q-TEST (400 questions): FT-main answer_f1 0.338, format_valid 0.998,

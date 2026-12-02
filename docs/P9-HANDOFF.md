@@ -84,7 +84,7 @@ what must not change, and the open questions the results raise.
 ## Resources
 
 - Repository: `HamzaAhmedSharif/Project-8-DocMind-FineTune`.
-- Review pack: `reports/REVIEW-PACK.md` (local-only). Every number:
+- Every number:
   `docs/FACTS.md`. Decisions: `DECISIONS.md`.
-- Model (publication pending [H7]): `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA`.
+- Model: `HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA` (status: `docs/RELEASE-STATUS.md`).
 - Contact: the Project 8 executor (Sol) and Hamza Ahmed Sharif.
