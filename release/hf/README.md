@@ -1,8 +1,23 @@
-# DocMind-FT — QLoRA adapter for Llama 3.2 3B Instruct (DRAFT — NOT PUBLISHED)
+---
+license: mit
+base_model: meta-llama/Llama-3.2-3B-Instruct
+library_name: peft
+tags:
+  - qlora
+  - fine-tuning
+  - rag
+  - citation-grounding
+  - abstention
+  - qasper
+  - llama-3
+---
 
-**Status: DRAFT.** This model card is a local draft prepared in F6. Publication
-requires Hamza's review and his explicit "publish" ([H7]). Nothing here has
-been uploaded anywhere.
+# DocMind-FT — QLoRA adapter for Llama 3.2 3B Instruct
+
+Published 2026-12-02. Code, training-data release, and the full
+pre-registered evaluation: https://github.com/HamzaAhmedSharif/Project-8-DocMind-FineTune
+The MIT license covers the adapter weights; the base model is governed
+by the Meta Llama 3.2 Community License (see NOTICE).
 
 ## What this is
 
@@ -70,7 +85,9 @@ base = AutoModelForCausalLM.from_pretrained(
     load_in_4bit=True,
     device_map="auto",
 )
-model = PeftModel.from_pretrained(base, "path/to/this/adapter")
+model = PeftModel.from_pretrained(
+    base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA"
+)
 ```
 
 ## Limitations
