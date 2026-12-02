@@ -1,0 +1,39 @@
+name: publish-hf
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-hf
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The adapter is not tracked in git; it lives on the GitHub Release.
+      - name: Fetch adapter from release
+        run: gh release download v1.0.0 --pattern adapter_model.safetensors --dir release/hf
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install hf CLI
+        run: pip install "huggingface_hub[hf_transfer]"
+
+      - name: Upload model repo
+        run: >
+          hf upload HamzaAhmedSharif/Llama-3.2-3B-DocMind-Grounded-QLoRA
+          release/hf . --repo-type=model
+          --commit-message="DocMind-FT v1.0.0: adapter, card, licenses"
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_ENABLE_HF_TRANSFER: "1"
