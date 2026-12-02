@@ -109,9 +109,10 @@ model = PeftModel.from_pretrained(base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-G
   reproduce the adapter (HY6 refuted as filed; see above).
 - The 2560-token training cutoff dropped longer, more extractive
   answers (dropped answers average 40.7 words vs 35.6 kept, +14.2%).
-- Teacher labels carry a measured citation defect rate of 0.040
-  (4 of 100 audited items cite a chunk that does not support the
-  answer; answers themselves were correct).
+- Teacher labels carry a measured citation defect rate of 0.278
+  on answerable items (22 of 79 audited items cite a chunk that
+  does not fully support the claim; full close read of 100 items,
+  2026-12-02; 1 wrong answer, 0 wrong abstentions).
 
 ## License / attribution
 

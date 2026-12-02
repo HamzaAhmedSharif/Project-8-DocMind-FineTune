@@ -1016,3 +1016,16 @@ longer tracked at HEAD, though they remain in pre-2026-12-02 history.
 fresh clone reproduces every check. No metric, gate, or ledger entry
 changed.
 
+## 2026-12-02 — Teacher-label audit completed by full close read
+
+Hamza delegated his 10 marked audit reads to Sol, who close-read all
+100 sampled items against the original defect standard. Defect count
+revised from 4/100 (screen + spot-checks) to 23/100 (22 unsupported
+citations + 1 wrong answer; 0 wrong abstentions). The programmatic
+screen is unreliable for citation support; most new defects are
+chunk-boundary partials and swapped markers with correct answers.
+FACTS.md, DATA.md, and the HF model card updated to the close-read
+numbers (0.230 overall; 0.278 on answerable items). No training data
+or metrics change — this corrects a documentation claim about label
+noise, not any filed result. Sol's reads are a second model-side
+audit, not a human anchor.

@@ -214,22 +214,28 @@ overlap, agreement with the human reference), then a close read of
 20 answerable items (the 10 screen-flagged plus 10 spot-checks).
 Results (`evaluation/results/teacher_audit.json`):
 
-- 4 defects in 100 items (defect rate 0.040, 95% Wilson interval
-  0.016 to 0.098). On answerable items: 4 of 79 (interval 0.020 to
-  0.123).
-- All 4 defects are unsupported citations: the answer is correct,
-  but the cited chunk does not contain the evidence. There were
-  0 wrong answers and 0 wrong abstentions; all 21 sampled
+- The screen-plus-spot-check pass found 4 defects. On 2026-12-02
+  Hamza delegated his 10 marked reads to Sol, who close-read all
+  100 items against the same defect standard (the cited chunk must
+  support the claim; partial support counts as a defect). The close
+  read found 19 more: **23 defects in 100 items (defect rate 0.230,
+  95% Wilson interval 0.158 to 0.322)**. The programmatic screen is
+  unreliable for citation support.
+- 22 of the 23 defects are unsupported citations on answerable
+  items (22 of 79 = 0.278, interval 0.192 to 0.386): the answer is
+  correct, but the cited chunk does not contain the evidence —
+  mostly chunk-boundary partials and swapped markers. One defect is
+  a wrong answer (two correct percentages mapped to the wrong
+  comparators). There were 0 wrong abstentions; all 21 sampled
   unanswerable rows carry the canonical abstention sentence.
-- Combined with the F1.3 pilot audit (2 defects in 25): 6 defects
-  in 125 audited items (interval 0.022 to 0.101).
+- Combined with the F1.3 pilot audit (2 defects in 25): 25 defects
+  in 125 audited items (interval 0.139 to 0.279).
 
 So the hint-fed teacher's noise sits in citation choice, not in
 answer correctness — consistent with FT-main's citation support
-(0.645 on Q-TEST) trailing its citation validity (1.000). The
-screen-plus-close-read method can miss defects the screen does not
-flag; 10 of the 100 items are marked for Hamza's own read, and his
-verdicts will be folded in when they land.
+(0.643 † on Q-TEST) trailing its citation validity (1.000). The
+close read is a second model-side audit, not a human anchor; the
+per-item verdicts are in `reports/teacher-audit-100.md`.
 
 ## Data release (P0-5, 2026-12-01)
 
