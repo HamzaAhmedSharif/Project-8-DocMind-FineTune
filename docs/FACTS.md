@@ -208,7 +208,7 @@ DECISIONS.md (F1.4). †
 | B1 memory_bleed (PAPER16) | 1 | Same definition | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main format_valid (PAPER16) | 1.000 | 16 of 16 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 format_valid (PAPER16) | 0.938 | 15 of 16 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
-| B0 format_valid (PAPER16) | 0.312 | 5 of 16 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
+| B0 format_valid (PAPER16) | 0.313 | 5 of 16 outputs valid (exact 0.3125) | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | R format_valid (PAPER16) | 0.125 | 2 of 16 outputs valid | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | FT-main citation_support (PAPER16) | 0.583 | Citations include a chunk containing a key fact | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |
 | B1 citation_support (PAPER16) | 0.583 | Same definition | `evaluation/results/test_metrics.json` | e9432b5 | 2026-11-27 |

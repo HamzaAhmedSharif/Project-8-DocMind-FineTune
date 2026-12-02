@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from decimal import ROUND_HALF_UP, Decimal
 import sys
 from pathlib import Path
 
@@ -37,7 +38,9 @@ def load(name: str) -> dict:
 
 
 def f3(x: float) -> str:
-    return f"{x:.3f}"
+    # Half-up rounding to match docs/FACTS.md (Python's default is
+    # banker's rounding on the binary float: 0.8975 -> "0.897").
+    return str(Decimal(repr(x)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 def fmt_ci(lo: float, hi: float) -> str:
@@ -64,6 +67,78 @@ def build_block() -> str:
     lines.append("`evaluation/results/*.json`. Every number also appears in")
     lines.append("`docs/FACTS.md`. A dagger (†) marks a post-hoc change; see")
     lines.append("`evaluation/post_hoc_changes.json`.")
+    lines.append("")
+
+    # ---- Headline ----
+    corr = load("abstention_correction.json")
+    kf = comp["ft_main_vs_b1_hold"]["keyfact_cov"]
+
+    def cvs(model):
+        return corr["per_model_split"][f"{model}_qtest"]["rules"]["primary"]["citation_valid_share"]
+
+    def abst(model):
+        return corr["per_model_split"][f"{model}_qtest"]["rules"]["primary"]["abstain_acc"]
+
+    abst_ci = fmt_ci(
+        corr["hy3_by_halves"]["primary"]["ci_low"], corr["hy3_by_halves"]["primary"]["ci_high"]
+    )
+    lines.append("### Headline results")
+    lines.append("")
+    lines.append("![Results figure](docs/assets/results.svg)")
+    lines.append("")
+    lines.append("| Metric (Q-TEST unless noted) | FT-main | B1 | B0 | FT - B1 (95% CI) |")
+    lines.append("|---|---|---|---|---|")
+    lines.append(
+        f"| format_valid | {f3(pms['ft_main_qtest']['format_valid'])} | "
+        f"{f3(pms['b1_qtest']['format_valid'])} | {f3(pms['b0_qtest']['format_valid'])} | "
+        f"+0.100 {fmt_ci(*hy['HY1']['format_valid_improvement_ci'])} |"
+    )
+    lines.append(
+        f"| citation_valid_share † | {f3(cvs('ft_main'))} | {f3(cvs('b1'))} | "
+        f"{f3(cvs('b0'))} | +0.070 |"
+    )
+    lines.append(
+        f"| abstain_acc † | {f3(abst('ft_main'))} | {f3(abst('b1'))} | {f3(abst('b0'))} | "
+        f"+0.545 {abst_ci} |"
+    )
+    lines.append(
+        f"| answer_f1 | {f3(pms['ft_main_qtest']['answer']['answer_f1'])} | "
+        f"{f3(pms['b1_qtest']['answer']['answer_f1'])} | "
+        f"{f3(pms['b0_qtest']['answer']['answer_f1'])} | "
+        f"+0.027 {fmt_ci(*hy['HY2']['answer_f1_delta_ci'])} |"
+    )
+    lines.append(
+        f"| keyfact_cov (HOLD) | {f3(pms['ft_main_hold']['keyfacts']['keyfact_cov'])} | "
+        f"{f3(pms['b1_hold']['keyfacts']['keyfact_cov'])} | "
+        f"{f3(pms['b0_hold']['keyfacts']['keyfact_cov'])} | "
+        f"{f3(kf['point'])} {fmt_ci(kf['ci_low'], kf['ci_high'])} |"
+    )
+    lines.append("")
+    lines.append(
+        "Denominators: format/citation over all 400 Q-TEST questions "
+        "(271 papers); answer_f1 over the 378 answerable questions "
+        "(257 papers); abstain_acc over the 22 unanswerable questions "
+        "(20 papers); keyfact_cov over 85 key facts (24 papers), of "
+        "which 77 are reachable in the retrieved context and 68 of 84 "
+        "answerable HOLD questions are retrievable in the top-10."
+    )
+    lines.append("")
+    lines.append("**What this means**")
+    lines.append("")
+    lines.append(
+        "- Confirmed: format validity, citation validity, abstention "
+        "accuracy, and no ARC-Easy regression (HY1, HY5; HY3's accuracy half)."
+    )
+    lines.append(
+        "- Refuted: an answer-quality gain of +0.05 or more (HY2), the "
+        "over-refusal cap (HY3), a held-out key-fact coverage gain (HY4), "
+        "and deployment fidelity as filed (HY6)."
+    )
+    lines.append(
+        "- Fixed post-hoc †: the abstention scorer (baselines' filed "
+        "abstention was overstated) and the deployment RoPE metadata "
+        "(the remediated q8_0 meets both HY6 thresholds on Q-DEV)."
+    )
     lines.append("")
 
     # ---- Q-TEST ----
