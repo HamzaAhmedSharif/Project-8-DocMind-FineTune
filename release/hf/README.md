@@ -115,7 +115,8 @@ model = PeftModel.from_pretrained(base, "HamzaAhmedSharif/Llama-3.2-3B-DocMind-G
 
 ## License / attribution
 
-- Adapter weights: MIT (see LICENSE).
+- Adapter weights: Llama 3.2 Community License (see LICENSE).
+  Project code is MIT-licensed in the GitHub repository.
 - Base model: Meta Llama 3.2 Community License (see NOTICE).
 - Training data derived from QASPER (see QASPER.md); QASPER is used
   under its license for research.
